@@ -1,0 +1,7 @@
+* text=auto eol=lf
+# csv files are written with CRLF by the csv module; keep them byte-exact
+*.csv -text
+*.npy binary
+*.npz binary
+*.pt binary
+*.onnx binary

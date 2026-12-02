@@ -1,0 +1,108 @@
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "XWRL64XX" --package "AOP" --part "Default" --context "m4fss0-0" --product "MMWAVE-L-SDK@05.00.00"
+ * @versions {"tool":"1.20.0+3587"}
+ */
+
+/*
+ * Lean SysConfig for the IWRL6432AOPEVM micro-Doppler (HWA 1.2) -> SPI firmware.
+ * Compared to the SDK mmwave_demo this drops: QSPI flash, INA/I2C power
+ * sensors, the second EDMA instance, the Power (LPDS) driver and the
+ * mmwave_demo SysConfig module.
+ */
+
+/**
+ * Import the modules used in this configuration.
+ */
+const edma       = scripting.addModule("/drivers/edma/edma", {}, false);
+const edma1      = edma.addInstance();
+const edma2      = edma.addInstance();
+const gpio       = scripting.addModule("/drivers/gpio/gpio", {}, false);
+const gpio1      = gpio.addInstance();
+const hwa        = scripting.addModule("/drivers/hwa/hwa", {}, false);
+const hwa1       = hwa.addInstance();
+const uart       = scripting.addModule("/drivers/uart/uart", {}, false);
+const uart1      = uart.addInstance();
+const i2c        = scripting.addModule("/drivers/i2c/i2c", {}, false);
+const i2c1       = i2c.addInstance();
+const mpu_armv7  = scripting.addModule("/kernel/dpl/mpu_armv7", {}, false);
+const mpu_armv71 = mpu_armv7.addInstance();
+const mpu_armv72 = mpu_armv7.addInstance();
+const mpu_armv73 = mpu_armv7.addInstance();
+const mpu_armv74 = mpu_armv7.addInstance();
+const timer      = scripting.addModule("/kernel/dpl/timer", {}, false);
+const timer1     = timer.addInstance();
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+/* EDMA TPCC_A: MCSPI TX/RX DMA (events 0/1) */
+edma1.$name                        = "CONFIG_EDMA0";
+edma1.instance                     = "EDMA_APPSS_A";
+edma1.edmaRmDmaCh[0].$name         = "CONFIG_EDMA_RM0";
+edma1.edmaRmQdmaCh[0].$name        = "CONFIG_EDMA_RM1";
+edma1.edmaRmTcc[0].$name           = "CONFIG_EDMA_RM2";
+edma1.edmaRmParam[0].$name         = "CONFIG_EDMA_RM3";
+edma1.edmaRmReservedDmaCh[0].$name = "CONFIG_EDMA_RM4";
+
+/* EDMA TPCC_B: chirp copy ADC buffer -> frame buffer, and (between frames) the memory copies
+ * RAM <-> HWA memory of the micro-Doppler chain, on their own transfer controllers
+ * (CHIRP_AVAIL = TPCC_B event 1), so it cannot delay the MCSPI DMA on TPCC_A */
+edma2.$name                        = "CONFIG_EDMA1";
+edma2.instance                     = "EDMA_APPSS_B";
+edma2.edmaRmDmaCh[0].$name         = "CONFIG_EDMA_RM5";
+edma2.edmaRmQdmaCh[0].$name        = "CONFIG_EDMA_RM6";
+edma2.edmaRmTcc[0].$name           = "CONFIG_EDMA_RM7";
+edma2.edmaRmParam[0].$name         = "CONFIG_EDMA_RM8";
+edma2.edmaRmReservedDmaCh[0].$name = "CONFIG_EDMA_RM9";
+
+/* SPI_BUSY handshake line to the on-board FTDI (PAD_AV). High = busy, low = frame ready */
+gpio1.pinDir               = "OUTPUT";
+gpio1.$name                = "GPIO_SPI_BUSY";
+gpio1.GPIO.$assign         = "GPIO";
+gpio1.GPIO.gpioPin.$assign = "PAD_AV";
+
+/* HWA 1.2 (80 MHz): range FFT, Doppler FFT and magnitude of the micro-Doppler chain (udop_hwa.c).
+ * The module also enables the HWASS clock that the ADC buffer needs. */
+hwa1.$name = "CONFIG_HWA0";
+
+/* CLI UART (XDS110 "Application/User UART"), 115200, interrupt mode: a receive task keeps a read
+ * pending so input is not lost while the HWA chain holds the CPU (udop_cli.c) */
+uart1.$name           = "CONFIG_UART0";
+uart1.intrEnable      = "ENABLE";
+uart1.UART.RX.$assign = "PAD_AP";
+uart1.UART.TX.$assign = "PAD_AO";
+
+mpu_armv71.$name        = "CONFIG_MPU_REGION0";
+mpu_armv71.attributes   = "Device";
+mpu_armv71.allowExecute = false;
+
+mpu_armv72.$name    = "CONFIG_MPU_REGION1";
+mpu_armv72.baseAddr = 0x400000;
+mpu_armv72.size     = 19;
+
+mpu_armv73.$name    = "CONFIG_MPU_REGION2";
+mpu_armv73.baseAddr = 0x22400000;
+mpu_armv73.size     = 19;
+
+mpu_armv74.$name             = "CONFIG_MPU_REGION3";
+mpu_armv74.size              = 18;
+mpu_armv74.accessPermissions = "Supervisor RD, User RD";
+
+timer1.$name = "CONFIG_TIMER0";
+
+/* I2C0 to the three INA228 current monitors of the EVM (0x40, 0x41, 0x44; ina_meas.c), as in the SDK
+ * mmwave_demo for xwrL64xx-aop. Used only by m1Energy / inaStatus, never during a measured run. */
+i2c1.$name          = "CONFIG_I2C0";
+i2c1.I2C.$assign     = "I2C0";
+i2c1.I2C.SCL.$assign = "PAD_AG";
+i2c1.I2C.SDA.$assign = "PAD_AH";
+
+/**
+ * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+ * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
+ * re-solve from scratch.
+ */
+uart1.UART.$suggestSolution       = "UARTB";
+timer1.APPSS_RTI.$suggestSolution = "APPSS_RTIA";

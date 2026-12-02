@@ -1,0 +1,503 @@
+1795081000.096 >>> m1SelfTest
+1795081000.147 m1SelfTest
+1795081000.147 
+1795081000.199 SELFTEST 0 rc 0 mismatching outputs 0 of 64
+1795081000.199 SELFTEST PASS (1 vectors, int8 encoder vs PC simulator)
+1795081000.199 Done
+1795081000.199 
+1795081000.199 >>> m1Status
+1795081000.264 mmwDemo:/>m1Status
+1795081000.264 
+1795081000.264 M1 radar-text matcher: encoder m1_encoder (int8, input 6x20x40, 1031168 MACs, 64-dim embedding), 10 labels, logit scale 17.94, INA228 rails found 0 of 3
+1795081000.264 Config      : on, window 20 frames, hop 2, noise gate 10.0 dB, print 0, range bin 7
+1795081000.264 Counters    : windows 539, inferences 539, skipped (busy) 0, gaps 0, errors 0
+1795081000.264 Memory      : arena 8992 B, scratch 1152 B, window buffers 49608 B, bank 8996 B
+1795081000.330 Last        : frame 1095 -> no-ges cos 0.688 p 0.979, gate 962 quant 488 net 22389 match 87 us (max total 24068)
+1795081000.330 Done
+1795081000.330 
+1795081000.330 >>> m1Cfg 1 2 10 0
+1795081000.382 mmwDemo:/>m1Cfg 1 2 10 0
+1795081000.382 
+1795081000.382 Done
+1795081000.382 
+1795081000.382 >>> latency reset
+1795081000.446 mmwDemo:/>latency reset
+1795081000.446 
+1795081000.446 latency: statistics cleared
+1795081000.446 Done
+1795081000.446 
+1795081000.446 >>> m1Status
+1795081000.498 mmwDemo:/>m1Status
+1795081000.498 
+1795081000.498 M1 radar-text matcher: encoder m1_encoder (int8, input 6x20x40, 1031168 MACs, 64-dim embedding), 10 labels, logit scale 17.94, INA228 rails found 0 of 3
+1795081000.498 Config      : on, window 20 frames, hop 2, noise gate 10.0 dB, print 0, range bin 7
+1795081000.498 Counters    : windows 541, inferences 541, skipped (busy) 0, gaps 0, errors 0
+1795081000.498 Memory      : arena 8992 B, scratch 1152 B, window buffers 49608 B, bank 8996 B
+1795081000.498 Last        : frame 1099 -> no-ges cos 0.688 p 0.979, gate 1010 quant 488 net 22272 match 86 us (max total 24068)
+1795081000.549 Done
+1795081000.549 
+1795081060.576 >>> m1Status
+1795081060.627 mmwDemo:/>m1Status
+1795081060.627 
+1795081060.627 M1 radar-text matcher: encoder m1_encoder (int8, input 6x20x40, 1031168 MACs, 64-dim embedding), 10 labels, logit scale 17.94, INA228 rails found 0 of 3
+1795081060.627 Config      : on, window 20 frames, hop 2, noise gate 10.0 dB, print 0, range bin 7
+1795081060.627 Counters    : windows 1143, inferences 1143, skipped (busy) 0, gaps 0, errors 0
+1795081060.677 Memory      : arena 8992 B, scratch 1152 B, window buffers 49608 B, bank 8996 B
+1795081060.677 Last        : frame 2303 -> no-ges cos 0.688 p 0.979, gate 1040 quant 509 net 22359 match 87 us (max total 24068)
+1795081060.677 Done
+1795081060.677 
+1795081060.677 >>> latency
+1795081060.742 mmwDemo:/>latency
+1795081060.742 
+1795081060.742 LATENCY stage                            n       min      mean       max      last (us)
+1795081060.742 LATENCY -- radar chain, per frame (all RX)
+1795081060.742 LATENCY ADC -> HWA M0 (EDMA)          1206       607       609       611       608
+1795081060.742 LATENCY range FFT (HWA)               1206       396       397       404       396
+1795081060.742 LATENCY clutter removal               1206      3238      3239      3323      3293
+1795081060.793 LATENCY Doppler FFT + |.| (HWA)       1206       259       263       268       259
+1795081060.793 LATENCY HWA M2/M3 -> RAM              1206       608       610       612       611
+1795081060.793 LATENCY antenna sum                   1206      1405      1406      1463      1423
+1795081060.793 LATENCY column + bin pick             1206        16        16        17        17
+1795081060.793 LATENCY FRAME TOTAL                   1206      6912      6914      7079      6995
+1795081060.793 LATENCY   of which HWA busy           1206       522       526       530       522
+1795081060.844 LATENCY frame ISR -> processing       1205         5         6         8         6
+1795081060.844 LATENCY -- M1 matcher, per window
+1795081060.844 LATENCY window -> task start           603        10        10        13        13
+1795081060.844 LATENCY noise gate + scale             603       880       990      1182      1040
+1795081060.904 LATENCY quantize                       603       487       487       509       509
+1795081060.904 LATENCY ENCODER (int8 network)         603     22271     22272     22359     22359
+1795081060.904 LATENCY gate..match total              603     23730     23841     24033     24000
+1795081060.904 LATENCY last chirp -> match            603     31783     31895     32265     32265
+1795081060.904 LATENCY -- M1 matcher, label bank
+1795081060.904 LATENCY cosine match (bank)            603        86        86        87        87
+1795081060.904 LATENCY (unused)                         0         -         -         -         -
+1795081060.904 Done
+1795081060.904 
+1795081060.905 >>> m1Bench 200
+1795081060.960 mmwDemo:/>m1Bench 200
+1795081060.960 
+1795081060.960 BENCH 0 gate 1000 quant 488 net 22319 match 87 total 23894 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.011 BENCH 1 gate 1032 quant 487 net 22311 match 87 total 23917 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.061 BENCH 2 gate 978 quant 488 net 22269 match 87 total 23822 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.061 BENCH 3 gate 993 quant 487 net 22296 match 87 total 23863 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.111 BENCH 4 gate 1017 quant 487 net 22333 match 87 total 23924 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.177 BENCH 5 gate 1024 quant 486 net 22284 match 86 total 23880 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.177 BENCH 6 gate 1030 quant 488 net 22269 match 87 total 23874 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.228 BENCH 7 gate 976 quant 488 net 22313 match 87 total 23864 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.292 BENCH 8 gate 957 quant 486 net 22322 match 87 total 23852 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.292 BENCH 9 gate 1110 quant 488 net 22270 match 87 total 23955 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.343 BENCH 10 gate 1035 quant 487 net 22296 match 87 total 23905 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.394 BENCH 11 gate 948 quant 488 net 22332 match 86 total 23854 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.394 BENCH 12 gate 990 quant 488 net 22283 match 87 total 23848 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.445 BENCH 13 gate 996 quant 487 net 22270 match 87 total 23840 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.496 BENCH 14 gate 1063 quant 488 net 22310 match 87 total 23948 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.496 BENCH 15 gate 970 quant 488 net 22324 match 86 total 23868 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.560 BENCH 16 gate 960 quant 488 net 22270 match 86 total 23804 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.560 BENCH 17 gate 960 quant 487 net 22296 match 87 total 23830 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.610 BENCH 18 gate 970 quant 487 net 22333 match 87 total 23877 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.662 BENCH 19 gate 975 quant 487 net 22281 match 86 total 23829 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.726 BENCH 20 gate 981 quant 487 net 22269 match 87 total 23824 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.726 BENCH 21 gate 1013 quant 487 net 22314 match 86 total 23900 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.777 BENCH 22 gate 960 quant 487 net 22323 match 86 total 23856 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.777 BENCH 23 gate 926 quant 488 net 22269 match 87 total 23770 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.843 BENCH 24 gate 944 quant 487 net 22295 match 88 total 23814 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.893 BENCH 25 gate 1096 quant 487 net 22333 match 87 total 24003 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.893 BENCH 26 gate 932 quant 488 net 22283 match 87 total 23790 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.944 BENCH 27 gate 938 quant 487 net 22270 match 86 total 23781 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.994 BENCH 28 gate 979 quant 486 net 22314 match 87 total 23866 us | no-ges 0.688 | sensor 1 raw 1
+1795081061.994 BENCH 29 gate 1060 quant 488 net 22320 match 87 total 23955 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.059 BENCH 30 gate 995 quant 488 net 22269 match 87 total 23839 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.059 BENCH 31 gate 938 quant 487 net 22295 match 88 total 23808 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.110 BENCH 32 gate 1042 quant 486 net 22334 match 87 total 23949 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.176 BENCH 33 gate 938 quant 488 net 22284 match 87 total 23797 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.176 BENCH 34 gate 945 quant 486 net 22270 match 87 total 23788 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.227 BENCH 35 gate 1035 quant 486 net 22314 match 86 total 23921 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.277 BENCH 36 gate 1111 quant 487 net 22322 match 87 total 24007 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.277 BENCH 37 gate 1030 quant 488 net 22270 match 86 total 23874 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.338 BENCH 38 gate 1030 quant 486 net 22296 match 87 total 23899 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.393 BENCH 39 gate 1005 quant 487 net 22330 match 87 total 23909 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.393 BENCH 40 gate 1008 quant 487 net 22286 match 87 total 23868 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.444 BENCH 41 gate 1014 quant 488 net 22269 match 87 total 23858 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.509 BENCH 42 gate 968 quant 487 net 22310 match 87 total 23852 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.509 BENCH 43 gate 998 quant 486 net 22325 match 88 total 23897 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.560 BENCH 44 gate 1018 quant 488 net 22269 match 87 total 23862 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.560 BENCH 45 gate 1018 quant 487 net 22295 match 87 total 23887 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.610 BENCH 46 gate 998 quant 488 net 22330 match 87 total 23903 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.660 BENCH 47 gate 905 quant 487 net 22285 match 86 total 23763 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.725 BENCH 48 gate 911 quant 487 net 22270 match 87 total 23755 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.725 BENCH 49 gate 958 quant 487 net 22313 match 86 total 23844 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.793 BENCH 50 gate 1061 quant 488 net 22324 match 86 total 23959 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.793 BENCH 51 gate 1011 quant 488 net 22270 match 86 total 23855 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.843 BENCH 52 gate 1012 quant 487 net 22295 match 87 total 23881 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.909 BENCH 53 gate 987 quant 487 net 22330 match 87 total 23891 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.909 BENCH 54 gate 935 quant 487 net 22284 match 87 total 23793 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.959 BENCH 55 gate 940 quant 487 net 22270 match 87 total 23784 us | no-ges 0.688 | sensor 1 raw 1
+1795081062.959 BENCH 56 gate 957 quant 486 net 22312 match 87 total 23842 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.011 BENCH 57 gate 915 quant 487 net 22321 match 86 total 23809 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.062 BENCH 58 gate 1007 quant 488 net 22270 match 86 total 23851 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.062 BENCH 59 gate 998 quant 486 net 22297 match 86 total 23867 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.126 BENCH 60 gate 1020 quant 488 net 22332 match 87 total 23927 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.177 BENCH 61 gate 972 quant 487 net 22285 match 86 total 23830 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.177 BENCH 62 gate 977 quant 487 net 22271 match 86 total 23821 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.227 BENCH 63 gate 1053 quant 487 net 22310 match 87 total 23937 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.277 BENCH 64 gate 972 quant 487 net 22322 match 87 total 23868 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.277 BENCH 65 gate 940 quant 488 net 22270 match 87 total 23785 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.342 BENCH 66 gate 941 quant 486 net 22296 match 87 total 23810 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.392 BENCH 67 gate 1004 quant 486 net 22332 match 87 total 23909 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.392 BENCH 68 gate 986 quant 487 net 22285 match 86 total 23844 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.443 BENCH 69 gate 992 quant 487 net 22270 match 86 total 23835 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.494 BENCH 70 gate 1014 quant 487 net 22313 match 86 total 23900 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.494 BENCH 71 gate 997 quant 488 net 22323 match 87 total 23895 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.559 BENCH 72 gate 920 quant 488 net 22269 match 87 total 23764 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.559 BENCH 73 gate 965 quant 487 net 22295 match 88 total 23835 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.609 BENCH 74 gate 1095 quant 487 net 22331 match 87 total 24000 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.661 BENCH 75 gate 998 quant 488 net 22282 match 86 total 23854 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.726 BENCH 76 gate 1004 quant 487 net 22271 match 86 total 23848 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.726 BENCH 77 gate 952 quant 487 net 22313 match 86 total 23838 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.776 BENCH 78 gate 975 quant 488 net 22324 match 87 total 23874 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.776 BENCH 79 gate 1023 quant 488 net 22269 match 87 total 23867 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.827 BENCH 80 gate 1023 quant 487 net 22295 match 87 total 23892 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.892 BENCH 81 gate 985 quant 488 net 22331 match 86 total 23890 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.892 BENCH 82 gate 982 quant 488 net 22286 match 87 total 23843 us | no-ges 0.688 | sensor 1 raw 1
+1795081063.945 BENCH 83 gate 988 quant 487 net 22270 match 87 total 23832 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.010 BENCH 84 gate 1045 quant 487 net 22311 match 87 total 23930 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.010 BENCH 85 gate 986 quant 488 net 22324 match 87 total 23885 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.066 BENCH 86 gate 971 quant 487 net 22270 match 87 total 23815 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.066 BENCH 87 gate 971 quant 486 net 22296 match 87 total 23840 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.118 BENCH 88 gate 900 quant 487 net 22332 match 87 total 23806 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.169 BENCH 89 gate 956 quant 487 net 22284 match 87 total 23814 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.169 BENCH 90 gate 961 quant 487 net 22270 match 87 total 23805 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.226 BENCH 91 gate 1003 quant 486 net 22313 match 88 total 23890 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.278 BENCH 92 gate 1021 quant 487 net 22323 match 87 total 23918 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.278 BENCH 93 gate 1021 quant 488 net 22270 match 86 total 23865 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.343 BENCH 94 gate 1025 quant 486 net 22296 match 87 total 23894 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.394 BENCH 95 gate 967 quant 488 net 22332 match 87 total 23874 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.394 BENCH 96 gate 954 quant 488 net 22282 match 87 total 23811 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.460 BENCH 97 gate 960 quant 487 net 22271 match 86 total 23804 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.460 BENCH 98 gate 978 quant 487 net 22313 match 87 total 23865 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.515 BENCH 99 gate 948 quant 488 net 22321 match 87 total 23844 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.577 BENCH 100 gate 956 quant 488 net 22270 match 86 total 23800 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.577 BENCH 101 gate 945 quant 487 net 22295 match 87 total 23814 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.642 BENCH 102 gate 957 quant 487 net 22331 match 87 total 23862 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.642 BENCH 103 gate 980 quant 487 net 22282 match 87 total 23836 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.693 BENCH 104 gate 985 quant 487 net 22270 match 87 total 23829 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.759 BENCH 105 gate 877 quant 487 net 22314 match 86 total 23764 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.759 BENCH 106 gate 1003 quant 488 net 22321 match 86 total 23898 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.810 BENCH 107 gate 933 quant 488 net 22269 match 87 total 23777 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.810 BENCH 108 gate 933 quant 487 net 22296 match 86 total 23802 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.876 BENCH 109 gate 947 quant 487 net 22332 match 86 total 23852 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.927 BENCH 110 gate 957 quant 488 net 22284 match 86 total 23815 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.927 BENCH 111 gate 964 quant 486 net 22271 match 86 total 23807 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.993 BENCH 112 gate 989 quant 488 net 22311 match 87 total 23875 us | no-ges 0.688 | sensor 1 raw 1
+1795081064.993 BENCH 113 gate 952 quant 488 net 22320 match 87 total 23847 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.044 BENCH 114 gate 1001 quant 488 net 22270 match 87 total 23846 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.103 BENCH 115 gate 1001 quant 486 net 22296 match 86 total 23869 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.103 BENCH 116 gate 980 quant 488 net 22330 match 87 total 23885 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.159 BENCH 117 gate 986 quant 486 net 22286 match 87 total 23845 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.212 BENCH 118 gate 988 quant 486 net 22271 match 86 total 23831 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.212 BENCH 119 gate 1110 quant 487 net 22303 match 87 total 23987 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.275 BENCH 120 gate 979 quant 487 net 22329 match 87 total 23882 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.275 BENCH 121 gate 986 quant 488 net 22269 match 87 total 23830 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.325 BENCH 122 gate 986 quant 486 net 22293 match 86 total 23851 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.391 BENCH 123 gate 917 quant 487 net 22329 match 87 total 23820 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.391 BENCH 124 gate 954 quant 488 net 22291 match 87 total 23820 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.441 BENCH 125 gate 953 quant 488 net 22270 match 87 total 23798 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.493 BENCH 126 gate 964 quant 487 net 22298 match 86 total 23835 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.543 BENCH 127 gate 1068 quant 488 net 22332 match 86 total 23974 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.543 BENCH 128 gate 1018 quant 487 net 22279 match 87 total 23871 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.608 BENCH 129 gate 1024 quant 488 net 22269 match 87 total 23868 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.608 BENCH 130 gate 1061 quant 486 net 22314 match 87 total 23948 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.660 BENCH 131 gate 1047 quant 487 net 22322 match 87 total 23943 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.725 BENCH 132 gate 1023 quant 488 net 22269 match 87 total 23867 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.725 BENCH 133 gate 1024 quant 487 net 22295 match 86 total 23892 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.790 BENCH 134 gate 1027 quant 488 net 22331 match 86 total 23932 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.790 BENCH 135 gate 944 quant 486 net 22290 match 86 total 23806 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.841 BENCH 136 gate 946 quant 487 net 22271 match 86 total 23790 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.907 BENCH 137 gate 997 quant 488 net 22298 match 87 total 23870 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.907 BENCH 138 gate 1017 quant 486 net 22333 match 88 total 23924 us | no-ges 0.688 | sensor 1 raw 1
+1795081065.959 BENCH 139 gate 1027 quant 488 net 22277 match 87 total 23879 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.010 BENCH 140 gate 1027 quant 493 net 22270 match 87 total 23877 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.010 BENCH 141 gate 986 quant 488 net 22315 match 87 total 23876 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.075 BENCH 142 gate 1001 quant 487 net 22319 match 87 total 23894 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.075 BENCH 143 gate 937 quant 488 net 22269 match 87 total 23781 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.126 BENCH 144 gate 936 quant 487 net 22295 match 87 total 23805 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.184 BENCH 145 gate 921 quant 486 net 22334 match 87 total 23828 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.184 BENCH 146 gate 913 quant 488 net 22282 match 86 total 23769 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.241 BENCH 147 gate 920 quant 486 net 22270 match 87 total 23763 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.300 BENCH 148 gate 927 quant 486 net 22314 match 87 total 23814 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.300 BENCH 149 gate 1020 quant 487 net 22322 match 87 total 23916 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.358 BENCH 150 gate 1021 quant 488 net 22269 match 87 total 23865 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.358 BENCH 151 gate 1021 quant 488 net 22294 match 86 total 23889 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.409 BENCH 152 gate 1030 quant 487 net 22331 match 86 total 23934 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.460 BENCH 153 gate 1046 quant 486 net 22287 match 86 total 23905 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.525 BENCH 154 gate 1048 quant 488 net 22269 match 87 total 23892 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.525 BENCH 155 gate 1091 quant 487 net 22299 match 86 total 23963 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.575 BENCH 156 gate 997 quant 487 net 22334 match 87 total 23905 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.628 BENCH 157 gate 1073 quant 486 net 22279 match 87 total 23925 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.628 BENCH 158 gate 1078 quant 488 net 22270 match 86 total 23922 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.691 BENCH 159 gate 1026 quant 487 net 22313 match 88 total 23914 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.691 BENCH 160 gate 990 quant 488 net 22321 match 87 total 23886 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.741 BENCH 161 gate 952 quant 488 net 22269 match 87 total 23796 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.793 BENCH 162 gate 998 quant 486 net 22296 match 87 total 23867 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.858 BENCH 163 gate 1024 quant 488 net 22333 match 86 total 23931 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.858 BENCH 164 gate 971 quant 487 net 22282 match 87 total 23827 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.908 BENCH 165 gate 977 quant 488 net 22269 match 87 total 23821 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.908 BENCH 166 gate 1023 quant 488 net 22310 match 86 total 23907 us | no-ges 0.688 | sensor 1 raw 1
+1795081066.959 BENCH 167 gate 932 quant 486 net 22323 match 88 total 23829 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.009 BENCH 168 gate 916 quant 487 net 22270 match 87 total 23760 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.009 BENCH 169 gate 915 quant 487 net 22296 match 86 total 23784 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.075 BENCH 170 gate 965 quant 487 net 22329 match 87 total 23868 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.126 BENCH 171 gate 1060 quant 488 net 22285 match 87 total 23920 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.126 BENCH 172 gate 1066 quant 488 net 22269 match 87 total 23910 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.176 BENCH 173 gate 1074 quant 486 net 22309 match 86 total 23955 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.227 BENCH 174 gate 1014 quant 486 net 22327 match 87 total 23914 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.227 BENCH 175 gate 985 quant 486 net 22270 match 87 total 23828 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.290 BENCH 176 gate 984 quant 488 net 22294 match 87 total 23853 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.342 BENCH 177 gate 992 quant 488 net 22330 match 87 total 23897 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.342 BENCH 178 gate 999 quant 486 net 22284 match 88 total 23857 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.392 BENCH 179 gate 1001 quant 487 net 22271 match 86 total 23845 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.442 BENCH 180 gate 934 quant 488 net 22305 match 87 total 23814 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.442 BENCH 181 gate 1011 quant 487 net 22332 match 87 total 23917 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.493 BENCH 182 gate 1028 quant 488 net 22270 match 87 total 23873 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.543 BENCH 183 gate 1028 quant 488 net 22291 match 87 total 23894 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.608 BENCH 184 gate 984 quant 487 net 22328 match 87 total 23886 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.608 BENCH 185 gate 1021 quant 487 net 22294 match 87 total 23889 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.661 BENCH 186 gate 994 quant 487 net 22271 match 86 total 23838 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.661 BENCH 187 gate 1100 quant 488 net 22296 match 87 total 23971 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.725 BENCH 188 gate 961 quant 487 net 22333 match 87 total 23868 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.776 BENCH 189 gate 1032 quant 488 net 22280 match 86 total 23886 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.776 BENCH 190 gate 1038 quant 487 net 22271 match 86 total 23882 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.826 BENCH 191 gate 1012 quant 488 net 22311 match 87 total 23898 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.883 BENCH 192 gate 999 quant 487 net 22325 match 87 total 23898 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.883 BENCH 193 gate 968 quant 487 net 22270 match 87 total 23812 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.941 BENCH 194 gate 968 quant 486 net 22297 match 86 total 23837 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.992 BENCH 195 gate 1016 quant 488 net 22331 match 87 total 23922 us | no-ges 0.688 | sensor 1 raw 1
+1795081067.992 BENCH 196 gate 1047 quant 486 net 22288 match 87 total 23908 us | no-ges 0.688 | sensor 1 raw 1
+1795081068.042 BENCH 197 gate 1050 quant 486 net 22271 match 87 total 23894 us | no-ges 0.688 | sensor 1 raw 1
+1795081068.099 BENCH 198 gate 964 quant 487 net 22304 match 87 total 23842 us | no-ges 0.688 | sensor 1 raw 1
+1795081068.099 BENCH 199 gate 990 quant 487 net 22330 match 87 total 23894 us | no-ges 0.688 | sensor 1 raw 1
+1795081068.099 BENCHSUM runs 200 net mean 22297 min 22269 max 22334 total mean 23863 us, labels 10, 1031168 MACs
+1795081068.099 Done
+1795081068.099 
+1795081068.101 >>> sensorStop 0
+1795081068.157 mmwDemo:/>sensorStop 0
+1795081068.157 
+1795081068.209 Stopped: captured 2455, processed 2454, sent 0, overrun 0, dropped 0, spiErr 0
+1795081068.209 Done
+1795081068.209 
+1795081069.221 >>> m1Bench 200
+1795081069.272 mmwDemo:/>m1Bench 200
+1795081069.272 
+1795081069.272 BENCH 0 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081069.324 BENCH 1 gate 948 quant 487 net 22269 match 88 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081069.324 BENCH 2 gate 948 quant 487 net 22270 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081069.377 BENCH 3 gate 948 quant 488 net 22270 match 86 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081069.428 BENCH 4 gate 948 quant 486 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081069.428 BENCH 5 gate 948 quant 486 net 22271 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081069.479 BENCH 6 gate 948 quant 487 net 22270 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081069.534 BENCH 7 gate 947 quant 487 net 22269 match 87 total 23790 us | no-ges 0.688 | sensor 0 raw 1
+1795081069.534 BENCH 8 gate 948 quant 486 net 22271 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081069.591 BENCH 9 gate 947 quant 488 net 22269 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081069.591 BENCH 10 gate 947 quant 488 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081069.642 BENCH 11 gate 947 quant 487 net 22271 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081069.693 BENCH 12 gate 947 quant 488 net 22270 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081069.693 BENCH 13 gate 948 quant 486 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081069.757 BENCH 14 gate 948 quant 486 net 22271 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081069.757 BENCH 15 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081069.823 BENCH 16 gate 947 quant 487 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081069.876 BENCH 17 gate 948 quant 487 net 22270 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081069.876 BENCH 18 gate 947 quant 488 net 22269 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081069.939 BENCH 19 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081069.939 BENCH 20 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081069.989 BENCH 21 gate 947 quant 487 net 22270 match 86 total 23790 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.040 BENCH 22 gate 948 quant 487 net 22269 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.040 BENCH 23 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.092 BENCH 24 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.092 BENCH 25 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.156 BENCH 26 gate 948 quant 486 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.207 BENCH 27 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.207 BENCH 28 gate 948 quant 488 net 22270 match 86 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.258 BENCH 29 gate 948 quant 486 net 22270 match 88 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.258 BENCH 30 gate 948 quant 487 net 22270 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.308 BENCH 31 gate 947 quant 487 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.358 BENCH 32 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.358 BENCH 33 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.409 BENCH 34 gate 948 quant 486 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.473 BENCH 35 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.473 BENCH 36 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.525 BENCH 37 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.525 BENCH 38 gate 947 quant 488 net 22270 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.588 BENCH 39 gate 948 quant 487 net 22269 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.640 BENCH 40 gate 948 quant 486 net 22271 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.640 BENCH 41 gate 948 quant 488 net 22270 match 86 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.691 BENCH 42 gate 948 quant 486 net 22270 match 88 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.755 BENCH 43 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.755 BENCH 44 gate 947 quant 487 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.806 BENCH 45 gate 948 quant 486 net 22271 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.806 BENCH 46 gate 947 quant 488 net 22270 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.857 BENCH 47 gate 947 quant 487 net 22269 match 87 total 23790 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.908 BENCH 48 gate 947 quant 488 net 22269 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.908 BENCH 49 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.960 BENCH 50 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081070.960 BENCH 51 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.024 BENCH 52 gate 948 quant 486 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.075 BENCH 53 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.075 BENCH 54 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.140 BENCH 55 gate 948 quant 486 net 22270 match 88 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.140 BENCH 56 gate 948 quant 487 net 22270 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.206 BENCH 57 gate 948 quant 486 net 22270 match 86 total 23790 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.206 BENCH 58 gate 948 quant 486 net 22271 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.273 BENCH 59 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.273 BENCH 60 gate 948 quant 486 net 22270 match 88 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.323 BENCH 61 gate 947 quant 488 net 22269 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.389 BENCH 62 gate 948 quant 488 net 22270 match 86 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.389 BENCH 63 gate 948 quant 486 net 22271 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.440 BENCH 64 gate 948 quant 487 net 22270 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.440 BENCH 65 gate 948 quant 486 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.490 BENCH 66 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.543 BENCH 67 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.543 BENCH 68 gate 948 quant 486 net 22271 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.606 BENCH 69 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.606 BENCH 70 gate 948 quant 486 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.658 BENCH 71 gate 948 quant 486 net 22271 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.722 BENCH 72 gate 948 quant 488 net 22270 match 86 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.722 BENCH 73 gate 948 quant 487 net 22269 match 88 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.773 BENCH 74 gate 948 quant 487 net 22270 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.773 BENCH 75 gate 946 quant 488 net 22270 match 86 total 23790 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.824 BENCH 76 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.874 BENCH 77 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.874 BENCH 78 gate 947 quant 487 net 22270 match 86 total 23790 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.936 BENCH 79 gate 947 quant 487 net 22271 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.936 BENCH 80 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081071.990 BENCH 81 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.052 BENCH 82 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.052 BENCH 83 gate 948 quant 486 net 22270 match 86 total 23790 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.105 BENCH 84 gate 947 quant 487 net 22271 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.105 BENCH 85 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.165 BENCH 86 gate 948 quant 486 net 22270 match 88 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.165 BENCH 87 gate 948 quant 487 net 22270 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.222 BENCH 88 gate 946 quant 488 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.273 BENCH 89 gate 948 quant 486 net 22271 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.273 BENCH 90 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.324 BENCH 91 gate 947 quant 487 net 22270 match 86 total 23790 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.374 BENCH 92 gate 948 quant 486 net 22271 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.374 BENCH 93 gate 947 quant 488 net 22270 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.439 BENCH 94 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.439 BENCH 95 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.491 BENCH 96 gate 947 quant 487 net 22269 match 87 total 23790 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.541 BENCH 97 gate 948 quant 487 net 22271 match 86 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.541 BENCH 98 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.591 BENCH 99 gate 948 quant 486 net 22270 match 88 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.649 BENCH 100 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.649 BENCH 101 gate 947 quant 487 net 22269 match 87 total 23790 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.705 BENCH 102 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.705 BENCH 103 gate 947 quant 487 net 22269 match 87 total 23790 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.756 BENCH 104 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.806 BENCH 105 gate 946 quant 488 net 22269 match 87 total 23790 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.806 BENCH 106 gate 948 quant 486 net 22271 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.857 BENCH 107 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.922 BENCH 108 gate 948 quant 487 net 22271 match 86 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.922 BENCH 109 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.974 BENCH 110 gate 948 quant 486 net 22271 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081072.974 BENCH 111 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.037 BENCH 112 gate 948 quant 486 net 22271 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.037 BENCH 113 gate 948 quant 487 net 22270 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.105 BENCH 114 gate 948 quant 486 net 22270 match 88 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.105 BENCH 115 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.156 BENCH 116 gate 947 quant 487 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.207 BENCH 117 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.207 BENCH 118 gate 948 quant 486 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.272 BENCH 119 gate 948 quant 487 net 22270 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.272 BENCH 120 gate 947 quant 487 net 22270 match 86 total 23790 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.323 BENCH 121 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.387 BENCH 122 gate 948 quant 486 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.387 BENCH 123 gate 948 quant 486 net 22271 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.439 BENCH 124 gate 947 quant 487 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.439 BENCH 125 gate 948 quant 487 net 22271 match 86 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.489 BENCH 126 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.541 BENCH 127 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.541 BENCH 128 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.605 BENCH 129 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.605 BENCH 130 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.658 BENCH 131 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.723 BENCH 132 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.723 BENCH 133 gate 948 quant 486 net 22270 match 88 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.789 BENCH 134 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.789 BENCH 135 gate 947 quant 487 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.839 BENCH 136 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.839 BENCH 137 gate 947 quant 487 net 22270 match 86 total 23790 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.905 BENCH 138 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.905 BENCH 139 gate 948 quant 486 net 22270 match 86 total 23790 us | no-ges 0.688 | sensor 0 raw 1
+1795081073.956 BENCH 140 gate 948 quant 487 net 22270 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.006 BENCH 141 gate 948 quant 486 net 22270 match 86 total 23790 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.006 BENCH 142 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.059 BENCH 143 gate 947 quant 487 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.124 BENCH 144 gate 948 quant 486 net 22271 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.124 BENCH 145 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.180 BENCH 146 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.180 BENCH 147 gate 948 quant 488 net 22270 match 86 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.240 BENCH 148 gate 947 quant 487 net 22271 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.240 BENCH 149 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.290 BENCH 150 gate 948 quant 486 net 22271 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.341 BENCH 151 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.341 BENCH 152 gate 948 quant 486 net 22270 match 88 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.406 BENCH 153 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.406 BENCH 154 gate 948 quant 486 net 22270 match 88 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.456 BENCH 155 gate 948 quant 488 net 22270 match 86 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.508 BENCH 156 gate 947 quant 487 net 22269 match 87 total 23790 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.508 BENCH 157 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.573 BENCH 158 gate 948 quant 486 net 22270 match 86 total 23790 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.573 BENCH 159 gate 948 quant 487 net 22269 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.623 BENCH 160 gate 948 quant 486 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.674 BENCH 161 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.674 BENCH 162 gate 946 quant 488 net 22270 match 86 total 23790 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.724 BENCH 163 gate 948 quant 486 net 22271 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.789 BENCH 164 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.789 BENCH 165 gate 948 quant 486 net 22271 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.840 BENCH 166 gate 947 quant 488 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.840 BENCH 167 gate 948 quant 486 net 22271 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.904 BENCH 168 gate 948 quant 488 net 22270 match 86 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.904 BENCH 169 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081074.955 BENCH 170 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.007 BENCH 171 gate 947 quant 487 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.007 BENCH 172 gate 948 quant 487 net 22270 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.066 BENCH 173 gate 948 quant 487 net 22269 match 88 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.122 BENCH 174 gate 947 quant 488 net 22270 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.122 BENCH 175 gate 948 quant 486 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.180 BENCH 176 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.180 BENCH 177 gate 948 quant 487 net 22269 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.238 BENCH 178 gate 948 quant 487 net 22270 match 86 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.300 BENCH 179 gate 947 quant 486 net 22270 match 87 total 23790 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.300 BENCH 180 gate 948 quant 486 net 22271 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.355 BENCH 181 gate 947 quant 487 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.355 BENCH 182 gate 948 quant 487 net 22271 match 86 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.406 BENCH 183 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.406 BENCH 184 gate 948 quant 486 net 22271 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.471 BENCH 185 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.533 BENCH 186 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.533 BENCH 187 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.588 BENCH 188 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.588 BENCH 189 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.649 BENCH 190 gate 948 quant 487 net 22269 match 88 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.649 BENCH 191 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.704 BENCH 192 gate 948 quant 487 net 22269 match 88 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.756 BENCH 193 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.756 BENCH 194 gate 948 quant 486 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.821 BENCH 195 gate 947 quant 488 net 22269 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.821 BENCH 196 gate 948 quant 486 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.873 BENCH 197 gate 948 quant 488 net 22269 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.937 BENCH 198 gate 948 quant 486 net 22270 match 87 total 23791 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.937 BENCH 199 gate 948 quant 487 net 22270 match 87 total 23792 us | no-ges 0.688 | sensor 0 raw 1
+1795081075.937 BENCHSUM runs 200 net mean 22269 min 22269 max 22271 total mean 23791 us, labels 10, 1031168 MACs
+1795081075.937 Done
+1795081075.937 
+1795081075.940 >>> sensorStart 0 0 0 0
+1795081075.990 mmwDemo:/>sensorStart 0 0 0 0
+1795081075.990 
+1795081075.990 Done
+1795081075.990 
+1795081075.990 >>> m1Cfg 1 2 10 1
+1795081076.054 mmwDemo:/>m1Cfg 1 2 10 1
+1795081076.054 
+1795081076.054 Done
+1795081076.054 

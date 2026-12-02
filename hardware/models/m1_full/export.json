@@ -1,0 +1,44 @@
+{
+ "tag": "m1_full",
+ "iwr1243_test": {
+  "n": 1023,
+  "acc_fp32": 1.0,
+  "acc_int8": 0.9912023460410557,
+  "agree_int8_fp32": 0.9912023460410557,
+  "emb_cos_mean": 0.93411785364151,
+  "emb_cos_min": 0.49934712052345276
+ },
+ "iwrl6432_s1": {
+  "n": 442,
+  "acc_fp32": 0.36199095022624433,
+  "acc_int8": 0.37104072398190047,
+  "agree_int8_fp32": 0.9615384615384616,
+  "emb_cos_mean": 0.9748528003692627,
+  "emb_cos_min": 0.9337393045425415
+ },
+ "codegen": {
+  "layers": 5,
+  "macs": 1031168,
+  "weights_bytes": 42400,
+  "arena_bytes": 8992,
+  "scratch_bytes": 1152,
+  "testdata_bytes": 19266,
+  "tests": 1
+ },
+ "bank": {
+  "labels": [
+   "no-ges",
+   "counter-clockwise",
+   "clockwise",
+   "push_up",
+   "push_down",
+   "zoom-in",
+   "zoom-out",
+   "left",
+   "right",
+   "none-ges"
+  ],
+  "dim": 64,
+  "bytes_int8": 680
+ }
+}

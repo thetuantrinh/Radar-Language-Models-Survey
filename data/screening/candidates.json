@@ -1,0 +1,1096 @@
+[
+ {
+  "rids": [
+   "OA178",
+   "OA177"
+  ],
+  "title": "SARLO-80: Worldwide Slant SAR Language Optic Dataset 80cm",
+  "year": "2026",
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "Multimodal foundation models have advanced rapidly thanks to large optical benchmarks, but comparable resources for synthetic aperture radar (SAR) remain limited. Existing SAR--optical datasets largely rely on low-resolution, intensity-only Ground Range Detected~(GRD) products and do not preserve complex-valued SAR measurements or native acquisition geometry, which restricts physically grounded multimodal learning. In particular, large-scale public datasets combining very-high-resolution (VHR) SAR SLC, aligned optical imagery, and natural-language descriptions are still lacking. We present a VHR SAR--optical--text dataset built from open-access Umbra spotlight acquisitions distributed as Sensor Independent Complex Data (SICD). From around 2,500 worldwide scenes (VV/HH, 20cm--2m native resolution), we standardize all SAR data to an 80cm slant-range grid via band-limited FFT resampling and tile the imagery into 1024 by 1024 patches. For each SAR patch, we retrieve a high-resolution optical tile and warp it into the SAR grid using local coordinate correspondences for local pixel-level alignment. We further generate three caption variants (SHORT/MID/LONG) per sample to support vision--language training and evaluation. Our dataset contains 119,566 triplets (complex and amplitude slant-range SAR patch, aligned optical patch, natural-language description) covering 257 locations across 72 countries and a broad range of land types and infrastructures. We release fixed train/validation/test splits and the full preprocessing and baseline code to enable reproducible benchmarks for multimodal alignment on cross-modal retrieval and conditional generation in native SAR geometry. The dataset is publicly available on the Hugging Face Hub at https://huggingface.co/datasets/ONERA/SARLO-80.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_ii)",
+  "screener_reason": "SAR-optical-text dataset with baselines for SAR-text cross-modal alignment and retrieval; unclear whether the baselines are SAR-text only or use optical as a co-equal input."
+ },
+ {
+  "rids": [
+   "TR244",
+   "TR245"
+  ],
+  "title": "A Large-Scale Multimodal Dataset and Benchmarks for Human Activity Scene Understanding and Reasoning",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "Multimodal human action recognition (HAR) leverages complementary sensors for activity classification. Beyond recognition, recent advances in large language models (LLMs) enable detailed descriptions and causal reasoning, motivating new tasks: human action understanding (HAU) and human action reasoning (HARn). However, most LLMs, especially large vision language models (LVLMs), struggle with non-RGB modalities such as depth, IMU, and mmWave due to the lack of large-scale data-caption resources. Existing HAR datasets mainly provide coarse data-label annotations, which are insufficient to capture fine-grained action dynamics needed for HAU and HARn. We consider two ground-truth pair types: (1) data label (discrete category) and (2) data caption (textual description). Naively generating captions from labels often lacks logical and spatiotemporal consistency. We introduce CUHK-X, a large-scale multimodal dataset and benchmark suite for HAR, HAU, and HARn. CUHK-X contains 58,445 samples covering 40 actions performed by 30 participants across two indoor environments. To improve caption consistency, we propose a prompt-based scene creation method that leverages LLMs to generate logically connected activity sequences, followed by human validation. CUHK-X includes three benchmarks with six evaluation tasks. Experiments report average accuracies of 76.52% (HAR), 40.76% (HAU), and 70.25% (HARn). CUHK-X aims to enable the community to apply and develop data-intensive learning methods for robust, multimodal human activity analysis. Project page and code: https://openaiotlab.github.io/CUHK-X/ and https://github.com/openaiotlab/CUHK-X.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "Multimodal HAR dataset/benchmark with mmWave data and LVLM understanding/reasoning tasks; unclear whether mmWave is evaluated alone or fused with RGB/IMU at inference."
+ },
+ {
+  "rids": [
+   "TR301"
+  ],
+  "title": "MASG: a conditional diffusion model for human motion spectrogram generation with multiple semantic attributes",
+  "year": 2026,
+  "venue": "IET conference proceedings.",
+  "type": "conference-paper",
+  "abstract": "Micro-Doppler radar spectrograms offer rich temporal-frequency patterns for human activity recognition (HAR), yet acquiring large-scale labeled data remains costly and time-consuming. To address this limitation, we propose a novel multi-conditional radar spectrogram generation task, where synthetic images are guided by natural language prompts encoding both person identification and action semantics. We introduce the Radar Spectrogram Generation Model (MASG), a CLIP-guided conditional diffusion framework that integrates a UNet-based denoising backbone with FiLM and cross-attention mechanisms for effective semantic injection. To enhance spectral structure and semantic fidelity, we incorporate frequency-aware loss terms including spectral entropy regularization and masked frequency distance. Extensive experiments show that MASG outperforms label-and concatenation-based baselines across single-and dual-condition settings. Evaluations using pretrained classifiers and confusion matrix analysis confirm MASG's ability to generate visually plausible, semantically faithful micro-Doppler spectrograms under multi-attribute textual control, demonstrating its potential for data-efficient radar-based HAR.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "CLIP-text-conditioned diffusion over micro-Doppler spectrograms (text-conditioned radar output via the text encoder); radar is the generated modality rather than an input to be understood."
+ },
+ {
+  "rids": [
+   "S2029"
+  ],
+  "title": "Boosting Multi-Class SAR Oriented Object Detection via Geo-Topology-Guided Diffusion Synthesis",
+  "year": 2026,
+  "venue": "Remote Sensing",
+  "type": "article",
+  "abstract": "Oriented object detection in Synthetic Aperture Radar (SAR) imagery plays an important role in remote sensing, but its performance is usually limited by the shortage of high-quality annotated samples. This problem is particularly prominent in multi-class scenarios, where different targets exhibit significantly different scattering characteristics, scale distributions, orientation variations, and background dependencies. Existing SAR sample synthesis methods are mostly designed for single-category targets or horizontal bounding box constraints, and suffer from insufficient category diversity, weak orientation controllability, and inadequate modeling of geo-topological relationships. To address these problems, this paper proposes the first diffusion-based sample generation method for multi-class SAR oriented object detection. A large-scale SAR image-geo-topological semantic text paired dataset is constructed, and a SAR text-to-image foundation model is pretrained based on Stable Diffusion, enabling the model to learn target categories, quantities, spatial distributions, and geo-topological relationships, thereby improving the geographic plausibility and scene consistency of generated results. Furthermore, a Direction Phase Shifting encoding strategy is proposed to alleviate the boundary discontinuity problem in rotation-angle representation and to achieve precise control of target location, scale, and orientation based on oriented bounding boxes. Meanwhile, an automated sample generation and label refinement pipeline is designed. More accurate oriented bounding boxes that better fit target contours are obtained through wavelet denoising and progressive SAM-2 segmentation, improving the annotation accuracy of synthetic samples. Experimental results show that our method can produce SAR images with diverse scattering characteristics, realistic background variations, and reasonable geo-topological relationships. The generated samples consistently improve detection performance on five baseline oriented object detectors, providing an effective data augmentation strategy for enhancing the robustness and generalization capability of SAR oriented object detection models.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "Stable-Diffusion SAR text-to-image foundation model trained on SAR image-text pairs (text-conditioned radar output); a generation-only use of language."
+ },
+ {
+  "rids": [
+   "TR058"
+  ],
+  "title": "Large Language Model-Enabled Sensing-Aided Communication",
+  "year": 2026,
+  "venue": "IEEE Transactions on Wireless Communications",
+  "type": "article",
+  "abstract": "Integrated sensing and communication (ISAC) is expected to enable the fifth-generation (5G) networks to provide ubiquitous communication and sensing. However, some high-dynamic scenarios hinder applications of conventional ISAC schemes owing to the high overhead and poor real-time performance. In this paper, we design a novel ISAC architecture and propose a large language model (LLM) based two-stage beamforming prediction scheme. Specifically, in the first stage, we develop an LLM-based approach to predict the future channel state information (CSI) according to the history echoes. Via the data preprocessing and supervised fine-tuning, the LLM can achieve effective channel prediction task with unstructured data. In the second stage, according to the predicted/estimated CSI, we formulate a beamforming optimization problem to maximize the achievable sum rate while satisfying the quality of service (QoS). Then, we propose a Primary-dual network with the unsupervised adversarial learning to handle it, facilitating the on-line beamforming. Simulation results verify that, compared with the benchmarks, our proposed beamforming prediction scheme not only enjoys a higher channel prediction accuracy but also achieves a better balance between the performance and computational complexity.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "Fine-tuned LLM predicts CSI from historical ISAC echoes; unclear whether the echoes count as radar measurements, and the output is CSI rather than language."
+ },
+ {
+  "rids": [
+   "OA255"
+  ],
+  "title": "Retrieval-Augmented Ship Detection in SAR Imagery Using Bi-LSTM and Big Transfer Network",
+  "year": "2025",
+  "venue": "",
+  "type": "conference-paper",
+  "abstract": "Retrieval-Augmented Generation (RAG)-based image analysis combines info retrieval with generative AI to enhance visual understanding. In this approach, relevant external data (like annotated images, medical records, or textual descriptions) is retrieved based on an input image. The retrieved context is then used by a generative model to produce more accurate and informative outputs, such as captions, diagnoses, or scene explanations. This fusion improves interpretability, especially in complex or low-data scenarios. This study presents a RAG framework for ship detection using multi-modal remote sensing data. The proposed RAG-BiT-BiLSTM model consists of two primary modules: (i) Retrieval Mechanism and (ii) Generation Model. The Knowledge Base (KB) is constructed using Contrast-Limited Adaptive Histogram Equalization (CLAHE) for image enhancement and TF-IDF for text data processing. The KB is developed using Sentinel-1, TerraSAR-X, RADARSAT-2, SAR-Ship-Dataset, SSDD, OpenSARShip, HRSID, LS-SSDD-v1.0, and AIR-SARShip datasets. For retrieval, an unsupervised text-image retrieval approach is introduced, where Visual Big Transfer (BiT) models extract image representations, and Bi-LSTM encodes textual descriptions. An unsupervised embedding loss optimizes the alignment of image-text features while ensuring distinct feature separation. The model efficiently processes image and text queries, enhancing detection and classification performance. Performance evaluation shows higher accuracy, faster inference (0.12s), and improved throughput (350 images/sec) compared to other models. The proposed RAG-BiT-BiLSTM model demonstrates robust generalization, lower computational cost, and superior retrieval accuracy, making it well-suited for maritime surveillance and remote sensing applications.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_ii)",
+  "screener_reason": "SAR ship images aligned with Bi-LSTM text embeddings for image-text retrieval (radar-text contrastive-style RAG)."
+ },
+ {
+  "rids": [
+   "OA252",
+   "OA251"
+  ],
+  "title": "Omni-Weather: A Unified Multimodal Model for Weather Radar Understanding and Generation",
+  "year": "2025",
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "Weather modeling requires both accurate prediction and mechanistic interpretation, yet existing methods treat these goals in isolation, separating generation from understanding. To address this gap, we present Omni-Weather, the first multimodal foundation model that unifies weather generation and understanding within a single architecture. Omni-Weather integrates a radar encoder for weather generation tasks, followed by unified processing using a shared self-attention mechanism. Moreover, we construct a Chain-of-Thought dataset for causal reasoning in weather generation, enabling interpretable outputs and improved perceptual quality. Extensive experiments show Omni-Weather achieves state-of-the-art performance in both weather generation and understanding. Our findings further indicate that generative and understanding tasks in the weather domain can mutually enhance each other. Omni-Weather also demonstrates the feasibility and value of unifying weather generation and understanding.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_ii)",
+  "screener_reason": "A unified multimodal model with a weather radar encoder produces understanding and chain-of-thought reasoning outputs; the exact language backbone is not detailed."
+ },
+ {
+  "rids": [
+   "OA010"
+  ],
+  "title": "SAR Strikes Back: A New Hope for RSVQA",
+  "year": "2025",
+  "venue": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+  "type": "preprint",
+  "abstract": "Remote sensing visual question answering (RSVQA) is a task that automatically extracts information from satellite images. It then processes a question to predict the answer from the images in textual form, helping with the interpretation of the image. While different methods have been proposed to extract information from optical images with different spectral bands and resolutions, only recently have some preliminary studies started exploring very high-resolution synthetic aperture radar (SAR) data. These studies leverage SAR’s ability to capture electromagnetic information and operate in all atmospheric conditions. However, no research has compared the results obtained using SAR and optical imagery or explored methods to fuse the two modalities effectively. This work investigates the integration of SAR images into the RSVQA task exploring the most effective way to combine them with optical images. In our research, we carry out a study on different pipelines for the task of RSVQA taking into account information from both SAR and optical data. To this purpose, we also present a dataset that allows for the introduction of SAR images in the RSVQA framework. We study two different pipelines for RSVQA to include SAR modality and introduce a dataset enabling SAR-based RSVQA. The first model is an end-to-end approach while the second is a two-stage framework. In the latter, relevant information is extracted from SAR, before being translated into natural language to be used in the second step, which only relies on a language model to provide the answer. Our results show that the second pipeline achieves strong performance using SAR alone, yielding an improvement of nearly 10% in overall accuracy compared to the first one. We then explore various types of fusion methods to use SAR and optical images together. A fusion at the decision level achieves the best results on the proposed dataset, with a final F1-micro score of 75.00% and an F1-average of 81.21% for classification, as well as an overall accuracy of 75.49% for VQA. We show that SAR data offers additional information when fused with the optical modality, particularly for questions related to specific land cover classes, such as water areas.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_dup)",
+  "screener_reason": "Proposes SAR-only RSVQA pipelines, including SAR-to-text-to-LM, that perform well alone; optical fusion is an additional study."
+ },
+ {
+  "rids": [
+   "TR085"
+  ],
+  "title": "Language-driven vision: enhancing GPR target recognition via DINO with large language model semantic guidance",
+  "year": 2026,
+  "venue": "IET conference proceedings.",
+  "type": "conference-paper",
+  "abstract": "Ground penetrating radar (GPR) has become widely used for detecting underground structures. However, challenges such as limited semantic understanding of detected targets and the inability to respond to user queries in a meaningful way still persist. To address these issues, we propose a novel framework that integrates the DINO detection network with a large language model (LLM) for semantic query-based interpretation and contextual anomaly classification. While LLM has limited language-image interaction capabilities, especially in target detection, we enhance their performance by externally integrating the DINO model. This framework improves target detection accuracy in noisy GPR environments and enables semantic understanding through interactive, context-aware dialogue with users. The framework allows real-time detection and interpretation of underground anomalies, such as rebar, pipes, and voids, while providing users with the ability to ask detailed questions. Experimental results demonstrate the framework’s effectiveness in both target detection and user interaction, offering a more intelligent approach to GPR image analysis.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "GPR images are processed by DINO detection coupled to an LLM for semantic querying and dialogue; the coupling mechanism details are unclear."
+ },
+ {
+  "rids": [
+   "OA233"
+  ],
+  "title": "Poster: KeyRadar: Contactless Touchscreen Keystroke Inference via mmWave Sensing and Language Models",
+  "year": "2025",
+  "venue": "",
+  "type": "conference-paper",
+  "abstract": "We present KeyRadar, a contactless keystroke inference system that leverages mmWave radar to capture fine-grained 2D motion signals from virtual keypresses on touchscreen devices. Unlike existing visual or acoustic side-channel methods, KeyRadar uses a MIMO radar array to sense subtle back-surface vibrations and employs a hybrid CNN-Transformer model for accurate single-key recognition. To reconstruct full text input, it combines a Tire-based decoding algorithm with a large language model for semantic correction. Evaluated on a nine-key touchscreen in various user conditions, KeyRadar achieves more than 77% single-key precision and 0.8 + semantic similarity, demonstrating a practical and stealthy threat to input privacy.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_ii)",
+  "screener_reason": "Radar-derived keystroke estimates are passed to an LLM for semantic text reconstruction (M4a-like serialization)."
+ },
+ {
+  "rids": [
+   "S2083"
+  ],
+  "title": "RadarAgent: Agentic Tool Utilization for Radar-to-Language Understanding",
+  "year": 2026,
+  "venue": "Proceedings of the 4th International Workshop on Human-Centered Sensing, Modeling, and Intelligent Systems",
+  "type": "article",
+  "abstract": "MmWave radar senses human motion without recording appearance or identity, which makes it attractive for privacy-aware applications. However, its raw point clouds and signal-level features are hard for people to read. Existing radar-language models make such data queryable by training a radar tokenizer aligned to a language model, at the cost of specialized pipelines, paired data, and architecture-specific engineering. We present RadarAgent, an agentic framework that exposes radar processing as callable tools and lets a foundation model reason over them to describe motion in natural language, with no radar-token pretraining. In HumanML3D-style motion captioning, it exceeds the Radar-LLM baseline on key semantic metrics across several backbones, improving ROUGE-L from 36.0 to 39.6 and BERTScore from 83.3 to 90.7, and tool calling clearly outperforms flat feature prompting.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "A foundation model reasons over radar-processing tools to describe mmWave radar motion in natural language."
+ },
+ {
+  "rids": [
+   "OA131"
+  ],
+  "title": "Knowledge Transfer Method for Vision-language Models for Processing Synthetic Aperture Radar Images",
+  "year": "2026",
+  "venue": "DOAJ (DOAJ: Directory of Open Access Journals)",
+  "type": "article",
+  "abstract": "A large-scale Vision-Language Model (VLM) pre-trained on massive image-text datasets performs well when processing natural images. However, there are two major challenges in applying it to Synthetic Aperture Radar (SAR) images: (1) The high cost of high-quality text annotation limits the construction of SAR image-text paired datasets, and (2) The considerable differences in image features between SAR images and optical natural images increase the difficulty of cross-domain knowledge transfer. To address these problems, this study developed a knowledge transfer method for VLM tailored to SAR images. First, this study leveraged paired SAR and optical remote sensing images and employed a generative VLM to automatically produce textual descriptions of the optical images, thereby indirectly constructing a low-cost SAR-text paired dataset. Second, a two-stage transfer strategy was designed to address the large domain discrepancy between natural and SAR images, reducing the difficulty of each transfer stage. Finally, experimental validation was conducted through the zero-shot scene classification, image retrieval, and object recognition of SAR images. The results demonstrated that the proposed method enables effective knowledge transfer from a large-scale VLM to the SAR image domain.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_ii)",
+  "screener_reason": "A VLM is transferred to SAR via SAR-text pairs (optical used only to generate training text) for zero-shot SAR classification and retrieval (M1)."
+ },
+ {
+  "rids": [
+   "TR243"
+  ],
+  "title": "A Cross-Domain Tool-Augmented Vision–Language Framework for Remote Sensing Image Understanding",
+  "year": 2026,
+  "venue": "Remote Sensing",
+  "type": "article",
+  "abstract": "Vision–language models (VLMs) hold considerable potential for interpreting large-scale remote sensing (RS) archives, which are critical for applications such as environmental monitoring, disaster response, and urban planning. However, general-purpose VLMs primarily target optical imagery and often underperform on RS tasks, while existing RS-specific VLMs still struggle with fine-grained understanding. To address these limitations, we propose GeoPilot, a tool-augmented multimodal assistant tailored for RS scenarios. GeoPilot interprets user instructions, autonomously determines whether to invoke external tools, and synthesizes their outputs to generate precise responses. A key capability of our approach is its ability to process both optical and Synthetic Aperture Radar (SAR) imagery, supporting representative tasks such as visual grounding, object detection, segmentation, and cross-domain reasoning. To support this setting, we construct a novel large-scale RS instruction dataset that jointly supports optical and SAR imagery together with explicit tool use reasoning traces, addressing the critical challenge of task-specific data scarcity. We also introduce GeoPilotBench, a benchmark for cross-domain, multi-task dialogue and tool-aware evaluation in RS, and use it to assess GeoPilot across representative tasks. Experimental results show that GeoPilot achieves strong task planning accuracy (92.6% overall planning accuracy) and competitive performance on VQA, SAR understanding, and referring object detection. End-to-end evaluation further confirms that GeoPilot’s learned tool policy introduces only limited overhead compared to standalone tool execution, demonstrating its practical value as a tool-augmented RS assistant.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "Tool-augmented RS VLM that processes SAR imagery for SAR understanding; unclear whether SAR is ever fused with co-equal optical input at inference."
+ },
+ {
+  "rids": [
+   "OA006",
+   "OA007"
+  ],
+  "title": "When Marine Radar Target Detection Meets Pretrained Large Language Models",
+  "year": "2025",
+  "venue": "",
+  "type": "conference-paper",
+  "abstract": "Deep learning (DL) methods are widely used to extract high-dimensional patterns from the sequence features of radar echo signals. However, conventional DL algorithms face challenges such as redundant feature segments, and constraints from restricted model sizes. To address these issues, we propose a framework that integrates feature preprocessing with large language models (LLMs). Our preprocessing module tokenizes radar sequence features, applies a patch selection algorithm to filter out uninformative segments, and projects the selected patches into embeddings compatible with the feature space of pre-trained LLMs. Leveraging these refined embeddings, we incorporate a pre-trained LLM, fine-tuning only the normalization layers to reduce training burdens while enhancing performance. Experiments on measured datasets demonstrate that the proposed method significantly outperforms the state-of-the-art baselines on supervised learning tests.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_dup)",
+  "screener_reason": "Marine radar echo features tokenized and projected into pretrained LLM embedding space (M2); output is detection via LLM backbone."
+ },
+ {
+  "rids": [
+   "OA230"
+  ],
+  "title": "Generative AI-driven Wireless Amodal Sensing Using MmWave Radar",
+  "year": "2025",
+  "venue": "",
+  "type": "conference-paper",
+  "abstract": "Millimeter-wave (mmWave) radar has emerged as a promising sensing technology for various applications due to its capabilities of all-weather operation and direct velocity measurement. However, existing mmWave radar schemes exhibit significant shape reconstruction errors when the target is partially occluded by obstacles. To address this issue, we propose a wireless amodal sensing paradigm that supports the shape reconstruction of the occluded target using a single mmWave radar. The basic idea is to first extract the features from the mmWave point cloud of the occluded target, and then leverage pre-trained generative models to complete the whole shape based on these features. New challenges have arisen that mmWave radar point clouds are inherently sparse, containing measurement noise that reduces the accuracy of feature extraction, thus resulting in degraded shape reconstruction quality. To tackle these challenges, we propose WASNet that incorporates a radar cross section (RCS)-enhanced geometric feature extraction module to suppress measurement noise and a Vision-Language Model (VLM)-based semantic injection module to enhance the shape reconstruction accuracy by extracting semantic features. Experiments demonstrate the effectiveness and robustness of the proposed scheme, which achieves a 70.5% reduction in point cloud reconstruction error compared with baselines.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_ii)",
+  "screener_reason": "mmWave radar point clouds with a VLM-based semantic injection module for shape reconstruction; unclear what the VLM ingests and whether any non-radar input is used at inference."
+ },
+ {
+  "rids": [
+   "TR234",
+   "TR026"
+  ],
+  "title": "EarthDial: Turning Multi-sensory Earth Observations to Interactive Dialogues",
+  "year": 2024,
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "Automated analysis of vast Earth observation data via interactive Vision-Language Models (VLMs) can unlock new opportunities for environmental monitoring, disaster response, and {resource management}. Existing generic VLMs do not perform well on Remote Sensing data, while the recent Geo-spatial VLMs remain restricted to a fixed resolution and few sensor modalities. In this paper, we introduce EarthDial, a conversational assistant specifically designed for Earth Observation (EO) data, transforming complex, multi-sensory Earth observations into interactive, natural language dialogues. EarthDial supports multi-spectral, multi-temporal, and multi-resolution imagery, enabling a wide range of remote sensing tasks, including classification, detection, captioning, question answering, visual reasoning, and visual grounding. To achieve this, we introduce an extensive instruction tuning dataset comprising over 11.11M instruction pairs covering RGB, Synthetic Aperture Radar (SAR), and multispectral modalities such as Near-Infrared (NIR) and infrared. Furthermore, EarthDial handles bi-temporal and multi-temporal sequence analysis for applications like change detection. Our extensive experimental results on 44 downstream datasets demonstrate that EarthDial outperforms existing generic and domain-specific models, achieving better generalization across various EO tasks. Our source codes and pre-trained models are at https://github.com/hiyamdebary/EarthDial.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "EO conversational VLM instruction-tuned on SAR among modalities; SAR tasks plausibly radar-only at inference, but multi-sensor handling unclear."
+ },
+ {
+  "rids": [
+   "OA244"
+  ],
+  "title": "SARChat-Bench-2M: A Multi-Task Vision-Language Benchmark for SAR Image Interpretation",
+  "year": "2025",
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "As a powerful all-weather Earth observation tool, synthetic aperture radar (SAR) remote sensing enables critical military reconnaissance, maritime surveillance, and infrastructure monitoring. Although Vision language models (VLMs) have made remarkable progress in natural language processing and image understanding, their applications remain limited in professional domains due to insufficient domain expertise. This paper innovatively proposes the first large-scale multimodal dialogue dataset for SAR images, named SARChat-2M, which contains approximately 2 million high-quality image-text pairs, encompasses diverse scenarios with detailed target annotations. This dataset not only supports several key tasks such as visual understanding and object detection tasks, but also has unique innovative aspects: this study develop a visual-language dataset and benchmark for the SAR domain, enabling and evaluating VLMs' capabilities in SAR image interpretation, which provides a paradigmatic framework for constructing multimodal datasets across various remote sensing vertical domains. Through experiments on 16 mainstream VLMs, the effectiveness of the dataset has been fully verified. The project will be released at https://github.com/JimmyMa99/SARChat.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_ii)",
+  "screener_reason": "SAR image-text dialogue dataset/benchmark for VLMs interpreting SAR imagery (M2)."
+ },
+ {
+  "rids": [
+   "S2031"
+  ],
+  "title": "Bridging Optical Appearance and SAR Scattering With Vision-Language Prototypes for Zero-Shot Target Recognition",
+  "year": 2026,
+  "venue": "IEEE Geoscience and Remote Sensing Letters",
+  "type": "article",
+  "abstract": "Supervised synthetic aperture radar (SAR) automatic target recognition (ATR) methods rely on a closed-set assumption and struggle to recognize unseen target categories without labeled SAR samples. Zero-shot learning (ZSL) offers a promising solution by transferring knowledge from seen classes and external semantic priors. However, linguistic prototypes are weakly related to SAR scattering characteristics, and vision-language model (VLM) priors learned from optical image–text pairs cannot be directly transferred to SAR representations. To bridge optical appearance and SAR scattering, this letter proposes a prototype alignment framework (VLPA) via vision-language prototypes. The proposed method constructs vision-language prototypes by injecting text-guided optical residuals into textual semantic anchors, producing visually grounded category representations for both seen and unseen classes. A SAR-guided prototype alignment strategy is further designed to align SAR scattering features with the prototype space while preserving cross-modal relational consistency. Experiments show that VLPA consistently outperforms existing methods, achieving maximum Top-1 and harmonic mean gains of 1.91% and 1.53% on ATRNet-STAR, and 1.67% and 1.69% on FUSARShip with FGSC-23, respectively. These results demonstrate that vision-language prototypes provide an effective bridge for improving zero-shot SAR target understanding.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "SAR features aligned to vision-language (text-anchored) prototypes for zero-shot ATR (M1-like); optical used only for prototype construction."
+ },
+ {
+  "rids": [
+   "OA115"
+  ],
+  "title": "BREATH: A Bio-Radar Embodied Agent for Tonal and Human-Aware Diffusion Music Generation",
+  "year": "2025",
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "We present a multimodal system for personalized music generation that integrates physiological sensing, LLM-based reasoning, and controllable audio synthesis. A millimeter-wave radar sensor non-invasively captures heart rate and respiration rate. These physiological signals, combined with environmental state, are interpreted by a reasoning agent to infer symbolic musical descriptors, such as tempo, mood intensity, and traditional Chinese pentatonic modes, which are then expressed as structured prompts to guide a diffusion-based audio model in synthesizing expressive melodies. The system emphasizes cultural grounding through tonal embeddings and enables adaptive, embodied music interaction. To evaluate the system, we adopt a research-creation methodology combining case studies, expert feedback, and targeted control experiments. Results show that physiological variations can modulate musical features in meaningful ways, and tonal conditioning enhances alignment with intended modal characteristics. Expert users reported that the system affords intuitive, culturally resonant musical responses and highlighted its potential for therapeutic and interactive applications. This work demonstrates a novel bio-musical feedback loop linking radar-based sensing, prompt reasoning, and generative audio modeling.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_i)",
+  "screener_reason": "mmWave radar-derived heart/respiration rates interpreted by LLM reasoning agent into prompts (M4a); 'environmental state' input role unclear."
+ },
+ {
+  "rids": [
+   "OA181"
+  ],
+  "title": "Text4Radar-V2X: Text-guided 4D Radar for Cooperative 3D Object Detection",
+  "year": "2026",
+  "venue": "",
+  "type": "conference-paper",
+  "abstract": "Vehicle-to-Everything (V2X) perception enhances 3D object detection by extending sensing range and mitigating occlusions through information sharing between infrastructure- and vehicle-mounted sensors. Among various sensing modalities, 4D radar has attracted increasing attention for V2X perception due to its ability to provide 3D point clouds and velocity measurements, as well as its robustness under adverse weather. However, 4D radar point clouds remain sparse and noisy. Recent advances in vision-language models (VLMs) have enabled high-level scene understanding from visual inputs, with strong generalization to complex and unseen scenes. Motivated by this, we propose a novel 4D radar and text fusion framework, Text4Radar-V2X, which leverages text semantics to compensate for the sparsity of 4D radar features. Specifically, we introduce a view-specific asymmetric text-generation strategy. The generated Q&A pairs contain background structural semantics from infrastructure perspectives and foreground object semantics from vehicle perspectives. Furthermore, we design a dual-branch text-driven interaction to hierarchically integrate asymmetric text with 4D radar point clouds. Extensive experiments on the V2X-R dataset demonstrate that our method achieves the best mAP at IoU thresholds of 0.3 and 0.5, with improvements of 2.52% and 2.07%, respectively.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_ii)",
+  "screener_reason": "4D radar fused with VLM-generated text via text-driven interaction; unclear whether text is generated from camera images at inference (possible excl_iv)."
+ },
+ {
+  "rids": [
+   "OA003"
+  ],
+  "title": "RAGent: Physics-Aware Agentic Reasoning for Training-Free mmWave Human Activity Recognition",
+  "year": "2026",
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "Millimeter-wave (mmWave) radar enables privacy-preserving human activity recognition (HAR), yet real-world deployment remains hindered by costly annotation and poor transferability under domain shift. Although prior efforts partially alleviate these challenges, most still require retraining or adaptation for each new deployment setting. This keeps mmWave HAR in a repeated collect-tune-redeploy cycle, making scalable real-world deployment difficult. In this paper, we present RAGent, a deployment-time training-free framework for mmWave HAR that reformulates recognition as evidence-grounded inference over reusable radar knowledge rather than deployment-specific model optimization. Offline, RAGent constructs a reusable radar knowledge base through constrained cross-modal supervision, where a Vision-Language Model (VLM) transfers activity semantics from synchronized videos to paired radar segments without manual radar annotation. At deployment time, RAGent recognizes activities from radar alone by retrieving physically comparable precedents in an explicit kinematic space and resolving the final label through structured multi-role reasoning. The reasoning protocol is further refined offline through zero-gradient self-evolution. Extensive experiments on a self-collected dataset show that RAGent achieves 93.39% accuracy without per-domain retraining or target-domain adaptation, while generalizing robustly across domains.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_dup)",
+  "screener_reason": "Radar-only inference with retrieval over radar kinematic knowledge and LLM multi-role reasoning (M4a); video/VLM used only offline for supervision."
+ },
+ {
+  "rids": [
+   "TR007",
+   "TR000"
+  ],
+  "title": "EarthGPT: A Universal Multi-modal Large Language Model for Multi-sensor Image Comprehension in Remote Sensing Domain",
+  "year": 2024,
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "Multi-modal large language models (MLLMs) have demonstrated remarkable success in vision and visual-language tasks within the natural image domain. Owing to the significant diversities between the natural and remote sensing (RS) images, the development of MLLMs in the RS domain is still in the infant stage. To fill the gap, a pioneer MLLM named EarthGPT integrating various multi-sensor RS interpretation tasks uniformly is proposed in this paper for universal RS image comprehension. In EarthGPT, three key techniques are developed including a visual-enhanced perception mechanism, a cross-modal mutual comprehension approach, and a unified instruction tuning method for multi-sensor multi-task in the RS domain. More importantly, a dataset named MMRS-1M featuring large-scale multi-sensor multi-modal RS instruction-following is constructed, comprising over 1M image-text pairs based on 34 existing diverse RS datasets and including multi-sensor images such as optical, synthetic aperture radar (SAR), and infrared. The MMRS-1M dataset addresses the drawback of MLLMs on RS expert knowledge and stimulates the development of MLLMs in the RS domain. Extensive experiments are conducted, demonstrating the EarthGPT's superior performance in various RS visual interpretation tasks compared with the other specialist models and MLLMs, proving the effectiveness of the proposed EarthGPT and offering a versatile paradigm for open-set reasoning tasks.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "MLLM instruction-tuned on multi-sensor RS including SAR image-text pairs; SAR images are ingested as standalone inputs to the language model (M2). Unclear: SAR samples may be a minor share of a model that mostly handles optical images."
+ },
+ {
+  "rids": [
+   "S2040"
+  ],
+  "title": "RadarMind: Explainable Chain-of-Thought Reasoning for SAR Image Interpretation With Large Vision-Language Models",
+  "year": 2026,
+  "venue": "IEEE Transactions on Aerospace and Electronic Systems",
+  "type": "article",
+  "abstract": "The interpretation of synthetic aperture radar (SAR) imagery for high-stakes applications necessitates fine-grained semantic analysis, verifiable explanations, and human-in-the-loop interaction. Conventional proxy tasks like detection or recognition are fundamentally inadequate for meeting these cognitive demands. While contrastive learning methods have attempted cross-modal alignment for SAR, they remain limited to retrieval and lack the generative capacity required for dialogue and complex reasoning. Large vision-language models (LVLMs) offer a promising direction, yet their direct application is severely restricted by the inherent optical-SAR modality gap, rendering them incapable of reliably performing SAR interpretation. This challenge is rooted in two critical impediments: 1) a data bottleneck, defined by the linguistic monotony of template-based benchmarks; and 2) a methodological bottleneck, where standard supervised fine-tuning (SFT) fails to cultivate the multistep reasoning abilities essential for the task. To overcome these limitations, we propose a dual solution: the SARLingua benchmark and the cognitive scaffolding framework (CSF). We first address the data challenge by introducing SARLingua, a large-scale, multitask question-answering corpus comprising over 4.4 million image–text pairs, designed for robust training and evaluation across diverse SAR understanding tasks. Subsequently, we train RadarMind, an SAR-specialized LVLM, using CSF, an SAR-specific integration and adaptation framework that progressively combines transferable reasoning acquisition, SAR-domain visual-semantic adaptation, and task-specific reasoning refinement. The framework refines task-specific chain-of-thought capabilities with a task-adaptive hybrid reward mechanism that selects appropriate feedback signals across captioning, open-ended visual question answering (VQA), and closed-set VQA, balancing lexical fidelity with semantic depth. Extensive experiments show that RadarMind achieves state-of-the-art performance and externalizes transparent, step-by-step reasoning, marking a shift toward explainable SAR intelligence. Human evaluation further indicates that RadarMind improves the logical soundness and image-evidence consistency of its reasoning traces compared with the SFT baseline. Code, SARLingua annotations, data splits, and model checkpoints will be released to facilitate future research.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "SAR-specialized LVLM (RadarMind) fine-tuned on SAR image-text pairs and producing reasoning text from SAR alone (M2)."
+ },
+ {
+  "rids": [
+   "TR018"
+  ],
+  "title": "Scattering Aware Episodic Adaptation for Few-Shot HRRP ATR Using Large Language Models",
+  "year": 2026,
+  "venue": "IEEE Transactions on Aerospace and Electronic Systems",
+  "type": "article",
+  "abstract": "High-resolution range profile (HRRP) provides compact one-dimensional electromagnetic scattering representations but faces challenges due to signal ambiguity and the scarcity of labeled data for unseen target classes. Recently, Large Language Models (LLMs) have demonstrated potential by leveraging pre-trained semantic knowledge via In-Context Learning (ICL). However, a fundamental modality gap persists: the semantic space of frozen LLMs, evolved from natural language, is inherently misaligned with the non-Euclidean manifolds of electromagnetic scattering, resulting in a lack of sensitivity to fine-grained signal discriminators. To bridge this gap via manifold alignment, we propose Scattering-aware Episodic Adaptation via Semantics (SEAS), a unified framework that enhances the reasoning capabilities of LLMs with domain-specific signal alignment. Specifically, we conceptualize a hybrid episodic adaptation mechanism that combines the implicit, attention-based reasoning of frozen LLMs with an explicit, gradient-based outer loop facilitated by Low-Rank Adaptation (LoRA). To bridge the gap between radar signals and textual semantics, we introduce the Scattering-Aware Episodic Construction (SEAC) pipeline, which transforms HRRP measurements into fidelity-validated instruction episodes. Extensive empirical validation demonstrates that SEAS effectively aligns internal semantic representations with radar signal manifolds. Notably, SEAS enables Qwen3-8B to outperform current LLM-based HRRP ATR baselines including DeepSeekV3.2-Exp and Qwen3-max, while our scaled-up variant achieves a 31.6% relative improvement over the strongest baseline.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "HRRP measurements are turned into instruction episodes for a LoRA-adapted LLM (Qwen3-8B) for ATR; radar-only input."
+ },
+ {
+  "rids": [
+   "OA229"
+  ],
+  "title": "Demo: Amodal Instance Segmentation Using MmWave Radar",
+  "year": "2025",
+  "venue": "",
+  "type": "conference-paper",
+  "abstract": "Amodal sensing enables the shape reconstruction of occluded objects, facilitating a wide range of sensing applications in complex environments. However, traditional amodal sensing methods based on cameras or LiDAR suffer from privacy issues and performance degradation under poor weather conditions. In this demo, we present a wireless amodal sensing system that leverages mmWave signals to improve robustness and protect privacy. The system first segments the obtained mmWave point clouds into individual object instances, and then reconstructs their complete shapes. Unlike camera and LiDAR-based methods, it is challenging to realize wireless amodal sensing due to the measurement errors caused by wireless channel noise and the data sparsity. To address these challenges, we first design an RCS-enhanced error suppression module to mitigate measurement errors by leveraging the negative correlation between radar cross-section (RCS) values and noise. For the data sparsity, we utilize a modified Transformer architecture to extract diverse geometric features at multiple scales, and incorporate a fine-tuned vision-language model (VLM) to generate semantic features that describe object classes. The geometric and semantic features are finally fused to reconstruct complete object shapes using pre-trained generative models. The effectiveness of the proposed system is demonstrated through extensive experiments in real-world scenarios.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_ii)",
+  "screener_reason": "A fine-tuned VLM generates semantic class features from mmWave point clouds, which feed shape reconstruction. Unclear: what the VLM ingests, and whether it produces language output."
+ },
+ {
+  "rids": [
+   "S2043"
+  ],
+  "title": "LLM-Empowered Syntactic Parsing With In-Context Learning for Multifunction Radar",
+  "year": 2026,
+  "venue": "IEEE Transactions on Aerospace and Electronic Systems",
+  "type": "article",
+  "abstract": "Existing end-to-end (End2End) methods for multifunction radar syntactic analysis in spectrum surveillance face significant performance limitations when processing long and variable-length sequences, limiting their effectiveness in real-world applications. To overcome these limitations, we propose an large language model (LLM)-empowered two-stage syntactic-parsing method integrating phrase class recognition with in-context learning. Rather than relying on handcrafted production rules or explicit transition constraints, our approach provides the LLM with a predefined grammar vocabulary through the prompt and leverages its inductive reasoning capabilities to infer syntactic structures, resulting in substantial improvements in parsing performance. Comprehensive experimental evaluation demonstrates the effectiveness of LLM integration for structured radar signal analysis and establish design principles for deploying such methods in practical electronic intelligence workflows.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "LLM parses intercepted multifunction-radar pulse sequences through in-context prompts with a grammar vocabulary (EW, M4a/M4b). Unclear: the exact radar representation that enters the prompt."
+ },
+ {
+  "rids": [
+   "TR010"
+  ],
+  "title": "Automated Interpretation of Non-Destructive Evaluation Contour Maps Using Large Language Models for Bridge Condition Assessment",
+  "year": 2024,
+  "venue": "",
+  "type": "conference-paper",
+  "abstract": "Bridge maintenance and safety are essential for transportation authorities, and Non-Destructive Evaluation (NDE) techniques are critical to assessing structural integrity. However, interpreting NDE data can be time-consuming and requires expertise, potentially delaying decision-making. Recent advancements in Large Language Models (LLMs) offer new ways to automate and improve this analysis. This pilot study introduces a holistic assessment of LLM capabilities for interpreting NDE contour maps and demonstrates the effectiveness of LLMs in providing detailed bridge condition analyses. It establishes a framework for integrating LLMs into bridge inspection workflows, indicating that LLM-assisted analysis can enhance efficiency without compromising accuracy. In this study, several state-of-the-art LLMs are explored with prompts specifically designed to enhance the quality of image descriptions, which are applied to interpret five different NDE contour maps obtained through technologies such as Ground Penetrating Radar (GPR), Electrical Resistivity (ER), Impact-Echo (IE), and Ultrasonic Surface Waves (USW) for assessing bridge conditions. Each LLM model is evaluated based on its ability to produce detailed descriptions, identify defects, provide actionable recommendations, and demonstrate overall accuracy. The research indicates that the ChatGPT-4, Claude 3.5 Sonnet, CogVLM2, and ShareGPT4V models provide better image descriptions, effectively covering a wide range of topics related to the bridge’s condition. The outputs from these four models are subsequently summarized using five different LLMs to form a comprehensive overview of the bridge. Notably, LLMs ChatGPT-4 and Claude 3.5 Sonnet generate more detailed and effective summaries. The findings suggest that LLMs have the potential to significantly improve the efficiency and accuracy of infrastructure evaluation processes. This pilot study presents an innovative approach that leverages LLMs for image captioning in parallel and summarization, enabling faster decision-making in bridge maintenance and enhancing infrastructure management and safety assessments.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "Off-the-shelf VLMs/LLMs interpret rendered GPR contour maps (M4b). Unclear: the final summary also merges non-radar NDE maps (ER, IE, USW)."
+ },
+ {
+  "rids": [
+   "TR055"
+  ],
+  "title": "VGRSS: Datasets and Models for Visual Grounding in Remote Sensing Ship Images",
+  "year": 2025,
+  "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+  "type": "article",
+  "abstract": "This paper introduces a task named Visual Grounding of Remote Sensing Ship Images (VGRSS). The goal of VGRSS is to locate ship objects in remote sensing images guided by natural language. Extensive research has been conducted on multimodal processing of remote sensing images and text to retrieve rich information from remote sensing images using natural language. However, due to the unique characteristics of remote sensing ship images, ship localization using natural language remains a challenge. Therefore, in this work, we construct datasets for the VGRSS task and explore deep learning models. Specifically, our contributions can be summarized as follows: First, we construct two remote sensing ship datasets for visual grounding. One is based on the optical remote sensing dataset, named RSSVG, while the other is based on the synthetic aperture radar (SAR) dataset, named SARVG. Second, we propose a Language-Guided Visual Feature Enhancement (LVFE) module. This module enhances visual features through language guidance before Visual-Linguistic Fusion. Third, we propose a Visual-Linguistic Fusion (VLF) module based on multimodal feature stacking. This module inputs the stacked language and visual features, and then performs feature fusion using a Transformer, enabling effective cross-modal interaction and integration. Fourth, we introduce a novel loss calculation method by incorporating Enhanced Intersection over Union (EIoU) into the loss function. Finally, we benchmark extensive state-of-the-art (SOTA) natural image visual grounding methods on the constructed RSSVG and SARVG datasets, then provide insightful analysis based on the results. This work offers valuable insights for developing better VGRSS models.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "Language-guided visual grounding on SAR ship images (SARVG) with visual-linguistic transformer fusion; SAR-only input per dataset. Unclear: the strength of the language backbone."
+ },
+ {
+  "rids": [
+   "S2022"
+  ],
+  "title": "mmLM: bridging mmWave point clouds and language models for semantically enriched human activity recognition under domain shift",
+  "year": 2026,
+  "venue": "CCF Transactions on Pervasive Computing and Interaction",
+  "type": "article",
+  "abstract": "",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "No abstract, but the title states mmWave radar point clouds are bridged to language models for HAR; mechanism and other inputs unclear."
+ },
+ {
+  "rids": [
+   "OA002"
+  ],
+  "title": "Teaching Foundation Models to Read mmWave: Pose-Guided Kinematic Representation for Human Behavior Understanding",
+  "year": "2026",
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "Large language model agents need to perceive human behavior in physical environments. Millimeter-wave (mmWave) radar provides a privacy-friendly and contactless sensing modality, but radar observations are difficult to align with language. Existing radar-language methods often rely on synthetic data or lack explicit supervision for human body structure and motion. We present mmMind, a radar-language model that uses synchronized 3D pose as training-only supervision. A spatio-temporal radar encoder is pretrained to capture body configuration and motion dynamics, after which the pose head is removed so that inference requires radar alone. The learned radar representations are then aligned with an LLM for behavior captioning and spatio-temporal question answering. We also introduce mmMind-Bench, a real-world mmWave-language benchmark containing 17.9 hours of recordings from 23 participants across seven indoor environments. Experiments on captioning, question answering, and unseen-action generalization show that mmMind consistently outperforms existing radar-language baselines, while ablations confirm the importance of pose-guided pretraining.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_dup)",
+  "screener_reason": "mmWave radar encoder is aligned with an LLM for captioning and QA (M2); pose is training-only supervision, so inference uses radar alone."
+ },
+ {
+  "rids": [
+   "TR216"
+  ],
+  "title": "Toward edge-intelligent consumer robots: a decoupled RL–LLM architecture for robust navigation under partial observability",
+  "year": 2026,
+  "venue": "Journal of King Saud University - Computer and Information Sciences",
+  "type": "article",
+  "abstract": "The rapid proliferation of GPU-free consumer edge robots—including household service units, smart vacuum cleaners, and autonomous indoor logistics platforms—demands navigation intelligence capable of operating under strict on-device computational constraints and severely limited perceptual access. Existing approaches suffer from a fundamental dichotomy: classical local planners achieve near-perfect success rates but require exhaustive internal state bookkeeping incompatible with stateless embedded execution, whereas neural reinforcement learning (RL) agents exhibit efficient perception–action loops yet catastrophically fail in non-convex obstacle fields through an overconfidence trap —a confident but physically stuck state invisible to conventional policy-entropy-based monitors. We present a decoupled RL–LLM dual-brain co-navigation framework that provides a computationally efficient representation for the cognitive planning tier of ARM-class consumer edge robots. Three tightly integrated innovations drive the system: (i) a black-box spatio-temporal stuck detector based solely on physical displacement monitoring, which consistently detects the overconfidence trap that entropy triggers miss; (ii) an ASCII topology serialisation interface that maps local radar observations to structured text grids natively aligned with the pretraining priors of code-specialised small language models, decoupling the cognitive tier from continuous low-level controllers; and (iii) a bottom-up fault-tolerant architecture augmented by a Trap Repulsion Field, wherein the RL physical layer absorbs top-level large language model (LLM) spatial hallucinations, enabling system-level robustness without requiring an infallible oracle. Evaluated across five difficulty levels against seven baselines—including artificial potential fields (APF), Pure Deep Q-Network (DQN), pure Proximal Policy Optimisation (PPO), and three local graph-search methods—over 50 independent start–goal episodes per level (1,750 total evaluations), our framework achieves the highest success rate among all learning-based and reactive methods at 95% averaged across all levels, versus 72% for pure PPO, 9% for pure DQN, and 5% for APF, with a mean path cost of 50 steps on successful episodes. An edge deployment experiment on an Orange Pi board with a locally hosted 1.2B-parameter LLM (LFM-2.5) confirms 90% success on the hardest map with a mean inference latency of 37.82 s per call, establishing the viability of on-devi",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "Local radar observations are serialised into ASCII text grids for an LLM planner (M4a). It is unclear whether 'radar' means a physical radar sensor or a simulated range window."
+ },
+ {
+  "rids": [
+   "TR254"
+  ],
+  "title": "A Semantically Guided Optimization Framework for Few-Shot HRRP Recognition via Vision–Language Priors",
+  "year": 2026,
+  "venue": "IEEE Transactions on Aerospace and Electronic Systems",
+  "type": "article",
+  "abstract": "Few-shot Automatic Target Recognition (ATR) based on High-Resolution Range Profiles (HRRP) is crucial for non cooperative scenarios, as high-quality labeled data is scarce in practical application. Since projecting 3D targets onto 1D radar echoes inevitably introduces information loss, the feature distribution in HRRP becomes highly complex, making it difficult to learn a generalized recognition model with limited samples. In this work, a Semantically-Guided Optimization Framework (SGOF) is proposed to address this challenge by incorporating external knowledge priors. Specifically, the few-shot ATR task is first converted into a network parameter optimization process guided by a frozen Vision Language Model (VLM). Subsequently, a semantic regularized update strategy is further introduced to ensure discriminative feature extraction, by proposing the Physics-Aware Semantic Prior Generation (PSPG) and Dual-Constrained Manifold Optimization (DCMO) modules. In PSPG, Large Language Models (LLMs) are prompted to generate physics-aware semantic anchors that encode explicit electromagnetic scattering and geometric properties, regularizing the optimization landscape in DCMO. Within the DCMO framework, the Manifold Adaptation Operator (MAO) is then optimized via a dual-objective function. This function balances the semantic consistency term and the discriminative data-fidelity term, which are employed for physical prior alignment and inter-class separability enforcement, respectively. Finally, extensive simulations based on both aircraft electromagnetic simulation and measured datasets are conducted to demonstrate the superior robustness and generalization capabilities of the proposed method.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "HRRP features are aligned with LLM-generated, physics-aware semantic anchors through a frozen VLM's text embeddings (M1-like semantic consistency); radar-only input."
+ },
+ {
+  "rids": [
+   "OA094"
+  ],
+  "title": "LLM-ISAC: A Large Language Model Empowered Integrated Sensing and Communication System",
+  "year": "2025",
+  "venue": "",
+  "type": "conference-paper",
+  "abstract": "Deep learning (DL) has become pivotal in advancing integrated sensing and communication (ISAC) systems. However, conventional DL models often require frequent updating or retraining to adapt to dynamic ISAC environments. To address these limitations, this work creatively proposes a large language model (LLM)-based ISAC system, called LLM-ISAC, to enable concurrent sensing-communication processing in a unified framework, with enhanced generalization and environmental robustness. To realize LLM-ISAC, we design a novel signal encoder to transform ISAC signals into LLM-compatible representations through a delay-Doppler-spatial transformer, enabling discriminative cross-domain signal feature extraction for downstream tasks. Moreover, we develop an innovative ISAC-specific context prompt to construct structured machine-readable prompts, dynamically guiding the LLM’s reasoning without retraining and ensuring robust generalization to unseen scenarios. To the best of the authors’ knowledge, this is the first work leveraging the property of LLM in ISAC systems. Extensive simulations demonstrate that LLMI-SAC achieves significant superiority in sensing accuracy, communication reliability, and environmental robustness, compared to state-of-the-art DL-based ISAC methods.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_i)",
+  "screener_reason": "A delay-Doppler-spatial signal encoder projects ISAC sensing signals into the LLM representation space, with structured prompts (M2). How much of the input is radar echo versus communication signal is not fully clear."
+ },
+ {
+  "rids": [
+   "S2011"
+  ],
+  "title": "SGA-Net: Semantic-Guided Adaptation with Evidential Learning for Cross-Modal Few-Shot SAR Target Detection",
+  "year": 2026,
+  "venue": "IEEE International Geoscience and Remote Sensing Symposium",
+  "type": "article",
+  "abstract": "Few-shot object detection in Synthetic Aperture Radar (SAR) imagery presents a formidable challenge due to the scarcity of annotated data and the inherent coherent speckle noise. While cross-modal transfer from abundant optical data offers a promising solution, the deep physical discrepancy between optical and SAR modalities often leads to severe semantic misalignment, particularly in fine-grained recognition tasks. To address this, we propose a Semantically-Guided Adaptation Network (SGA-Net) for Cross-Modal Few-Shot SAR detection. Unlike traditional methods that perform blind feature alignment, SGA-Net leverages high-level semantic priors from Vision-Language Models (VLMs) to guide the adaptation process. Specifically, we introduce a Vision-Language Feature Alignment (VLFA) module, which rectifies distorted SAR features by projecting them onto a canonical semantic manifold constructed from CLIP text embeddings. Furthermore, to mitigate model overconfidence in data-scarce regimes, we design a Probabilistic Evidence Learning (PEL) head that models epistemic uncertainty via a Dirichlet-based evidential distribution. Extensive experiments on the fine-grained FAIR1M→SAR-AIRcraft benchmark demonstrate that SGA-Net significantly outperforms state-of-the-art methods, achieving superior robustness and accuracy.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "SAR features are projected onto a semantic manifold built from CLIP text embeddings (text-encoder alignment, M1-like). Optical data serves only as the training source domain; inference is SAR-only."
+ },
+ {
+  "rids": [
+   "S2024"
+  ],
+  "title": "Viewpoint-Aware Rotary Fusion with Multi-Aspect Semantic Knowledge for Zero/Few-Shot Radar HRRP Target Recognition",
+  "year": 2026,
+  "venue": "IEEE International Geoscience and Remote Sensing Symposium",
+  "type": "article",
+  "abstract": "High-Resolution Range Profiles (HRRP) serve as a prominent modality for aerial target recognition, yet applying them to Zero-Shot and Few-Shot Learning (ZSL/FSL) is impeded by the semantic gap of manual attributes and HRRP’s acute viewpoint sensitivity. This paper proposes a Knowledge-Driven Viewpoint Alignment Framework to surmount these obstacles. The framework integrates an LLM-Empowered Multi-Aspect Knowledge (MASK) system and a Viewpoint-Aware Rotary Fusion (VARF) module. MASK leverages Large Language Models to synthesize a high-density, physics-aware semantic knowledge base, effectively bridging the cross-modal discrepancy. VARF serves as a geometric alignment mechanism, employing rotary position embeddings to effectively mitigate viewpoint variations and achieve a viewpoint-robust feature space. Experimental results validate the framework’s effectiveness, achieving 54.93% accuracy on unseen classes in ZSL settings and 90.13% in 10-shot FSL scenarios, demonstrating superior performance over state-of-the-art baselines in data-constrained recognition.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "HRRP features are aligned with an LLM-generated semantic knowledge base for zero-/few-shot recognition (radar-text alignment, M1-like)."
+ },
+ {
+  "rids": [
+   "OA243"
+  ],
+  "title": "Home-based Dry Eye Assessment via Blink Kinematics Using mmWave and Clinical Knowledge Distillation",
+  "year": "2025",
+  "venue": "",
+  "type": "conference-paper",
+  "abstract": "Tear Film Break-Up Time (TBUT) is a critical clinical parameter in the management of dry eye disease (DED). However, traditional TBUT assessments rely on costly and time-consuming clinical procedures, while existing home-based solutions fail to provide precise TBUT values. In this work, we present Blinic, a contactless system leveraging commercial millimeter-wave (mmWave) radar to predict precise TBUT values and assess DED severity grades at home. Blinic incorporates detailed blink kinematics that are closely linked to TBUT. To address the challenge of predicting TBUT directly from radar data, we propose a teacher-student learning framework. The teacher model, trained on electronic health records (EHRs) including image-based diagnostic tests, transfers medical insights to the student model, which uses radar-captured blink dynamics. This knowledge transfer is further enhanced by a fine-tuned large language model, DryEye-LLM, which is based on clinical diagnostic reports and employs unsupervised domain adaptation to align EHRs with radar data. To ensure accurate blink motion capture, Blinic employs an antenna-coded MIMO mmWave radar design. Additionally, a query-based multitask learning module simultaneously predicts TBUT and DED severity grades, addressing potential conflicts in feature representation. Evaluated on 192 participants in collaboration with an eye clinic, Blinic demonstrates achieving a mean absolute error of 2.73 seconds for TBUT with an average accuracy of 90.54% for DED grading in real-world settings, providing a practical solution for home-based DED management.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_ii)",
+  "screener_reason": "mmWave blink radar is aligned via domain adaptation with a fine-tuned clinical LLM. Unclear whether the LLM produces any output at inference or only distils knowledge into a radar student."
+ },
+ {
+  "rids": [
+   "S2054"
+  ],
+  "title": "SCORE-LM: State-Space Radar Representations with Language Models for Fault Diagnosis",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "type": "article",
+  "abstract": "Radar hardware faults threaten automated perception, motivating accurate, compact diagnosis and understandable maintenance guidance. We introduce SCORE-LM, which couples a small scatterer-conditioned operator-response encoder (SCORE) to an adapted local language model. SCORE combines self-referenced complex trajectories, physical descriptors, and a selective state-space branch, with source-only self-supervision and directional fault inference. On eight capture-excluded Rad-R fault recordings, it achieves state-of-the-art performance within the evaluated nine-model comparison: 88.39% mean capture recall and 88.20% four-fault macro-F1 at ten frames. Its 39,520 radar inference coefficients are 119.7 times fewer than RadrNet-DS-CI's, while recall is 15.56 percentage points higher than this strongest competitor. In a separate low-label protocol, SCORE reaches 71.58% recall with one labeled source window per class. A nonlinear projector converts four frozen fault similarities into five soft tokens, linking compact diagnosis to class-conditioned maintenance guidance. On 75 development questions covering 24 radar windows, language adaptation raises correct-fault answers from 45 to 62 (60.0% to 82.7%) relative to removing the co-trained adapters, while retaining the same projector. SCORE-LM thus combines a compact radar specialist with a language interface for communicating fault-specific inspection guidance.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "Radar encoder features are projected into soft tokens for a local language model that produces maintenance guidance (M2); radar only."
+ },
+ {
+  "rids": [
+   "S2080"
+  ],
+  "title": "BD-ShipVG: BERT and DETR Based Visual Grounding in SAR Ship Images",
+  "year": 2026,
+  "venue": "IEEE International Geoscience and Remote Sensing Symposium",
+  "type": "article",
+  "abstract": "The task of visual grounding for synthetic aperture radar images (SARVG) is to localize objects in SAR images through natural language instructions, which has broad application in natural disaster monitoring and emergency rescue activities. However, compared to optical images, SAR images differ significantly in their characteristics and the performance of SARVG remains largely unexplored. In this paper, a SARVG method for ship targets based on BERT and DETR is applied. This method adapts a text-modulated transformer block to align visual features with textual information. Then, bidirectional feature fusion module is used to integrate features from different levels, enriching the representation of image features. Subsequently, the adaptive language-guided encoder is introduced to enhance visual features through linguistic guidance. Next, a cross-model grounding decoder that utilizes a deformable transformer is used to regress the target’s bounding box. Finally, experiments on public datasets validated the effectiveness of the proposed model. This work provides valuable insights for SAR image interpretation.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "SAR visual grounding with a BERT text encoder; language-conditioned localization on SAR images."
+ },
+ {
+  "rids": [
+   "OA156"
+  ],
+  "title": "An LLM-Enhanced Anomaly Detection Method for Identifying RFI in Multitemporal SAR Data",
+  "year": "2026",
+  "venue": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+  "type": "article",
+  "abstract": "With the increasing complexity of the electromagnetic environment, synthetic aperture radar (SAR) sensors are frequently affected by radio frequency interference (RFI), which manifests as de-focused, block-like anomaly artifacts in SAR images. Traditional intelligent detection methods rely on extensive annotation, which is impractical due to the massive volume of data and the extreme scarcity of RFI-contaminated samples. To address these challenges, this paper proposes a large language model (LLM) enhanced unsupervised RFI detection framework, leveraging the unprecedented capabilities of LLM in multi-modal reasoning. First, to incorporate semantic guidance, we introduce a text encoder module based on bidirectional long short-term memory. This module encodes LLM-generated image quality assessment reports into high-dimensional feature vectors, providing semantic constraints for anomaly detection. Second, a fusion metric is introduced to synthesize the dual-polarization quick-look image into a single-channel image, efficiently reducing input data volume while preserving interference features. Third, a temporal filter is applied to the multi-temporal synthesized image sequence to construct clean background images as a training set. Finally, a multimodal anomaly detection network, named RFI-MADNet, is proposed. It integrates the textual embeddings into a nested autoencoder-generative adversarial network architecture with self-attention and refined loss for intelligent RFI detection and localization. The proposed method effectively achieves robust detection on class-imbalanced real-world SAR data without requiring manual labeling. Experimental results show that the proposed method achieves superior RFI detection and competitive localization performance across various regions compared to current methods, with improvements of at least 14% in the average area under the curve metric and over 1% in the mean intersection over union metric.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_ii)",
+  "screener_reason": "LLM-generated quality reports on SAR quick-looks are encoded as text embeddings and fused into RFI anomaly detection; the input is SAR only. How strong the language coupling is remains somewhat unclear."
+ },
+ {
+  "rids": [
+   "OA025"
+  ],
+  "title": "Large Language Model Aided Integrated Sensing and Communication for Low-Altitude Economy",
+  "year": "2026",
+  "venue": "IEEE Network",
+  "type": "article",
+  "abstract": "The rapid expansion of the low-altitude economy (LAE) necessitates robust and intelligent integrated sensing and communication (ISAC) systems. These systems are critical for managing dense airspace, ensuring safe navigation of drones and electric vertical take-off and landing (eVTOL), and delivering seamless data services. This paper explores the transformative potential of large language models (LLMs) in advancing ISAC technologies for LAE applications. LLMs, with their profound capabilities in contextual understanding, multi-modal data fusion, and probabilistic reasoning, can be leveraged to interpret complex sensing data, optimize communication resources, and facilitate intelligent decision-making in dynamic environments. As a concrete example, we introduce an LLM-based multi-scale three-dimensional (3-D) localization framework. This algorithm utilizes an LLM as a cognitive engine to integrate and analyze the acquired data streams and is capable of providing multi-scale positioning for unmanned aerial vehicles (UAVs). Moreover, we outline a number of key technical challenges as well as potential solutions associated with LLM-aided ISAC for LAE.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_i)",
+  "screener_reason": "An LLM serves as a cognitive engine over ISAC sensing data streams for UAV localization. Unclear whether the inputs are radar echoes only or include other sensors (magazine-style article)."
+ },
+ {
+  "rids": [
+   "TR207"
+  ],
+  "title": "MultiSurf-GPT: Facilitating Context-Aware Reasoning with Large-Scale Language Model Agents for Multimodal Surface Sensing",
+  "year": 2024,
+  "venue": "",
+  "type": "conference-paper",
+  "abstract": "Surface sensing is widely employed in health diagnostics, manufacturing and safety monitoring. Advances in mobile sensing affords this potential for context awareness in mobile computing, typically with a single sensing modality. Emerging multimodal large-scale language models offer new opportunities. We propose MultiSurf-GPT, which utilizes the advanced capabilities of GPT-4o to process and interpret diverse modalities (radar, microscope and multispectral data) uniformly based on prompting strategies (zero-shot and few-shot prompting). We preliminarily validated our framework by using MultiSurf-GPT to identify low-level information, and to infer high-level context-aware analytics, demonstrating the capability of augmenting context-aware insights. This framework shows promise as a tool to expedite the development of more complex context-aware applications in the future, providing a faster, more cost-effective, and integrated solution.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "GPT-4o prompting on radar surface-sensing data (M4b). Unclear whether microscope/multispectral data enter jointly at inference (possible (iv) failure)."
+ },
+ {
+  "rids": [
+   "TR104"
+  ],
+  "title": "FUSAR-KLIP: Towards Multimodal Foundation Models for Remote Sensing",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "Cross-modal artificial intelligence, represented by visual language models, has achieved significant success in general image understanding. However, a fundamental cognitive inconsistency exists between general visual representation and remote sensing image interpretation: remote sensing images couple topography, terrain, and spatial structure, thereby inherently requiring models to possess deep geoscientific understanding. This cognitive difference is further amplified in synthetic aperture radar (SAR) imagery: while SAR possesses irreplaceable all-weather, all-day observation capabilities, it is constrained by coherent imaging mechanisms, exhibiting significant modal heterogeneity with general images. To address this inconsistency, we propose FUSAR-KLIP, the first knowledge-guided general multimodal foundational model for SAR, along with reusable data and evaluation baselines. Specifically: (1) FUSAR-GEOVL-1M (the first large-scale SAR dataset with complete geographic projection attributes) was constructed, covering multiple satellite platforms, 120,000 images, and 135 cities; (2) Aligned structured text was generated through hierarchical cognitive thought chains, accurately encoding more than 1 million multidimensional semantic information from geomorphological environment and regional attributes to spatial relationships; (3) A self-consistent iterative optimization mechanism was designed to guide cross-modal learning with this knowledge information consistent with human cognition and physical laws in a self-supervised closed loop consisting of contrast, matching, and reconstruction; (4) A unified evaluation benchmark was established in 11 typical downstream tasks in the two major categories of vision and language, and compared with 15 mainstream foundation models.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "SAR multimodal foundation model aligned with structured text via contrastive/matching objectives, evaluated on vision and language tasks."
+ },
+ {
+  "rids": [
+   "OA005"
+  ],
+  "title": "PReD: An LLM-based Foundation Multimodal Model for Electromagnetic Perception, Recognition, and Decision",
+  "year": "2026",
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "Multimodal Large Language Models have demonstrated powerful cross-modal understanding and reasoning capabilities in general domains. However, in the electromagnetic (EM) domain, they still face challenges such as data scarcity and insufficient integration of domain knowledge. This paper proposes PReD, the first foundation model for the EM domain that covers the intelligent closed-loop of \"perception, recognition, decision-making.\" We constructed a high-quality multitask EM dataset, PReD-1.3M, and an evaluation benchmark, PReD-Bench. The dataset encompasses multi-perspective representations such as raw time-domain waveform, frequency-domain spectrograms, and constellation diagrams, covering typical features of communication and radar signals. It supports a range of core tasks, including signal detection, modulation recognition, parameter estimation, protocol recognition, radio frequency fingerprint recognition, and anti-jamming decision-making. PReD adopts a multi-stage training strategy that unifies multiple tasks for EM signals. It achieves closed-loop optimization from end-to-end signal understanding to language-driven reasoning and decision-making, significantly enhancing EM domain expertise while maintaining general multimodal capabilities. Experimental results show that PReD achieves state-of-the-art performance on PReD-Bench constructed from both open-source and self-collected signal datasets. These results collectively validate the feasibility and potential of vision-aligned foundation models in advancing the understanding and reasoning of EM signals.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_dup)",
+  "screener_reason": "MLLM ingesting radar and communication signal waveforms and spectrograms for recognition and language-driven decision-making (M2)."
+ },
+ {
+  "rids": [
+   "OA042",
+   "OA040"
+  ],
+  "title": "Radar4D-VLM: Proposal-Grounded Temporal 4D Radar Reasoning Across Frozen Language Models",
+  "year": "2026",
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "Vision-language models for autonomous driving primarily rely on cameras and LiDAR, leaving 4D radar largely unexplored as a standalone perceptual modality despite its robustness to adverse visibility and direct measurement of radial velocity. We introduce Radar4D-VLM, a radar-only temporal vision-language model that reasons from ten consecutive 4D-radar point-cloud sweeps without camera or LiDAR input. Radar4D-VLM extracts geometrically grounded object proposals and organizes radar evidence into a compact hierarchy of object, scene, and kinematic tokens. A parameter-efficient projector maps these tokens into frozen language backbones, while auditable prediction heads jointly model object count, spatial distribution, motion state, collision risk, semantic category, and radial velocity. Radar4D-VLM combines proposal-grounded temporal object tokenization, global scene context, and explicit kinematic tokens within a unified frozen-backbone interface. On sequence-isolated K-Radar development validation, its Top-64 proposal recall reaches 98.13% at 4 m, exceeding fixed-lattice and uniform-random controls by 6.40 and 22.83 percentage points, respectively. We further evaluate 24 matched runs spanning eight frozen Qwen, Phi, Mistral, Llama, and Gemma backbones under an identical adaptation budget. The radar-token interface remains compatible across all five language-model families, while matched aligned, permuted, and no-language controls show sensor dependence but no stable direct-head gain from aligned language supervision. These results establish a reproducible foundation for radar-only multimodal scene and motion reasoning while separating interface compatibility from the benefit of language supervision.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_i)",
+  "screener_reason": "Radar-only 4D point-cloud tokens projected into frozen language backbones (M2), with no camera/LiDAR."
+ },
+ {
+  "rids": [
+   "OA008",
+   "OA009"
+  ],
+  "title": "Teaching large language models to see in radar: aspect-distributed prototypes for few-shot HRRP ATR",
+  "year": "2025",
+  "venue": "IET conference proceedings.",
+  "type": "preprint",
+  "abstract": "High-resolution range profiles (HRRPs) play a critical role in automatic target recognition (ATR) due to their rich information regarding target scattering centers (SCs), which encapsulate the geometric and electromagnetic characteristics of the target. Under few-shot circumstances, traditional learning-based methods often suffer from overfitting and struggle to generalize effectively. The recently proposed HRRPLLM, which leverages the in-context learning (ICL) capabilities of large language models (LLMs) for one-shot HRRP ATR, is limited in few-shot scenarios. This limitation arises because it primarily utilizes the distribution of SCs for recognition while neglecting the variance of the samples caused by aspect sensitivity. This paper proposes a straightforward yet effective Aspect-Distributed Prototype (ADP) strategy for LLM-based ATR under few-shot conditions to enhance aspect robustness. Experiments conducted on both simulated and measured aircraft electromagnetic datasets demonstrate that the proposed method significantly outperforms current benchmarks.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_dup)",
+  "screener_reason": "LLM in-context learning on HRRP scattering-center prototypes for few-shot ATR (M4a); radar only."
+ },
+ {
+  "rids": [
+   "OA137"
+  ],
+  "title": "FeelWave: Enabling Emotion-Aware Voice Interaction through Noise-Robust mmWave Emotion Sensing",
+  "year": "2026",
+  "venue": "",
+  "type": "conference-paper",
+  "abstract": "Voice has been a primary interaction mode with LLM-powered assistants. Beyond semantics, voice carries emotional cues with potential to guide empathetic system responses. Yet, robust vocal emotion sensing in noise and its use in optimizing interactions remain underexplored. In response, we present FeelWave, which achieves empathetic voice interaction through noise-robust mmWave emotion sensing and structured LLM prompts. It extracts robust vocal information from mmWave signals, applies audio-to-mmWave transfer learning for efficient emotion recognition, and employs chain-of-thought-based query optimization to enable emotion-adaptive responses. Evaluations show that FeelWave achieves 92.3% emotion recognition accuracy and remains robust in noisy environments, yielding a 62.9 percentage-point gain over audio-based models. In voice interaction studies, 74.3% of users prefer FeelWave, reporting significantly higher satisfaction than a baseline without emotion sensing (4.37 vs. 3.22). A SUS score of 88.3 confirms FeelWave’s high usability in real-world deployment. We hope this work will inspire more empathetic, user-centered AI-driven assistants.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_ii)",
+  "screener_reason": "mmWave-sensed vocal emotion is serialized into structured LLM prompts (M4a). The user's speech query is an instruction rather than a sensing stream, which leaves (iv) somewhat open."
+ },
+ {
+  "rids": [
+   "S2036"
+  ],
+  "title": "A Hierarchical Multi-Agent Framework for Automated Radar Signal Analysis",
+  "year": 2026,
+  "venue": "IEEE International Joint Conference on Neural Network",
+  "type": "article",
+  "abstract": "Radar signal analysis is pivotal for electromagnetic situational awareness, but faces a critical \"perception-reasoning gap.\" While state-of-the-art deep learning models demonstrate superior performance in deterministic modulation classification, they lack the cognitive capability to perform multi-step reasoning and verify physical consistency. To address this limitation, this paper proposes RadarAgent, a novel hierarchical Multi-Agent framework designed for comprehensive and interpretable signal analysis. Governed by a rigorous Plan-and-Execute cognitive cycle, RadarAgent orchestrates a Supervisor-Worker architecture that integrates a deterministic toolchain with a Retrieval-Augmented Generation (RAG) system for domain knowledge injection. Notably, the toolchain is empowered by our proposed Dual-Scale Radar Transformer (DSRT) to ensure state-of-the-art modulation classification accuracy. Furthermore, a physics-based Critic Agent is introduced to enforce domain constraints, mitigating the hallucination risks inherent in large language models. To evaluate complex reasoning capabilities, we construct RadarQA, a specialized reasoning-intensive benchmark. Experimental results demonstrate that RadarAgent not only significantly outperforms baseline models on the DeepRadar dataset, particularly under low-SNR conditions (−8 dB), but also achieves a robust task success rate of 94.2% on RadarQA. These findings validate the framework’s ability to provide fully automated, physically consistent, and interpretable signal analysis reports.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "Radar signal classifier outputs plus RAG feed hierarchical LLM agents that produce analysis reports (M4a); radar input only."
+ },
+ {
+  "rids": [
+   "S2000"
+  ],
+  "title": "Spatiotemporal Conditional Diffusion with a Vision-Language Model: Spatial Quality Modeling for Adaptive Fusion of Radar Forecasts",
+  "year": 2026,
+  "venue": "Atmosphere",
+  "type": "article",
+  "abstract": "Combining diffusion forecasts requires decisions about which candidates to retain and how to preserve strong echoes. We propose STCD-VLM, which learns candidate subset quality for adaptive fusion of radar nowcasts. Six observations condition spatiotemporal conditional diffusion (STCD) to generate five candidate sequences covering 120 min. Radar descriptors and representations from a frozen Gemma 4 31B vision-language model (VLM) condition a shared quality network. The network evaluates all 31 nonempty subsets and selects one for the complete sequence, combining its mean and pixelwise maximum. Evaluation on 256 event groups from eight Chinese S-band radar collections yields critical success indices of 0.25871 and 0.12712 at 30 and 40 dBZ. Relative to five-candidate maximum aggregation, these scores increase by 0.04108 and 0.02185, while false alarm ratios decrease by 0.08070 and 0.08203; 15 km fractions skill scores improve by 0.08433 and 0.07822. Fixed five-candidate fusion accounts for most of the mean CSI improvement over maximum aggregation. Adaptive selection adds 0.00170 to this mean under the same fusion rule, with higher CSI30, lower false alarm ratios and slightly lower CSI40. A matched zero-VLM control has similar principal score estimates, leaving the independent benefit of VLM inputs to be established. These comparisons support a quality-guided fusion framework that improves strong-echo overlap and neighborhood coverage agreement relative to maximum aggregation, while producing an event-specific forecast through one sequence-wide subset decision.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "Weather-radar nowcast frames fed to a frozen VLM whose representations condition fusion; unclear whether the VLM produces language/text-conditioned reasoning (VLM used as feature extractor)."
+ },
+ {
+  "rids": [
+   "S2055"
+  ],
+  "title": "Large Language Models in the Analysis of Radar Plotting Images in Accordance with COLREGs",
+  "year": 2026,
+  "venue": "Applied Sciences",
+  "type": "article",
+  "abstract": "The development of artificial intelligence (AI) opens new possibilities for the automatic interpretation of radar images in maritime navigation. Traditionally, the interpretation of radar indications requires the experience of the officer of the watch, who assesses the risk of collision and makes navigational decisions based on echo position, motion vectors, course, speed, Closest Point of Approach (CPA) and Time to Closest Point of Approach (TCPA). Systems using artificial intelligence can support this process through automatic object detection, tracking of their movement, classification of encounter situations, and indication of possible maneuvers in accordance with the Convention on the International Regulations for Preventing Collisions at Sea, 1972 (COLREGs). Maritime safety depends largely on the correct interpretation and application of the relevant COLREGs. The aim of this article is to present the capabilities, limitations and significance of generally available artificial intelligence tools like Large Language Models (LLMs) in the field of human–machine interaction. Attention is paid to the application of LLMs in radar plotting image analysis, the interpretation of navigational situations, and decision-making support from the perspective of marine traffic safety.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "General-purpose LLMs prompted on radar plotting images (M4b); unclear whether it is an empirical framework or a perspective piece."
+ },
+ {
+  "rids": [
+   "OA138"
+  ],
+  "title": "LLM4RIM: Leveraging Large Language Model for Radar-Based in-Vehicle Monitoring",
+  "year": "2026",
+  "venue": "",
+  "type": "conference-paper",
+  "abstract": "",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_ii)",
+  "screener_reason": "No abstract; title indicates LLM applied to radar-based in-vehicle monitoring, plausibly radar-only; mechanism unclear."
+ },
+ {
+  "rids": [
+   "OA139"
+  ],
+  "title": "STAR-GPT2: Semantic Prompt-based Radar Target Recognition with Large Language Models",
+  "year": "2026",
+  "venue": "",
+  "type": "conference-paper",
+  "abstract": "",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_ii)",
+  "screener_reason": "No abstract; title indicates semantic-prompt radar target recognition with LLMs (GPT-2); modality inputs unclear."
+ },
+ {
+  "rids": [
+   "S2034"
+  ],
+  "title": "LLM Enables Coherent Fusion for High-Dynamic UAV Detection in Bistatic MIMO Radar",
+  "year": 2026,
+  "venue": "Fusion",
+  "type": "article",
+  "abstract": "Bistatic coherent multi-input multi-output (MIMO) radar provides a promising solution for high-dynamic unmanned aerial vehicle (UAV) sensing in low-altitude wireless networks. By enabling signal-level fusion across spatial and temporal domains, such systems enhance the echo signal-to-noise ratio (SNR), thereby improving detection, parameter estimation, and tracking performance. However, highly maneuvering UAVs with small radar cross sections (RCS) often produce low SNR returns accompanied by severe RM and DM, which significantly complicate coherent integration and multi-channel fusion. To address these challenges, this paper proposes a large language model (LLM)-enabled signal fusion framework for bistatic coherent MIMO radar. We first establish a signal model for high-dynamic UAV echoes. To mitigate RM and DM, an LLM-based energy trajectory extraction module is developed to identify target motion trajectories from noisy pulse-compressed measurements. Through task-specific fine-tuning under low SNR conditions, the LLM learns to discriminate target energy trajectories from background interference. Guided by the extracted trajectory, a dechirping operation is applied to achieve coherent multi-pulse integration. Subsequently, inter-channel coherence mismatches, including envelope and phase differences, are compensated via spectral peak estimation to realize joint spatio-temporal coherent fusion. Simulation results demonstrate that the proposed method achieves improved detection performance with competitive computational efficiency compared to representative baseline approaches.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "Fine-tuned LLM ingests pulse-compressed bistatic MIMO radar measurements to extract target trajectories (LLM as backbone); output is non-textual, so language coupling is weakly supported."
+ },
+ {
+  "rids": [
+   "OA169",
+   "OA171"
+  ],
+  "title": "FUSAR-R1: A Large-Scale Reasoning Model for Intelligent Interpretation of SAR Images",
+  "year": "2026",
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "In recent years, large-scale vision-language models have been driving a paradigm shift in intelligent remote sensing image interpretation. By incorporating textual semantic information, the cognitive expression, semantic understanding, and human-computer interaction capabilities of interpretation models have been significantly improved, achieving initial progress in the field of Synthetic Aperture Radar (SAR) image interpretation. However, SAR images are affected by factors such as coherent imaging mechanisms, complex scattering characteristics, speckle noise interference, and target-background coupling, resulting in complex and variable image features with significant uncertainties and specializations. Existing SAR vision-language models do not yet possess the step-by-step analysis, logical judgment, and self-correction capabilities of human experts, making it difficult to support reliable intelligent interpretation in complex scenarios. To address this issue, this paper proposes a large-scale reasoning model, FUSAR-R1, for intelligent interpretation of SAR images. The model first constructs explicit chain-of-thought reasoning data by simulating the interpretation process of human experts and uses this data to guide instruction learning, thereby endowing the model with basic reasoning capabilities. Subsequently, a reinforcement learning strategy is introduced to optimize the model's outputs based on inference results, enabling self-correction and more reliable reasoning. Experimental results demonstrate that FUSAR-R1 consistently outperforms existing multimodal large-scale models across various SAR interpretation tasks, including target detection, target counting and classification, and land-cover category recognition.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_ii)",
+  "screener_reason": "SAR-image vision-language reasoning model with CoT and RL; radar-only input."
+ },
+ {
+  "rids": [
+   "S2046"
+  ],
+  "title": "Can Large Language Models Identify Materials from Radar Signals?",
+  "year": 2025,
+  "venue": "UbiComp Companion",
+  "type": "article",
+  "abstract": "Accurately identifying the material composition of objects is a critical capability for AI robots powered by large language models (LLMs) to perform context-aware manipulation. Radar technologies (e.g., millimeter-wave radar) offer a promising sensing modality for material recognition tasks, providing robustness to lighting conditions and high spatial resolution. When combined with deep learning, radar technologies have demonstrated strong potential in identifying the material composition of various objects. However, existing radar-based solutions are often constrained to closed-set object categories and typically require task-specific data collection to train deep learning models, largely limiting their practical applicability. This raises an important question: Can we leverage the powerful reasoning capabilities of pre-trained LLMs to directly infer material composition from raw radar signals? Answering this question is non-trivial due to the inherent redundancy of radar signals and the fact that pre-trained LLMs have no prior exposure to raw radar data during training. To address this, we introduce LLMaterial, the first study to investigate the feasibility of using LLMs to identify materials directly from radar signals. First, we introduce a physics-informed signal processing pipeline that distills high-redundancy radar raw data into a set of compact intermediate parameters that encapsulate the material's intrinsic characteristics. Second, we adopt a retrieval-augmented generation (RAG) strategy to provide the LLM with domain-specific knowledge, enabling it to interpret and reason over the extracted intermediate parameters. Leveraging this integration, the LLM is empowered to perform step-by-step reasoning on the condensed radar features, achieving open-set material recognition directly from raw radar signals. Preliminary results show that LLMaterial can effectively distinguish among a variety of common materials, highlighting its strong potential for real-world material identification applications.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "Physics parameters distilled from raw mmWave radar serialized into an LLM with RAG for material reasoning (M4a); radar-only."
+ },
+ {
+  "rids": [
+   "OA173"
+  ],
+  "title": "A causal semantic intervention framework for few-shot SAR-ATR",
+  "year": "2026",
+  "venue": "International Journal of Remote Sensing",
+  "type": "article",
+  "abstract": "Few-shot synthetic aperture radar automatic target recognition (SAR-ATR) remains challenging due to limited labelled samples. Most existing few-shot SAR-ATR methods recognize targets merely from visual features, and their recognition process is easily affected by biases introduced by pretrained knowledge. To address this issue, we propose a causal semantic intervention framework for few-shot SAR-ATR. The recognition process is formulated using a structural causal model, in which pretrained knowledge is treated as a latent confounder that affects both visual feature extraction and class-level representation. To mitigate this confounding effect, we use class-level semantic priors derived from a vision-language model to complement visual prototypes, thereby instantiating semantic intervention and reducing the model’s reliance on biased pretrained knowledge. Specifically, we implement this design in a dual-branch framework. The visual branch employs LoRA-based adaptation of the pretrained image encoder and constructs class prototypes from limited support samples. The semantic branch uses multiple textual prompts to generate diverse class-level semantic priors through a frozen text encoder. To improve the reliability of semantic guidance, a margin-guided semantic aggregation strategy is proposed to assign query-adaptive weights to prompt-specific logits based on their confidence margins. The visual and semantic predictions are then combined through logit-level fusion. Experiments on three benchmark datasets show that the proposed model generally improves few-shot recognition accuracy and robustness compared with existing SAR-ATR approaches.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_ii)",
+  "screener_reason": "SAR images with a VLM image encoder plus frozen text-encoder prompts fused at logit level (M1-style radar-text matching); radar-only input."
+ },
+ {
+  "rids": [
+   "TR286",
+   "TR284"
+  ],
+  "title": "OptiSAR-Net++: A Large-Scale Benchmark and Transformer-Free Framework for Cross-Domain Remote Sensing Visual Grounding",
+  "year": 2026,
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "Remote sensing visual grounding (RSVG) aims to localize specific targets in remote sensing images using natural language expressions. However, existing methods are restricted to single-sensor domains, i.e., either optical or synthetic aperture radar (SAR), limiting their real-world applicability. In this paper, we introduce the Cross-Domain RSVG (CD-RSVG) task and construct OptSAR-RSVG, the first large-scale benchmark dataset for this setting. To tackle the challenges of cross-domain feature modeling, computational inefficiency, and fine-grained semantic discrimination, we propose OptiSAR-Net++. Our framework features a patch-level Low-Rank Adaptation Mixture of Experts (PL-MoE) for efficient cross-domain feature decoupling. To mitigate the substantial computational overhead of Transformer decoding frameworks, we adopt a CLIP-based contrastive paradigm and further incorporate dynamic adversarial negative sampling, thereby transforming generative regression into an efficient cross-modal matching process. Additionally, a text-guided dual-gate fusion module (TGDF-SSA) and a region-aware auxiliary head are introduced to enhance semantic-visual alignment and spatial modeling. Extensive experiments demonstrate that OptiSAR-Net++ achieves SOTA performance on both OptSAR-RSVG and DIOR-RSVG benchmarks, offering significant advantages in localization accuracy and efficiency. Our code and dataset will be made publicly available.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "CLIP-based text-image visual grounding on SAR or optical images; for SAR samples, the input is radar-only (M1)."
+ },
+ {
+  "rids": [
+   "S2003"
+  ],
+  "title": "EchoLLM: LLM-Augmented Acoustic Eavesdropping Attack on Bone Conduction Headphones with mmWave Radar",
+  "year": 2025,
+  "venue": "USENIX Security Symposium",
+  "type": "article",
+  "abstract": "",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "No abstract; title indicates LLM-augmented speech recovery from mmWave radar vibration sensing, plausibly radar-only; mechanism unclear."
+ },
+ {
+  "rids": [
+   "TR259",
+   "TR258"
+  ],
+  "title": "Sentinel2Cap: A Human-Annotated Benchmark Dataset for Multimodal Remote Sensing Image Captioning",
+  "year": 2026,
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "Image captioning has become an important task in computer vision, enabling models to generate natural language descriptions of visual content. While several datasets exist for natural images and high-resolution optical remote sensing imagery, the availability of captioning datasets for multimodal satellite data remains limited, particularly for SAR imagery and medium-resolution sensors. We introduce Sentinel2Cap, a human-annotated multimodal captioning dataset containing Sentinel-1 SAR and Sentinel-2 multi-spectral image patches at 10 m and 20 m spatial resolution with diverse land cover compositions. Captions are created manually and carefully validated to ensure both semantic accuracy and linguistic quality. To evaluate Sentinel2Cap, we perform a zero-shot captioning using the Qwen3-VL-8B-Instruct model across three image modalities: RGB, multi-spectral, and SAR pseudo-RGB representations. Results show that RGB images achieve the highest captioning performance, while SAR images remain more challenging for vision-language models. Providing modality-specific contextual prompts consistently improves performance across all metrics. These findings highlight both the challenges of multimodal remote sensing image captioning and the potential value of human-annotated datasets for advancing research in cross-modal scene understanding. All the material is publicly avaiable.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "Zero-shot Qwen3-VL captioning of SAR pseudo-RGB evaluated as its own modality (M4b); mainly a dataset paper, so the framework contribution is unclear."
+ },
+ {
+  "rids": [
+   "S2035"
+  ],
+  "title": "WavSARVG : Wavelet-Based Grounding of High-Resolution SAR Images",
+  "year": 2026,
+  "venue": "IEEE International Geoscience and Remote Sensing Symposium",
+  "type": "article",
+  "abstract": "Visual grounding in high-resolution Synthetic Aperture Radar (SAR) imagery aims to link natural language descriptions with specific regions of the image. The presence of speckle noise, along with complex scattering effects and limited texture information, makes the task particularly demanding. Most works are developed with optical imagery, reliant on spatial-domain representations and traditional fusion strategies, which are suboptimal for SAR data.To address these limitations, we propose a WaveViT-based visual grounding system with a novel Frequency-Aware cross scale encoder (FACSE) that explicitly incorporates frequency-domain modeling and adaptively fuses multi-scale visual features based on frequency-domain feature statistics and linguistic cues. Our experiments on the high-resolution SAR visual grounding dataset show that the proposed method achieves superior performance compared to the state-of-the-art approaches, especially for small and structurally complex target such as transmission tower.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "SAR visual grounding links natural-language descriptions to SAR regions through a language-conditioned encoder, SAR only; the type of language backbone is unclear."
+ },
+ {
+  "rids": [
+   "TR159"
+  ],
+  "title": "SignalLLM: A General-Purpose LLM Agent Framework for Automated Signal Processing",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "Modern signal processing (SP) pipelines, whether model-based or data-driven, often constrained by complex and fragmented workflow, rely heavily on expert knowledge and manual engineering, and struggle with adaptability and generalization under limited data. In contrast, Large Language Models (LLMs) offer strong reasoning capabilities, broad general-purpose knowledge, in-context learning, and cross-modal transfer abilities, positioning them as powerful tools for automating and generalizing SP workflows. Motivated by these potentials, we introduce SignalLLM, the first general-purpose LLM-based agent framework for general SP tasks. Unlike prior LLM-based SP approaches that are limited to narrow applications or tricky prompting, SignalLLM introduces a principled, modular architecture. It decomposes high-level SP goals into structured subtasks via in-context learning and domain-specific retrieval, followed by hierarchical planning through adaptive retrieval-augmented generation (RAG) and refinement; these subtasks are then executed through prompt-based reasoning, cross-modal reasoning, code synthesis, model invocation, or data-driven LLM-assisted modeling. Its generalizable design enables the flexible selection of problem solving strategies across different signal modalities, task types, and data conditions. We demonstrate the versatility and effectiveness of SignalLLM through five representative tasks in communication and sensing, such as radar target detection, human activity recognition, and text compression. Experimental results show superior performance over traditional and existing LLM-based methods, particularly in few-shot and zero-shot settings.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "General LLM signal-processing agent shown on radar target detection (M4b); the radar data path is only loosely described."
+ },
+ {
+  "rids": [
+   "S2023"
+  ],
+  "title": "WiP: A New Sense for Agents to Understand Human Behavior through mmWave",
+  "year": 2026,
+  "venue": "Proceedings of the 32nd Annual International Conference on Mobile Computing and Networking",
+  "type": "article",
+  "abstract": "While Large Language Models (LLMs) excel in processing text, vision, and audio, they remain blind to human behaviors in everyday physical environments. Millimeter-wave (mmWave) sensing offers a privacy-preserving, device-free perceptual channel. As LLMs cannot inherently process radar modalities, the core challenge is how to convert continuous radar observations into tokens that an LLM can understand without losing human kinematics. To address this bottleneck, we present mmMind, an interactive cognitive agent driven by pose-guided kinematic tokenization. By leveraging 3D human pose to supervise a spatial-temporal radar encoder, mmMind generates continuous tokens that faithfully preserve intricate posture transitions and physical kinematics. A lightweight projector then maps these tokens directly into the LLM's embedding space, unlocking multi-turn contextual interaction and spatial-temporal reasoning. Evaluations on a 17.9-hour real-world dataset demonstrate substantial improvements over baselines in radar captioning and physical question answering.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "mmWave radar tokens projected into LLM embedding space (M2); 3D pose is used only as training supervision."
+ },
+ {
+  "rids": [
+   "S2007"
+  ],
+  "title": "A Preliminary Study on QWEN3-VL for SAR Image Captioning Using the Sarlang-1M Benchmark",
+  "year": 2026,
+  "venue": "2026 IEEE Conference on Computational Imaging Using Synthetic Apertures (CISA)",
+  "type": "article",
+  "abstract": "Synthetic Aperture Radar (SAR) images are useful in various applications such as environmental monitoring, disaster response, urban mapping, and surveillance. However, SAR images interpretation remains challenging due to the significant visual disparity between SAR backscatter patterns and natural optical imagery, which limits the direct applicability of general-purpose Vision-Language Models (VLMs) to this domain. This paper presents the first evaluation of Qwen3-VL-8B-Instruct model on the SARLANG-1M benchmark for SAR image captioning. We establish a zero-shot baseline and demonstrate that, despite its architectural advances, Qwen3-VL inherits the same fundamental domain gap documented for earlier VLMs, systematically misinterpreting SAR backscatter patterns as degraded optical photographs. Following parameter-efficient fine-tuning on a 300-sample subset of the SARLANG-1M training set using Low-Rank Adaptation (LoRA) with 4-bit quantization, all captioning metrics improve substantially. These results confirm that even minimal domain adaptation is sufficient to produce meaningful SAR captioning capability and that the Qwen3-VL architecture responds well to SAR-specific fine-tuning under constrained computational budgets.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "Qwen3-VL zero-shot and LoRA-fine-tuned SAR image captioning (M2/M4b), SAR only."
+ },
+ {
+  "rids": [
+   "TR178"
+  ],
+  "title": "Sensing-Assisted Channel Prediction in Complex Wireless Environments: An LLM-Based Approach",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "This letter studies the sensing-assisted channel prediction for a multi-antenna orthogonal frequency division multiplexing (OFDM) system operating in realistic and complex wireless environments. In this system,an integrated sensing and communication (ISAC) transmitter leverages the mono-static sensing capability to facilitate the prediction of its bi-static communication channel, by exploiting the fact that the sensing and communication channels share the same physical environment involving shared scatterers. Specifically, we propose a novel large language model (LLM)-based channel prediction approach,which adapts pre-trained text-based LLM to handle the complex-matrix-form channel state information (CSI) data. This approach utilizes the LLM's strong ability to capture the intricate spatiotemporal relationships between the multi-path sensing and communication channels, and thus efficiently predicts upcoming communication CSI based on historical communication and sensing CSI data. Experimental results show that the proposed LLM-based approach significantly outperforms conventional deep learning-based methods and the benchmark scheme without sensing assistance.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "Pretrained LLM adapted to monostatic sensing CSI (M2); output is communication CSI, not language, so coupling is borderline."
+ },
+ {
+  "rids": [
+   "OA199",
+   "OA198"
+  ],
+  "title": "An AI Based Multi-Agent Framework for Maritime Domain Awareness Using SAR Imagery, Weather Intelligence and Retrieval Augmented Reasoning: A Coastal Surveillance Case Study",
+  "year": "2026",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "type": "article",
+  "abstract": "Maritime domain awareness is a foundational requirement for coastal nations that need to monitor vessel activity, detect anomalies, and respond to threats across their exclusive economic zones. Conventional surveillance based on the Automatic Identification System has a well-known weakness: vessels involved in illicit activity can simply disable their transponders, making them invisible to AIS-based systems. To address this, we developed a system using multiple AI agents that combines spaceborne Synthetic Aperture Radar imagery, marine weather intelligence, navigational advisories, and large language model reasoning into a single maritime surveillance pipeline. The system uses a seven-stage SAR preprocessing chain built on the Sentinel Application Platform along with a YOLOv8 detector with an EfficientNetV2 backbone trained on imagery from the xView3-SAR and HRSID benchmarks. Six cooperating agents are organised around a LangGraph orchestration engine that handles retrieval augmented intelligence synthesis. Experiments on a coastal zone of the Arabian Sea show a detection mean average precision of 91.7 percent at an IoU threshold of 0.50, with precision of 93.2 percent and recall of 89.4 percent, which is better than all the baseline methods tested. The system provides a practical and extensible architecture for AI assisted maritime decision support, with future extensions planned for multi-satellite sensor fusion and real-time AIS correlation.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_ii)",
+  "screener_reason": "SAR ship detections are serialised into LLM agents with RAG (M4a); the only sensor is SAR, while weather and advisories are contextual data. It is unclear whether weather counts as a feature stream."
+ },
+ {
+  "rids": [
+   "S2077"
+  ],
+  "title": "Large-Language-Model Based Beamforming Prediction for Sensing-Aided Communication",
+  "year": 2026,
+  "venue": "IEEE Wireless Communications and Networking Conference",
+  "type": "article",
+  "abstract": "Integrated sensing and communication (ISAC) is expected to enable the fifth-generation (5G) networks to provide ubiquitous communication and sensing. However, some highdynamic scenarios hinder applications of conventional ISAC schemes owing to the high overhead. In this paper, we design a novel ISAC architecture and propose a large language model (LLM) based two-stage beamforming prediction scheme. Specifically, in the first stage, we develop an LLM-based approach to predict the future channel state information (CSI) according to the history echoes. In the second stage, according to the predicted/estimated CSI, we formulate a beamforming optimization problem to maximize the achievable sum rate. Then, we propose a Primary-dual network to handle it. Simulation results verify that, compared with the benchmarks, our proposed beamforming prediction scheme not only enjoys a higher channel prediction accuracy but also achieves a better balance between the performance and computational complexity.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "LLM predicts CSI from historical sensing echoes, so radar echoes are the model input (M2-like). It is unclear whether the echoes are radar measurements and whether there is token-space coupling."
+ },
+ {
+  "rids": [
+   "S2041"
+  ],
+  "title": "Reframing SAR Target Recognition as Visual Reasoning: A Chain-of-Thought Dataset with Multimodal LLMs",
+  "year": 2025,
+  "venue": "",
+  "type": "preprint",
+  "abstract": "In the context of Synthetic Aperture Radar (SAR) image recognition, traditional methods often struggle with the intrinsic limitations of SAR data, such as weak texture, high noise, and ambiguous object boundaries. This work explores a novel perspective by reformulating SAR target recognition as a multimodal reasoning task. We leverage multimodal large language models (MLLMs), specifically GPT-4o, to perform target classification based on SAR imagery, guided by candidate categories and enhanced with Chain-of-Thought (CoT) reasoning. A new dataset is constructed based on the FAIR-CSAR benchmark, comprising raw SAR images, structured target annotations, candidate label sets, and GPT-generated CoT reasoning chains. Experimental results show that the MLLMs are capable of generating logically coherent and interpretable inferences in most scenarios. Our analysis highlights both the strengths and current limitations of MLLMs in interpreting SAR imagery, and we provide detailed insights into model behavior through failure case analysis. This work demonstrates the feasibility of incorporating MLLMs into SAR analysis pipelines and establishes a foundation for future research in SAR-oriented visual reasoning.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "GPT-4o prompted with chain-of-thought on SAR images for target recognition (M4b); SAR is the only input."
+ },
+ {
+  "rids": [
+   "OA000"
+  ],
+  "title": "UWB-LLM: ultra-wideband radar multi-tasking learning based on large language model",
+  "year": "2026",
+  "venue": "DOAJ (DOAJ: Directory of Open Access Journals)",
+  "type": "article",
+  "abstract": "Ultra-wideband (UWB) radar enables people counting and vital signs monitoring with wireless sensing. However, existing methods rely on statistical features or lightweight neural networks, which have limited ability to migrate and generalize across multiple tasks. In view of the powerful cross-modal learning capability demonstrated by large language model (LLM), a UWB radar multi-task learning framework based on LLM was proposed. This approach successfully mapped the temporal features of radar signals into the embedding space of LLM, and by integrating the mixture of experts (MoE) mechanism and low-rank adaptation (LoRA) strategy, UWB-LLM performed parameter-efficient fine-tuning (PEFT) for multi-task learning. Experiments were conducted on both self-collected and publicly available datasets for people counting task as well as respiration, electrocardiogram (ECG), and continuous blood pressure estimation tasks, respectively. Compared with the state-of-the-art algorithms, UWB-LLM achieves average accuracy improvements of 37.62% for people counting and 7.47%, 18.16%, and 14.70% for the three vital sign estimation tasks.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_dup)",
+  "screener_reason": "UWB-LLM maps UWB radar temporal features into the LLM embedding space (M2); radar is the only input."
+ },
+ {
+  "rids": [
+   "TR072"
+  ],
+  "title": "Vision-Language Guided Semantic Diffusion Sampling for Small Object Detection in Remote Sensing Imagery",
+  "year": 2025,
+  "venue": "Remote Sensing",
+  "type": "article",
+  "abstract": "Synthetic aperture radar (SAR), with its all-weather and all-day active imaging capability, has become indispensable for geoscientific analysis and socio-economic applications. Despite advances in deep learning–based object detection, the rapid and accurate detection of small objects in SAR imagery remains a major challenge due to their extremely limited pixel representation, blurred boundaries in dense distributions, and the imbalance of positive–negative samples during training. Recently, vision–language models such as Contrastive Language-Image Pre-Training (CLIP) have attracted widespread research interest for their powerful cross-modal semantic modeling capabilities. Nevertheless, their potential to guide precise localization and detection of small objects in SAR imagery has not yet been fully exploited. To overcome these limitations, we propose the CLIP-Driven Adaptive Tiny Object Detection Diffusion Network (CDATOD-Diff). This framework introduces a CLIP image–text encoding-guided dynamic sampling strategy that leverages cross-modal semantic priors to alleviate the scarcity of effective positive samples. Furthermore, a generative diffusion-based module reformulates the sampling process through iterative denoising, enhancing contextual awareness. To address regression instability, we design a Balanced Corner–IoU (BC-IoU) loss, which decouples corner localization from scale variation and reduces sensitivity to minor positional errors, thereby stabilizing bounding box predictions. Extensive experiments conducted on multiple SAR and optical remote sensing datasets demonstrate that CDATOD-Diff achieves state-of-the-art performance, delivering significant improvements in detection robustness and localization accuracy under challenging small-object scenarios with complex backgrounds and dense distributions.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "SAR imagery input with CLIP image-text encoding guiding detection (M1-like); unclear whether language conditioning reaches the output beyond semantic priors."
+ },
+ {
+  "rids": [
+   "S2030"
+  ],
+  "title": "Benchmarking Multimodal Large Models for Ground Penetrating Radar Image Understanding: A Systematic Study Based on gprMax Synthetic Data",
+  "year": 2026,
+  "venue": "2026 9th International Conference on Computer Information Science and Application Technology (CISAT)",
+  "type": "article",
+  "abstract": "Ground Penetrating Radar (GPR) image understanding aims to infer subsurface targets, spatial positions, and physically meaningful interpretations from radar B-scan images. Unlike natural images, GPR images are indirect measurements shaped by electromagnetic propagation, medium heterogeneity, target material, burial depth, and noise. Although multimodal large language models (MLLMs) have shown strong general vision-language abilities, their capability boundaries in this specialized area remain unclear. This paper introduces a compact benchmark for GPR image understanding based on controllable gprMax synthetic data. The benchmark contains 5,000 B-scan samples with automatic annotations and three tasks: target recognition, target position estimation, and reflection morphology interpretation. We evaluate representative closed-source and open-source MLLMs under unified prompts. Results show that current general-purpose MLLMs perform poorly in zero-shot GPR image understanding, with all closed-source models below 0.40 accuracy on target material recognition. We further develop GPR-Align, a radar-specific U-Net inversion-assisted Low-Rank Adaptation (LoRA) framework. We implement the framework using Qwen3-VL-8B-Instruct as the base model, improving material recognition accuracy from 0.24 to 0.85 and reducing depth mean absolute error (MAE) from 11.30 to 0.04. These findings suggest that GPR image understanding remains a challenging professional multimodal task and combining radar-specific methods and lightweight domain adaptation is a practical direction for intelligent GPR interpretation.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "GPR B-scan images fed to MLLMs, with LoRA fine-tuning of Qwen3-VL (M2/M4b), radar-only input."
+ },
+ {
+  "rids": [
+   "OA299"
+  ],
+  "title": "Visual-Semantic Cooperative Learning for Few-Shot SAR Target Classification",
+  "year": "2025",
+  "venue": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+  "type": "article",
+  "abstract": "Nowadays, meta-learning is the mainstream method for solving few-shot synthetic aperture radar (SAR) target classification, devoted to learning a lot of empirical knowledge from the source domain to quickly recognize the novel classes after seeing only a few samples. However, obtaining the source domain with sufficiently labeled SAR images is difficult, leading to limited transferable empirical knowledge from the source to the target domain. Moreover, most existing methods only rely on visual images to learn the targets' feature representations, resulting in poor feature discriminability in few-shot situations. To tackle the above problems, we propose a novel visual-semantic cooperative network (VSC-Net) that involves visual and semantic dual classification to compensate for the inaccuracy of visual classification through semantic classification. First, we design textual semantic descriptions of SAR targets to exploit rich semantic information. Then, the designed textual semantic descriptions are encoded by the text encoder of the pretrained large vision language model to obtain class semantic embeddings of targets. In the visual classification stage, we develop the semantic-based visual prototype calibration module to project the class semantic embeddings to the visual space to calibrate the visual prototypes, improving the reliability of the prototypes computed from a few support samples. Besides, semantic consistency loss is proposed to constrain the accuracy of the class semantic embeddings projected to the visual space. During the semantic classification stage, the visual features of query samples are mapped into the semantic space, and their classes are predicted via searching for the nearest class semantic embeddings. Furthermore, we introduce a visual indication loss to modify the semantic classification using the calibrated visual prototypes. Ultimately, query samples' classes are decided by merging the visual and semantic classification results. We conduct adequate experiments on the SAR target dataset, which validate VSC-Net's few-shot classification efficacy.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_iv)",
+  "screener_reason": "Few-shot SAR classification aligned to class text embeddings from a pretrained VLM text encoder (M1-like), SAR-only input."
+ },
+ {
+  "rids": [
+   "OA134"
+  ],
+  "title": "Structural Knowledge Distillation for Aligning 4D Radar with Vision–Language Models",
+  "year": "2026",
+  "venue": "",
+  "type": "conference-paper",
+  "abstract": "",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_ii)",
+  "screener_reason": "Title indicates 4D radar aligned with VLMs via distillation; no abstract, so it is unclear whether vision is used only in training."
+ },
+ {
+  "rids": [
+   "OA174"
+  ],
+  "title": "A Task-Driven and Quality-Assured Agent Framework for SAR Data Generation",
+  "year": "2026",
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "Synthetic aperture radar (SAR) data augmentation is important for improving the generalization of data-driven SAR interpretation models, yet practical augmentation workflows are often hindered by heterogeneous dataset formats, task-dependent metadata requirements, diverse generation methods, and weak validation of generated samples. This paper presents the \\textbf{S}AR \\textbf{A}ugmentation and \\textbf{G}eneration \\textbf{A}gent (SAGA), a schema-grounded and benefit-aware agent framework for task-oriented SAR data generation and augmentation. Given a natural-language request and heterogeneous SAR inputs, SAGA extracts observable dataset facts, validates executable dataset schemas, selects feasible augmentation strategies through validator-constrained planning, and compiles the selected strategy into an auditable augmentation workflow. Generated data are further assessed by quality, distribution, SAR-artifact, duplicate, leakage, and optional downstream-task evaluators to support evidence-qualified augmentation claims. By separating semantic proposal from deterministic validation and execution, SAGA improves the reliability and reproducibility of SAR augmentation decisions. Experiments on controlled agentic benchmarks and downstream SAR interpretation tasks show that SAGA improves schema grounding, skill planning, invalid-sample rejection, and downstream augmentation utility compared with rule-based, LLM-only, ReAct-style, and fixed-augmentation baselines.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_ii)",
+  "screener_reason": "LLM agent takes SAR inputs and a natural-language request and plans augmentation (M4a-like); unclear how much radar content the LM sees beyond dataset metadata."
+ },
+ {
+  "rids": [
+   "OA122",
+   "OA119"
+  ],
+  "title": "Radar Spectra-Language Model for Automotive Scene Parsing",
+  "year": "2024",
+  "venue": "",
+  "type": "preprint",
+  "abstract": "Radar sensors are low cost, long-range, and weather-resilient. Therefore, they are widely used for driver assistance functions, and are expected to be crucial for the success of autonomous driving in the future. In many perception tasks only pre-processed radar point clouds are considered. In contrast, radar spectra are a raw form of radar measurements and contain more information than radar point clouds. However, radar spectra are rather difficult to interpret. In this work, we aim to explore the semantic information contained in spectra in the context of automated driving, thereby moving towards better interpretability of radar spectra. To this end, we create a radar spectra-language model, allowing us to query radar spectra measurements for the presence of scene elements using free text. We overcome the scarcity of radar spectra data by matching the embedding space of an existing vision-language model (VLM). Finally, we explore the benefit of the learned representation for scene parsing, and obtain improvements in free space space segmentation and object detection merely by injecting the spectra embedding into a baseline model.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_i)",
+  "screener_reason": "Radar spectra-language model matching radar spectra to a VLM embedding space for free-text queries (M1/M2), with camera used only in training."
+ },
+ {
+  "rids": [
+   "OA001"
+  ],
+  "title": "SAR-RAG: ATR Visual Question Answering by Semantic Search, Retrieval, and MLLM Generation",
+  "year": "2026",
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "We present a visual-context image-retrieval-augmented generation (ImageRAG)- assisted AI agent for automatic target recognition (ATR) of synthetic aperture radar (SAR) imagery. SAR is a remote sensing method used in defense and security applications to detect and monitor the positions of military vehicles, which may appear indistinguishable in images. Researchers have extensively studied SAR ATR to improve the differentiation and identification of vehicle types, characteristics, and measurements. Test examples can be compared with known vehicle target types to improve recognition tasks. New methods enhance the capabilities of neural networks, transformer attention, and multimodal large language models. An agentic AI method may be developed to utilize a defined set of tools, such as searching through a library of similar examples. Our proposed method, SAR Retrieval-Augmented Generation (SAR-RAG), combines a multimodal large language model (MLLM) with a vector database of semantic embeddings to support contextual search for image exemplars with known qualities. By recovering past image examples of known true target types, our SAR-RAG system can compare similar vehicle categories, thereby improving ATR prediction accuracy. We evaluate this through search and retrieval metrics, categorical classification accuracy, and numeric regression of vehicle dimensions. These metrics all show improvements when SAR-RAG is added to an MLLM baseline method as an attached ATR memory bank.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_dup)",
+  "screener_reason": "SAR ATR via MLLM with image retrieval-augmented generation (M4a/M4b), SAR-only input."
+ },
+ {
+  "rids": [
+   "TR052"
+  ],
+  "title": "A Multi-Task Framework for Interpreting Pavement Subsurface Distress From GPR Data With Multimodal Vision-Language Model",
+  "year": 2026,
+  "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+  "type": "article",
+  "abstract": "In recent years, Deep Learning (DL) has become an effective tool for analyzing Ground Penetrating Radar (GPR) data. It enables the rapid identification of pavement subsurface distress. However, traditional single-task DL models often fail to provide comprehensive and effective interpretation in real engineering scenarios. To address this problem, this paper proposes a multi-task interpretation framework based on the multimodal Vision-Language model PaliGemma, along with an efficient annotation method. The framework enables a streamlined and intelligent GPR interpretation pipeline that sequentially integrates object detection, semantic segmentation, and image description. To improve the annotation efficiency, we introduce an Automatic Feature-Sensitive Semantic Labeling (AFSSL) algorithm for generating segmentation labels. We also design a structured text template to support the automatic generation of standard-compliant distress descriptions. Experimental results show that the proposed method achieves accuracy comparable to that of specialized single-task models across object detection, semantic segmentation, and image description tasks. Moreover, the proposed framework demonstrates strong domain-adaptation capability while maintaining competitive performance. It also produces a comprehensive interpretation report in about 46 seconds on an NVIDIA RTX 4090 GPU. Overall, the proposed framework offers an efficient and practical solution for intelligent GPR interpretation, providing valuable support for pavement condition evaluation and informed decision-making.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "GPR radargrams are fed to the fine-tuned PaliGemma VLM, which generates distress descriptions (M2), with radar as the only input."
+ },
+ {
+  "rids": [
+   "S2042"
+  ],
+  "title": "XLSAR-Bench: Towards Extremely Large SAR Imagery Understanding of MLLMs",
+  "year": 2026,
+  "venue": "",
+  "type": "preprint",
+  "abstract": "The rapid development of multimodal large language models (MLLMs) has highlighted the need for comprehensive benchmarks to assess their capabilities and limitations in remote sensing (RS). However, evaluating MLLMs in large-size synthetic aperture radar (SAR) scenarios remains challenging, as understanding complete scenes requires both global semantic interpretation and fine-grained target perception. Existing SAR benchmarks predominantly rely on small image patches, limiting their ability to assess these capabilities jointly. To address these limitations, we present XLSAR-Bench, a comprehensive benchmark for evaluating the perception and reasoning capabilities of MLLMs in large-scene SAR imagery. XLSAR-Bench comprises 405 images with an average size of 7153$\\times$7153 pixels, ten tasks spanning visual question answering, visual grounding, and detailed image captioning, with all evaluation samples meticulously annotated manually, assisted by a semi-automatic captioner. Experimental results from general-purpose and domain-specific MLLMs reveal persistent challenges in understanding large SAR scenes and accurately perceiving small targets. We have open-sourced XLSAR-Bench to support further research in developing more powerful MLLMs for complete large SAR scenes.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "Benchmark that evaluates MLLMs on SAR imagery for VQA, grounding and captioning (M4b/M2), SAR-only input."
+ },
+ {
+  "rids": [
+   "OA004"
+  ],
+  "title": "Weather-Robust Scene Semantics with Vision-Aligned 4D Radar",
+  "year": "2026",
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "Cameras and LiDAR degrade in rain, fog, and snow, while millimeter-wave radar remains largely unaffected. We align a radar encoder to frozen SigLIP vision embeddings and decode structured scene captions through a frozen vision-language model (VLM) with approximately 7M trainable parameters. On K-RADAR with held-out fog, light snow, and heavy snow sequences, all radar configurations outperform a camera baseline that collapses to over 90% hallucination. We identify a token-norm mismatch as the dominant failure mode when bridging radar to a frozen VLM and show that projector-output LayerNorm resolves it. Analysis of encoder complexity, caption format, and pooling strategy reveals tradeoffs that inform future radar-VLM pipeline design.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_dup)",
+  "screener_reason": "A radar encoder aligned to SigLIP feeds a frozen VLM to generate captions (M2); camera serves only as a baseline."
+ },
+ {
+  "rids": [
+   "OA236"
+  ],
+  "title": "Semantic-Anchored Cross-Modal Distillation Framework With Foundation Models for SAR Ship Recognition",
+  "year": "2025",
+  "venue": "IEEE Transactions on Aerospace and Electronic Systems",
+  "type": "article",
+  "abstract": "Synthetic Aperture Radar (SAR) offers day-and-night capability for ship recognition, but its scattering mechanism results in limited textural and spectral detail compared to optical imagery, hindering fine-grained semantic interpretation and recognition. Existing cross-modal transfer methods mainly align features or pixels between SAR and optical imagery, yet they fail to guarantee semantic consistency across modalities. To address this, we propose a Semantic-anchored Cross-modal Distillation Framework (SCDF) with foundation models. SCDF introduces textual semantic descriptors for each ship category as semantic anchors to ensure cross-modal semantic consistency, while incorporating scattering topology maps into SAR images, thus enabling effective transfer without sacrificing modality-specific discriminability. Within this framework, a language foundation model encodes semantic anchors into text embeddings as class references, formulating ship recognition as aligning visual features with semantic anchors. To enhance the alignment between SAR features and anchors, a scattering-aware student model integrates scattering topology maps with SAR imagery, emphasizing key ship structures. This alignment is further guided by a vision foundation model acting as the optical teacher, which provides reliable optical-semantic similarity for distillation. Instead of simply transferring labels or features, the semantic-anchored distillation transfers semantic discriminability from the optical domain to SAR while preserving SAR-specific scattering topology features. Extensive experiments on the FUSAR-Ship dataset and fine-grained optical datasets (FGSC-23 and FGSCR-42) demonstrate that SCDF effectively bridges SAR and optical imagery and enhances SAR ship recognition.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_ii)",
+  "screener_reason": "SAR ship features are aligned to text-embedding anchors from a language model (M1-like); the optical teacher is used only for training distillation."
+ },
+ {
+  "rids": [
+   "TR031"
+  ],
+  "title": "DOFA-CLIP: Multimodal Vision-Language Foundation Models for Earth Observation",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "Earth observation (EO) spans a broad spectrum of modalities, including optical, radar, multispectral, and hyperspectral data, each capturing distinct environmental signals. However, current vision-language models in EO, particularly CLIP-based variants, remain confined to individual modalities, limiting generalization and scalability across diverse tasks. We present DOFA-CLIP (Dynamic-One-For-All CLIP), a unified vision-language foundation model that dynamically adapts to EO modalities with flexible spectral configurations through a single Transformer backbone. Our approach introduces three key contributions: 1) the construction of GeoLangBind-2M, a large-scale EO image-text dataset covering six heterogeneous modalities with rich natural language descriptions; 2) a novel training strategy called VECT (Vision-models Enhanced Contrastive Text-image pretraining), which enhances the spatial awareness of CLIP features with multiple vision foundation models; and 3) a Modality-aware Knowledge Agglomeration (MaKA) module that refines feature distillation with modality-specific awareness. DOFA-CLIP achieves state-of-the-art zero-shot performance across a wide range of EO benchmarks, including unseen modalities and a diverse number of input spectral bands. Together, these contributions establish a scalable foundation for multimodal EO understanding and open new avenues for integrating heterogeneous EO data with large language models. Code and datasets will be released. Code and datasets are publicly available.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "Multimodal EO CLIP (M1) including a radar modality with zero-shot text matching; each modality is plausibly input on its own."
+ },
+ {
+  "rids": [
+   "TR114",
+   "TR012"
+  ],
+  "title": "Leveraging Foundation Models for Zero-Shot IoT Sensing",
+  "year": 2024,
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "Deep learning models are increasingly deployed on edge Internet of Things (IoT) devices. However, these models typically operate under supervised conditions and fail to recognize unseen classes different from training. To address this, zero-shot learning (ZSL) aims to classify data of unseen classes with the help of semantic information. Foundation models (FMs) trained on web-scale data have shown impressive ZSL capability in natural language processing and visual understanding. However, leveraging FMs' generalized knowledge for zero-shot IoT sensing using signals such as mmWave, IMU, and Wi-Fi has not been fully investigated. In this work, we align the IoT data embeddings with the semantic embeddings generated by an FM's text encoder for zero-shot IoT sensing. To utilize the physics principles governing the generation of IoT sensor signals to derive more effective prompts for semantic embedding extraction, we propose to use cross-attention to combine a learnable soft prompt that is optimized automatically on training data and an auxiliary hard prompt that encodes domain knowledge of the IoT sensing task. To address the problem of IoT embeddings biasing to seen classes due to the lack of unseen class data during training, we propose using data augmentation to synthesize unseen class IoT data for fine-tuning the IoT feature extractor and embedding projector. We evaluate our approach on multiple IoT sensing tasks. Results show that our approach achieves superior open-set detection and generalized zero-shot learning performance compared with various baselines. Our code is available at https://github.com/schrodingho/FM\\_ZSL\\_IoT.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "IoT signal embeddings, including mmWave sensing, are aligned with an FM text encoder for zero-shot classification (M1); it is unclear whether mmWave means radar point clouds and whether modalities are fused."
+ },
+ {
+  "rids": [
+   "TR235"
+  ],
+  "title": "Could Describe Anything Model Understand Remote Sensing Objects?",
+  "year": 2025,
+  "venue": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+  "type": "article",
+  "abstract": "Fine-grained image captioning for Remote Sensing Images (RSIs) remains an underexplored yet crucial task for multimodal scene understanding, especially in domains where localized semantic interpretation is essential. However, the heterogeneous nature of remote sensing data—spanning modalities such as visible light, infrared, and Synthetic Aperture Radar (SAR)—poses significant challenges for generalization, particularly under the lack of sentence-level annotations. Existing vision-language models, primarily trained on natural imagetext pairs, often fail to capture spatially grounded semantics in RSIs, leading to degraded performance when transferred to non-natural domains. In this paper, we present the first systematic evaluation of the Describe Anything Model (DAM) for localized captioning in remote sensing. To address the scarcity of aligned supervision, we construct a weakly supervised benchmark framework featuring three levels of region-of-interest prompting (full image, center point, bounding box), and harmonize test data across three modalities with a unified object category (ship). Caption quality is assessed through both linguistic diversity metrics and multimodal alignment indicators, including CLIP and RemoteCLIP scores. Experimental results reveal that DAM performs robustly on visible imagery with fine-grained prompts, but exhibits significant performance degradation in infrared and SAR domains, where modality-specific distortions hinder effective spatial grounding. Our benchmark exposes a critical bottleneck in current foundation models for cross-modality captioning and establishes a unified testbed for evaluating and improving multimodal language understanding in the remote sensing field",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "Evaluates the Describe Anything VLM captioning SAR images on their own (M4b), so the SAR evaluations are radar-only at inference."
+ },
+ {
+  "rids": [
+   "TR023"
+  ],
+  "title": "TENT: Connect Language Models with IoT Sensors for Zero-Shot Activity Recognition",
+  "year": 2023,
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "Recent achievements in language models have showcased their extraordinary capabilities in bridging visual information with semantic language understanding. This leads us to a novel question: can language models connect textual semantics with IoT sensory signals to perform recognition tasks, e.g., Human Activity Recognition (HAR)? If so, an intelligent HAR system with human-like cognition can be built, capable of adapting to new environments and unseen categories. This paper explores its feasibility with an innovative approach, IoT-sEnsors-language alignmEnt pre-Training (TENT), which jointly aligns textual embeddings with IoT sensor signals, including camera video, LiDAR, and mmWave. Through the IoT-language contrastive learning, we derive a unified semantic feature space that aligns multi-modal features with language embeddings, so that the IoT data corresponds to specific words that describe the IoT data. To enhance the connection between textual categories and their IoT data, we propose supplementary descriptions and learnable prompts that bring more semantic information into the joint feature space. TENT can not only recognize actions that have been seen but also ``guess'' the unseen action by the closest textual words from the feature space. We demonstrate TENT achieves state-of-the-art performance on zero-shot HAR tasks using different modalities, improving the best vision-language models by over 12%.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "IoT-language contrastive alignment covering mmWave with text embeddings (M1); results reported per modality, but whether mmWave-only inference is evaluated is unclear."
+ },
+ {
+  "rids": [
+   "S2038"
+  ],
+  "title": "Preserving the Manifold: Frozen Expert Alignment for Label-Efficient SAR Scene Understanding",
+  "year": 2026,
+  "venue": "",
+  "type": "preprint",
+  "abstract": "Cross-modal alignment of synthetic aperture radar (SAR) imagery to natural language is constrained by two distinct failures. The first is modality mismatch: text encoders pre-trained on optical imagery, such as CLIP, cannot be efficiently fine-tuned on SAR, because active microwave backscatter is physically incompatible with passive optical reflectance and the available SAR caption datasets are orders of magnitude too small to bridge this gap without substantially degrading the learned semantic manifold. The second is physical forgetting: SAR encoders pre-trained on large-scale self-supervised objectives encode radar physics that are progressively erased when the encoder is fine-tuned for text alignment on limited caption data. A single design principle addresses both failures: keep both encoders frozen and learn only a constrained, structure-preserving bridge. Our Frozen Expert framework aligns a frozen CROMA SAR encoder with a frozen CLIP text encoder via a lightweight constrained residual bridge. We formally define physical forgetting via Procrustes disparity and show our bridge preserves SAR geometry significantly better than fine-tuning (disparity: 0.210 vs. 0.351). We validate generality across multiple SAR backbones and text encoders. On zero-shot SAR scene classification, our approach outperforms fine-tuned baselines using up to 8x less training data: DFC2020 (+10.3% R@1, +15.5% mAP), EuroSAT-SAR (+15.7% R@1, +12.2% mAP), BigEarthNet-MM (+14.7% R@1). These results establish frozen manifold alignment as a principled, data-efficient alternative to fine-tuning in high-disparity cross-modal settings.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "Frozen SAR encoder aligned with frozen CLIP text encoder for zero-shot SAR classification (M1)."
+ },
+ {
+  "rids": [
+   "TR237"
+  ],
+  "title": "GeoVP: A Unified Visual Prompting Framework for Multisource Remote-Sensing Image Understanding",
+  "year": 2026,
+  "venue": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+  "type": "article",
+  "abstract": "Recent advances in prompt learning and multimodal large language models (MLLMs) have improved interactive image understanding. However, fine-grained remote-sensing (RS) interpretation remains challenging because text-only instructions are often insufficient to precisely specify regions of interest in complex scenes, and visual prompting methods developed for natural images generalize poorly to heterogeneous RS data. To address these challenges, GeoVP is proposed as a visual prompting MLLM for multisource RS image understanding. GeoVP supports point, box, and free-form prompts, enabling unified image-level and region-level understanding under different prompt granularities. It employs a hybrid vision encoder to extract multiscale semantic and structural features and a region-aware encoder to convert heterogeneous prompts into unified region representations. These cues are integrated with language instructions for fine-grained RS reasoning. A one-stage training strategy is adopted to improve cross-domain adaptation across natural-image and RS domains. In addition, an auxiliary Pixel-Level Localization Module provides qualitative mask-based visualization cues for prompted regions. GeoVP-650 K is constructed as a 654K-scale image–prompt–text triplet dataset covering optical, synthetic aperture radar, and infrared imagery. GeoVP achieves an average zero-shot classification accuracy of 79.05% on AID and an average cross-task classification accuracy of 87.55% on UCMerced. It also obtains an average semantic intersection over union of 98.25% on DIOR-RSVG under box prompts, demonstrating the effectiveness of explicit visual prompting for prompt-conditioned region understanding in multisource RS imagery.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "Visual-prompting MLLM handles SAR imagery among its single-source inputs (M2); SAR-only inference is plausible but not stated explicitly."
+ },
+ {
+  "rids": [
+   "OA136"
+  ],
+  "title": "Quantitative comparison of fine-tuning techniques for pretrained latent diffusion models in the generation of unseen SAR images",
+  "year": "2026",
+  "venue": "ISPRS Journal of Photogrammetry and Remote Sensing",
+  "type": "article",
+  "abstract": "We present a framework for adapting a large pretrained latent diffusion model to very high-resolution Synthetic Aperture Radar (SAR) image generation. The approach enables controllable synthesis of rare or unseen scenes beyond the training set. Rather than training a task-specific small model from scratch, we adapt an open-source text-to-image foundation model to the SAR modality, using its semantic prior to align prompts with SAR imaging physics (side-looking geometry, slant-range projection, and coherent speckle with heavy-tailed statistics). Using a 100k-image SAR dataset at 40 cm resolution, we compare full fine-tuning and parameter-efficient Low-Rank Adaptation (LoRA) across the UNet diffusion backbone, the Variational Autoencoder (VAE), and the Text Encoders. Evaluation combines (i) statistical distances to real SAR amplitude distributions, (ii) GLCM-based textural similarity, (iii) semantic alignment with a SAR-specialized CLIP model, and (iv) SAR-specific analyses, including layover–shadow geometry on ∼ 150 buildings and Point Spread Function (PSF) fidelity via spectral main-lobe widths. Our results show that a hybrid strategy — full U-Net tuning with LoRA on the text encoders and a learned token embedding — best preserves SAR geometry and texture while maintaining prompt fidelity reducing the KL divergence. The framework supports text-based control and multimodal conditioning (e.g., segmentation maps, TerraSAR-X, or optical guidance), opening new paths for large-scale SAR scene data augmentation and unseen scenario simulation in Earth observation.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_ii)",
+  "screener_reason": "Text-to-image diffusion model with a fine-tuned text encoder trained on SAR data for text-conditioned SAR synthesis; radar data enters only in training and conditioning, so (i) is unclear."
+ },
+ {
+  "rids": [
+   "TR232"
+  ],
+  "title": "AI-Assisted Twin-Sensor GPR for IED Detection",
+  "year": 2025,
+  "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+  "type": "article",
+  "abstract": "This article introduces an ultra-wideband (UWB) ground-penetrating radar (GPR) system operating at 3–6 GHz, equipped with dual sensors to improve the detection of improvised explosive devices (IEDs). The system integrates advanced beamforming, clutter suppression, and deep learning (DL) models—including W-Net, SqueezeNet, and a late-fusion Twin-sensor Modified SqueezeNet—for optimized subsurface imaging and classification. A retrieval-augmented generation (RAG) pipeline, powered by a large language model (LLM), provides real-time contextual guidance for IED defusing. The twin-sensor design reduces multipath interference and enhances feature discrimination, achieving 92.12% precision and 92.18% recall—outperforming single-sensor systems. This fusion of high-resolution GPR with AI-guided interpretation boosts situational awareness and operator safety in high-threat missions.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "GPR imaging with DL classification and an LLM-RAG for contextual guidance, plausibly fed by radar outputs (M4a); the coupling of the LLM to radar results is unclear."
+ },
+ {
+  "rids": [
+   "S2015"
+  ],
+  "title": "A Unified Multimodal Framework With Cache Model for Few-Shot Radar Compound Jamming Recognition",
+  "year": 2026,
+  "venue": "IEEE Transactions on Aerospace and Electronic Systems",
+  "type": "article",
+  "abstract": "Radar jamming recognition is a critical prerequisite for modern radar electronic counter-countermeasures and has become a prominent research focus in recent years. The increasingly contested and dynamic electromagnetic environments demand robust recognition models capable of operating with extremely limited jamming signal samples while enabling rapid deployment. To address these challenges, this article proposes a multimodal learning with cache model (MMCM) for few-shot radar compound jamming recognition. To fully leverage the limited available jamming signal samples, the proposed approach transforms 1-D jamming signals into 2-D time–frequency images, which serve as the visual modality input. In addition, prior labels for each type of jamming signals are constructed as text prompts closely related with corresponding jamming signal, providing the textual modality input. These labels are converted into one-hot matrices using a one-hot encoder and combined with features extracted from the visual and text modalities, forming corresponding key–value pairs. The key–value affinity calculation mechanism is then equipped to guide the fusion process and obtain discriminative prediction features for query samples from visual and text modalities, respectively. To meet the real-time requirements of practical battlefield environments, the proposed framework leverages the generalized feature representations of a frozen vision–language foundation model, augmented by a dual-modality cache mechanism. This shift in learning regime allows the model to achieve superior few-shot performance by adapting large-scale pretrained knowledge to the specific characteristics of radar active jamming signals. MMCM adopts a transfer learning strategy that only optimizes lightweight cache parameters. Experimental results demonstrate that under extreme conditions where only three labeled samples are available for each jamming type, the model achieves a recognition accuracy of over 92% for 12 typical single and compound active jamming types, and could surpasse four other state-of-the-art network models by more than 10%.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "Jamming time-frequency images matched with text prompts via a frozen vision-language foundation model (M1)."
+ },
+ {
+  "rids": [
+   "TR076"
+  ],
+  "title": "Promoting AI Equity in Science: Generalized Domain Prompt Learning for Accessible VLM Research",
+  "year": 2024,
+  "venue": "arXiv (Cornell University)",
+  "type": "preprint",
+  "abstract": "Large-scale Vision-Language Models (VLMs) have demonstrated exceptional performance in natural vision tasks, motivating researchers across domains to explore domain-specific VLMs. However, the construction of powerful domain-specific VLMs demands vast amounts of annotated data, substantial electrical energy, and computing resources, primarily accessible to industry, yet hindering VLM research in academia. To address this challenge and foster sustainable and equitable VLM research, we present the Generalized Domain Prompt Learning (GDPL) framework. GDPL facilitates the transfer of VLMs' robust recognition capabilities from natural vision to specialized domains, without the need for extensive data or resources. By leveraging small-scale domain-specific foundation models and minimal prompt samples, GDPL empowers the language branch with domain knowledge through quaternion networks, uncovering cross-modal relationships between domain-specific vision features and natural vision-based contextual embeddings. Simultaneously, GDPL guides the vision branch into specific domains through hierarchical propagation of generated vision prompt features, grounded in well-matched vision-language relations. Furthermore, to fully harness the domain adaptation potential of VLMs, we introduce a novel low-rank adaptation approach. Extensive experiments across diverse domains like remote sensing, medical imaging, geology, Synthetic Aperture Radar, and fluid dynamics, validate the efficacy of GDPL, demonstrating its ability to achieve state-of-the-art domain recognition performance in a prompt learning paradigm. Our framework paves the way for sustainable and inclusive VLM research, transcending the barriers between academia and industry.",
+  "arm": "title-rule sensitivity",
+  "screener_reason": "VLM prompt-learning framework evaluated on SAR imagery among other domains (M1/M2); radar-specific detail is limited."
+ },
+ {
+  "rids": [
+   "OA246"
+  ],
+  "title": "RadarQA: Multi-modal Quality Analysis of Weather Radar Forecasts",
+  "year": "2025",
+  "venue": "",
+  "type": "conference-paper",
+  "abstract": "Quality analysis of weather forecasts is an essential topic in meteorology. Although traditional score-based evaluation metrics can quantify certain forecast errors, they are still far from meteorological experts in terms of descriptive capability, interpretability, and understanding of dynamic evolution. With the rapid development of Multi-modal Large Language Models (MLLMs), these models become potential tools to overcome the above challenges. In this work, we introduce an MLLM-based weather forecast analysis method, RadarQA, integrating key physical attributes with detailed assessment reports. We introduce a novel and comprehensive task paradigm for multi-modal quality analysis, encompassing both single frame and sequence, under both rating and assessment scenarios. To support training and benchmarking, we design a hybrid annotation pipeline that combines human expert labeling with automated heuristics. With such an annotation method, we construct RQA-70K, a large-scale dataset with varying difficulty levels for radar forecast quality evaluation. We further design a multi-stage training strategy that iteratively improves model performance at each stage. Extensive experiments show that RadarQA outperforms existing general MLLMs across all evaluation settings, highlighting its potential for advancing quality analysis in weather prediction.",
+  "arm": "eligibility-stage disagreement (original scripted rule excluded as excl_ii)",
+  "screener_reason": "MLLM trained to assess weather-radar reflectivity forecast fields and generate reports (M2); the inputs are radar-derived maps, though forecast frames are model outputs."
+ },
+ {
+  "rids": [
+   "S2009"
+  ],
+  "title": "A Vision-Language Model for InSAR Interferogram Interpretation",
+  "year": 2026,
+  "venue": "2026 IEEE Mediterranean and Middle-East Geoscience and Remote Sensing Symposium (M2GARSS)",
+  "type": "article",
+  "abstract": "Interferogram interpretation remains a critical bottleneck in Synthetic Aperture Radar Interferometry (InSAR), as extracting deformation information from complex phase patterns still relies heavily on expert analysis. This study introduces IFGCLIP, a vision-language framework that aligns interferometric fringe patterns with natural-language descriptions to enable automated semantic interpretation of interferograms. The model is trained on a large synthetic InSAR interferogram-text dataset and learns multimodal representations through contrastive alignment between interferogram features and descriptive captions. The proposed framework achieves Recall@10 retrieval scores of 68.0% for interferogram-to-text and 68.8% for text-tointerferogram retrieval under various noisy conditions. Zeroshot experiments further demonstrate strong classification performance, achieving 86.3% accuracy for deformation type, 78.8% for deformation source count, and 60.9% for fringe intensity estimation. The experimental results demonstrate the potential of vision-language models to support scalable, interpretable, and automated InSAR deformation analysis.",
+  "arm": "Semantic Scholar only",
+  "screener_reason": "IFGCLIP contrastively aligns InSAR interferograms with text for retrieval and zero-shot classification (M1)."
+ }
+]

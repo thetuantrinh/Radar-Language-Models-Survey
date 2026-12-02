@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+# study-level record: coming soon (submitted as supplementary material)
+data/corpus_audit.csv
+data/screening/prisma_assessment.csv
+data/screening/arm_disagreements.csv
+# analysis scripts and LaTeX sources: coming soon (submitted as supplementary material);
+# results/ and paper/ show them as Markdown
+scripts/
+results/*.tex
+paper/*.tex

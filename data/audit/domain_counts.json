@@ -1,0 +1,131 @@
+{
+ "har": {
+  "n": 8,
+  "members": [
+   "MmExpert",
+   "RAGent",
+   "RF-HAR-MLLM",
+   "RadarLLM-Motion",
+   "mmMind",
+   "mmWave-Bench",
+   "FM-ZSL-IoT",
+   "TENT"
+  ]
+ },
+ "pose": {
+  "n": 0,
+  "members": []
+ },
+ "count": {
+  "n": 2,
+  "members": [
+   "LLMCount",
+   "UWB-LLM"
+  ]
+ },
+ "vital": {
+  "n": 4,
+  "members": [
+   "Psyche-Wave",
+   "Radar2Text",
+   "RestAware",
+   "BREATH"
+  ]
+ },
+ "gesture": {
+  "n": 0,
+  "members": []
+ },
+ "write": {
+  "n": 1,
+  "members": [
+   "mmPencil"
+  ]
+ },
+ "detect": {
+  "n": 26,
+  "members": [
+   "EW-Jamming VLM",
+   "HRRP-Proto-LLM",
+   "KEF-HRRP",
+   "LPI-VLM",
+   "PISPL",
+   "PReD",
+   "PseudoText-JAM",
+   "RadarChat",
+   "RadarPLM-Marine",
+   "SAR-RAG",
+   "SARShip-VQA",
+   "Sig2text",
+   "SAR-CoT",
+   "VSC-Net",
+   "SCDF",
+   "GDPL-SAR",
+   "RAG-BiT",
+   "SEAS",
+   "SGA-Net",
+   "MASK-VARF",
+   "Radar-MAS",
+   "STAR-GPT2",
+   "LLM-BiMIMO",
+   "FUSAR-R1",
+   "CSI-FSAR",
+   "SignalLLM"
+  ]
+ },
+ "imaging": {
+  "n": 22,
+  "members": [
+   "ATRNet-SARCap",
+   "DGS-CapNet",
+   "FSAR-Cap",
+   "InSAR-Cap",
+   "InSAR-Chat",
+   "RSVQA-SAR",
+   "SAR-Caption Ranker",
+   "SAR-GenTrans",
+   "SAR-TEXT",
+   "SARCLIP",
+   "SAREval",
+   "SARLANG-1M",
+   "SARVLM",
+   "Qwen3-VL-SARCap",
+   "IFGCLIP",
+   "SAR-VLM-KT",
+   "SARChat-Bench-2M",
+   "VGRSS",
+   "BD-ShipVG",
+   "RFI-MADNet",
+   "FUSAR-KLIP",
+   "WavSARVG"
+  ]
+ },
+ "material": {
+  "n": 2,
+  "members": [
+   "LLMaterial",
+   "PolSAR-VQA"
+  ]
+ },
+ "--": {
+  "n": 16,
+  "members": [
+   "GPR-OFA",
+   "RadarSigLIP",
+   "RadarVLM",
+   "SLM-CogRadar",
+   "TVLightFormer",
+   "Talk2Radar",
+   "GPR-Align",
+   "SKD-4R",
+   "RSLM",
+   "PaliGemma-GPR",
+   "RadarQA",
+   "LLM-SAC",
+   "Omni-Weather",
+   "LLM-ISAC",
+   "LLM-LAE-Loc",
+   "Radar4D-VLM"
+  ]
+ }
+}

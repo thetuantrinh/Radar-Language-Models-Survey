@@ -1,0 +1,5498 @@
+[
+ {
+  "rid": "TR121",
+  "decision": "excl_iv",
+  "reason": "SAR is one of five co-equal sensor streams (optical, thermal, phenology, topography) feeding the LLM-routed retrieval, so radar is not primary.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA298",
+  "decision": "excl_i",
+  "reason": "Beam prediction from RGB images; no radar measurement is input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA178",
+  "decision": "include",
+  "reason": "SAR-optical-text dataset with baselines for SAR-text cross-modal alignment and retrieval; unclear whether the baselines are SAR-text only or use optical as a co-equal input.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA041",
+  "decision": "excl_ii",
+  "reason": "SAM adapted to SAR segmentation; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR271",
+  "decision": "excl_ii",
+  "reason": "Depth pretraining that includes radar-camera fusion, but the MLLM coupling uses only the visual encoder; no radar-language mechanism.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "S2044",
+  "decision": "excl_i",
+  "reason": "ISAC precoding/RIS optimization with an LLM actor; no radar measurements are ingested.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA222",
+  "decision": "excl_i",
+  "reason": "Generates radar RA maps from camera images with a CAE; radar is the output, not the input, and there is no language backbone.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "S2053",
+  "decision": "not_assessable",
+  "reason": "No abstract; the title suggests an LLM over mmWave data, but it cannot settle radar vs communication data or whether radar is primary.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR183",
+  "decision": "excl_i",
+  "reason": "RGB camera air-writing; radar named only as an alternative sensor.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR244",
+  "decision": "include",
+  "reason": "Multimodal HAR dataset/benchmark with mmWave data and LVLM understanding/reasoning tasks; unclear whether mmWave is evaluated alone or fused with RGB/IMU at inference.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR309",
+  "decision": "excl_i",
+  "reason": "VLM assigns materials from RGB video for ray tracing; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA277",
+  "decision": "excl_ii",
+  "reason": "Self-supervised SAR JEPA for ATR; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR465",
+  "decision": "excl_i",
+  "reason": "Salinity-gradient power concept; unrelated to radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR074",
+  "decision": "excl_i",
+  "reason": "Medical QA LLM benchmark; 'radar' refers only to charts.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA069",
+  "decision": "excl_i",
+  "reason": "Input is satellite radiances; ground radar precipitation is only the retrieval target.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR337",
+  "decision": "excl_ii",
+  "reason": "Review of methane monitoring; a review, with no radar-language model.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA085",
+  "decision": "excl_i",
+  "reason": "ISAC user association/beamforming optimization by LLM prompting; no radar measurements are input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR062",
+  "decision": "excl_i",
+  "reason": "LLMs for health data; 'radar' refers to charts.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA146",
+  "decision": "excl_ii",
+  "reason": "SAR vision foundation model for segmentation; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA044",
+  "decision": "excl_i",
+  "reason": "Optical-fibre vibration sensing; not radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR301",
+  "decision": "include",
+  "reason": "CLIP-text-conditioned diffusion over micro-Doppler spectrograms (text-conditioned radar output via the text encoder); radar is the generated modality rather than an input to be understood.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA281",
+  "decision": "excl_ii",
+  "reason": "CNN radar detection in sea clutter; NLP mentioned only rhetorically.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA039",
+  "decision": "excl_i",
+  "reason": "No abstract, but the title indicates mmWave communication link selection for LLM inference, not radar sensing.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR268",
+  "decision": "excl_ii",
+  "reason": "Report on transformer SAR despeckling and recommendation systems; no language backbone over radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA330",
+  "decision": "include",
+  "reason": "GPR data and questions are fed into a GPT-based LLM for VQA, grounding and captioning.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA090",
+  "decision": "excl_iv",
+  "reason": "SAR is fused with optical/thermal UAV imagery, and the VLM interprets the multi-sensor outputs at inference.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR422",
+  "decision": "excl_i",
+  "reason": "Drug-asset scouting agents; 'radar' is idiomatic.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2029",
+  "decision": "include",
+  "reason": "Stable-Diffusion SAR text-to-image foundation model trained on SAR image-text pairs (text-conditioned radar output); a generation-only use of language.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA107",
+  "decision": "excl_i",
+  "reason": "RADAR is an acronym for LLM contamination detection.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA211",
+  "decision": "excl_ii",
+  "reason": "SAR masked-image-modeling foundation model; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR472",
+  "decision": "excl_i",
+  "reason": "Perspective on Earth-system science; no radar-language model or radar input.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR058",
+  "decision": "include",
+  "reason": "Fine-tuned LLM predicts CSI from historical ISAC echoes; unclear whether the echoes count as radar measurements, and the output is CSI rather than language.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR163",
+  "decision": "excl_iv",
+  "reason": "Radar telemetry is fused with ADS-B, audio transcripts and text reports as co-equal inputs.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR292",
+  "decision": "excl_ii",
+  "reason": "NLP-assisted thematic literature review; no radar-language model.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA255",
+  "decision": "include",
+  "reason": "SAR ship images aligned with Bi-LSTM text embeddings for image-text retrieval (radar-text contrastive-style RAG).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR403",
+  "decision": "excl_i",
+  "reason": "Neural wireless receiver; no radar input or language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR406",
+  "decision": "excl_i",
+  "reason": "SEO review; 'radar' refers to charts.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR386",
+  "decision": "excl_i",
+  "reason": "GenAI-6G security perspective with an LLM port-prediction case; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2037",
+  "decision": "excl_ii",
+  "reason": "VAE radar pulse-train foundation model; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR463",
+  "decision": "excl_i",
+  "reason": "Personal essay by a meteorologist; no model.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR209",
+  "decision": "excl_i",
+  "reason": "Technology-trend analysis for radar systems; no radar measurements are input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA295",
+  "decision": "excl_iv",
+  "reason": "The VLM fuses camera imagery with radar-derived dielectric constants; the camera is a co-equal inference input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA141",
+  "decision": "excl_ii",
+  "reason": "The VLM reads 3D reconstructions (not radar) to infer materials for simulation, and the radar recognition model has no language coupling.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA316",
+  "decision": "include",
+  "reason": "MLLM ingests radar and communication EM signals (waveforms, spectrograms) for recognition and language-driven reasoning, including anti-jamming.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA218",
+  "decision": "excl_iv",
+  "reason": "VLM late fusion of camera and radar outputs; the camera is a co-equal inference input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR143",
+  "decision": "excl_i",
+  "reason": "Overview of wireless-communication foundation models; no radar measurement input (and it is a survey).",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA301",
+  "decision": "excl_iv",
+  "reason": "Text-grounded 3D grounding fuses LiDAR and radar point clouds as co-equal inputs.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR381",
+  "decision": "excl_i",
+  "reason": "Social-media psychology LLM; 'radar' refers to charts.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR032",
+  "decision": "excl_i",
+  "reason": "LLM framework over time-series and visual data; radar appears only in a dataset name, and radar scans are not stated as input.",
+  "confidence": "low"
+ },
+ {
+  "rid": "S2047",
+  "decision": "excl_ii",
+  "reason": "DINO-based SAR ATR foundation model; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR145",
+  "decision": "excl_ii",
+  "reason": "Bibliometric review of Google Earth Engine.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA224",
+  "decision": "excl_i",
+  "reason": "'Social Radar' is a metaphor for social-media signals, not radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR188",
+  "decision": "excl_i",
+  "reason": "LLM software refactoring; 'radar' refers to charts.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR380",
+  "decision": "excl_i",
+  "reason": "Multispectral/hyperspectral foundation model; radar is mentioned only in passing.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR231",
+  "decision": "excl_ii",
+  "reason": "Review of remote sensing for climate monitoring.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR224",
+  "decision": "excl_ii",
+  "reason": "Survey of specific emitter identification; no language-coupled model.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2049",
+  "decision": "excl_ii",
+  "reason": "Radar-only mesh reconstruction with a camera teacher; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR022",
+  "decision": "excl_ii",
+  "reason": "Optical+SAR remote-sensing foundation model without a language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR329",
+  "decision": "excl_i",
+  "reason": "Governance risk index for 6G agentic AI; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR363",
+  "decision": "excl_i",
+  "reason": "Radio/CSI foundation model for communication networks; no radar measurements or language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR330",
+  "decision": "excl_i",
+  "reason": "AI for mmWave communication beamforming and localization; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR128",
+  "decision": "excl_i",
+  "reason": "RGB-to-SAR translation; RGB is the input, synthetic SAR is the output, and detectors have no language coupling.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA194",
+  "decision": "excl_ii",
+  "reason": "Self-supervised SAR ocean foundation model; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR084",
+  "decision": "excl_i",
+  "reason": "RaDaR is an acronym for a rare-disease LLM.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR431",
+  "decision": "excl_i",
+  "reason": "Political psycholinguistics; 'radar' is idiomatic.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR041",
+  "decision": "excl_ii",
+  "reason": "Survey of anti-UAV methods.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR311",
+  "decision": "excl_ii",
+  "reason": "Book introduction on Earth observation for mining; no radar-language model described.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "S2021",
+  "decision": "excl_iv",
+  "reason": "CLIP-based open-vocabulary segmentation whose contribution fuses paired optical imagery with SAR at inference.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "S2010",
+  "decision": "excl_ii",
+  "reason": "mmWave radar + LiDAR HAR fusion without a language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA241",
+  "decision": "excl_ii",
+  "reason": "Optical-SAR change detection with a remote-sensing foundation model; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR054",
+  "decision": "excl_i",
+  "reason": "mmWave beam prediction from historical beam observations is communication-only and uses no radar measurement input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA160",
+  "decision": "excl_iv",
+  "reason": "SAR VLM, but multi-source remote-sensing (AlphaEarth) temporal features are embedded into the visual backbone at inference as a co-equal non-radar stream.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR194",
+  "decision": "excl_ii",
+  "reason": "Survey of large models in the low-altitude economy.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2069",
+  "decision": "excl_ii",
+  "reason": "CLIP embeddings only condition a diffusion super-resolution model; there is no language or text-conditioned reasoning output.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR019",
+  "decision": "excl_ii",
+  "reason": "A GPT-style forecaster runs on VQ-tokenized weather radar images with no natural-language backbone or text output.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA272",
+  "decision": "excl_ii",
+  "reason": "CNN-based FMCW people-flow detection with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR281",
+  "decision": "excl_iv",
+  "reason": "General EO benchmark and agent framework where optical imagery and GIS layers enter alongside SAR at inference; radar is not primary.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR102",
+  "decision": "excl_i",
+  "reason": "The YOLO+LLaVA maritime pipeline runs on camera scenes; radar is mentioned only as a traditional baseline.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA179",
+  "decision": "excl_ii",
+  "reason": "Radar-inertial odometry using a radar foundation model with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA304",
+  "decision": "include",
+  "reason": "HRRP scattering-centre descriptors are serialized into LLM in-context prompts for few-shot ATR (M4a).",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR317",
+  "decision": "excl_ii",
+  "reason": "Radar fall monitoring and the NLP companionship interface are separate modules; there is no radar-language coupling (SEM user study).",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA089",
+  "decision": "excl_i",
+  "reason": "The LLM maps historical geometric information to beamforming weights; radar echoes are not the model input.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR090",
+  "decision": "excl_ii",
+  "reason": "Survey on agentic GNNs for wireless communications.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR276",
+  "decision": "excl_i",
+  "reason": "RADAR is a framework name for robot generalization analysis (acronym collision).",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR432",
+  "decision": "excl_i",
+  "reason": "RADAR-MDD is a depression study name (acronym collision); the input is speech.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA252",
+  "decision": "include",
+  "reason": "A unified multimodal model with a weather radar encoder produces understanding and chain-of-thought reasoning outputs; the exact language backbone is not detailed.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA078",
+  "decision": "excl_i",
+  "reason": "RADAR is a code-review system acronym.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR091",
+  "decision": "excl_iv",
+  "reason": "InSAR is fused with drone photogrammetry, and the LLM operates on photogrammetric point clouds; the non-radar stream is co-equal or primary.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA261",
+  "decision": "excl_ii",
+  "reason": "Self-supervised micro-Doppler foundation model with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA200",
+  "decision": "excl_ii",
+  "reason": "The LLM is used only for scene generation in a radar digital twin and does not process radar representations into language output.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA010",
+  "decision": "include",
+  "reason": "Proposes SAR-only RSVQA pipelines, including SAR-to-text-to-LM, that perform well alone; optical fusion is an additional study.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR331",
+  "decision": "excl_ii",
+  "reason": "The LLM searches Kalman filter program space and does not ingest radar measurements as a language-coupled representation.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR376",
+  "decision": "excl_i",
+  "reason": "Agent-Radar is an LLM context-management method name (acronym collision).",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR130",
+  "decision": "excl_i",
+  "reason": "Monocular video language tracking; radar is mentioned only as an alternative sensor.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA248",
+  "decision": "excl_ii",
+  "reason": "Attention-based LiDAR upsampling with SAR and optical inputs has no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR085",
+  "decision": "include",
+  "reason": "GPR images are processed by DINO detection coupled to an LLM for semantic querying and dialogue; the coupling mechanism details are unclear.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA312",
+  "decision": "include",
+  "reason": "An SLM agent orchestrates array-processing tools on radar ULA data from language commands; it is unclear whether radar data reach the LM beyond tool outputs.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR096",
+  "decision": "excl_ii",
+  "reason": "Survey of foundation models for autonomous driving.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR108",
+  "decision": "excl_i",
+  "reason": "NLP extracts radar parameters from text for cost functions; no radar measurements are input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA098",
+  "decision": "excl_i",
+  "reason": "RADAR is an LLM speculative-decoding method name.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA024",
+  "decision": "not_assessable",
+  "reason": "No abstract; the title suggests RAG-based radar algorithm generation but cannot settle whether radar measurements are model input.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "S2051",
+  "decision": "excl_i",
+  "reason": "ISAC beamforming and movement optimization with an LLM parameter agent; communication-optimization quantities only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR256",
+  "decision": "excl_iv",
+  "reason": "Camera, LiDAR, radar and map data are fused at inference as co-equal streams.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR044",
+  "decision": "excl_i",
+  "reason": "Multimodal V2X beam prediction is a communication task; radar measurements are not stated as input.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA202",
+  "decision": "excl_i",
+  "reason": "UWB localization with LLM planning; not radar measurement input to a language model.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA031",
+  "decision": "excl_i",
+  "reason": "RADAR is an MLLM evaluation framework acronym.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR065",
+  "decision": "excl_ii",
+  "reason": "Multispectral/SAR contrastive EO foundation models without a language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA081",
+  "decision": "excl_ii",
+  "reason": "Survey on agentic AI for ISAC.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA143",
+  "decision": "excl_ii",
+  "reason": "Review of SAR foundation models.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA247",
+  "decision": "excl_iv",
+  "reason": "Radar-camera fusion for depth estimation with co-equal camera input at inference.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA303",
+  "decision": "include",
+  "reason": "mmWave radar point clouds are VQ-tokenized and aligned to an LLM for motion captioning (M3).",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR383",
+  "decision": "excl_i",
+  "reason": "Social media analysis; 'radar' refers to chart visualizations.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA013",
+  "decision": "excl_ii",
+  "reason": "Magazine-style position/overview article on ISAC LAWNs without a radar-language model.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR180",
+  "decision": "excl_iv",
+  "reason": "The LLM fuses camera and radar streams at inference and is vision-dominant.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA327",
+  "decision": "include",
+  "reason": "LLM-driven mmWave data synthesis enables deploying LLMs for mmWave understanding; the exact coupling mechanism is unclear.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA109",
+  "decision": "excl_i",
+  "reason": "ISAC digital twin with RGB-D reconstruction and an LLM speech interface; no radar measurements reach a language model.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA035",
+  "decision": "excl_i",
+  "reason": "LLM path planning over simulated RSS maps; communication quantities only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA310",
+  "decision": "include",
+  "reason": "An MLLM with image retrieval-augmented generation performs ATR on SAR imagery (M4b/RAG).",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR158",
+  "decision": "excl_ii",
+  "reason": "Habitat mapping with EO foundation models and ensemble ML has no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA233",
+  "decision": "include",
+  "reason": "Radar-derived keystroke estimates are passed to an LLM for semantic text reconstruction (M4a-like serialization).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA297",
+  "decision": "excl_iv",
+  "reason": "Five optical/multispectral views and one SAR view are fed jointly to the VLM at inference; optical is co-equal.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2083",
+  "decision": "include",
+  "reason": "A foundation model reasons over radar-processing tools to describe mmWave radar motion in natural language.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA075",
+  "decision": "excl_ii",
+  "reason": "No abstract, but the title indicates gradient boosting and tabular foundation models (no language backbone) with Sentinel-2/climate co-inputs.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR356",
+  "decision": "excl_i",
+  "reason": "Optical fiber vibration sensing; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2079",
+  "decision": "excl_i",
+  "reason": "RADAR is an LLM safety evaluation framework acronym.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA131",
+  "decision": "include",
+  "reason": "A VLM is transferred to SAR via SAR-text pairs (optical used only to generate training text) for zero-shot SAR classification and retrieval (M1).",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR395",
+  "decision": "excl_i",
+  "reason": "Robot team description; the 'virtual radar' is built from other sensors and is not a radar measurement.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR439",
+  "decision": "excl_ii",
+  "reason": "Probing geospatial SSL representations (DINO/MAE/MoCo) with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR129",
+  "decision": "excl_i",
+  "reason": "A flow-matching model translates RGB into synthetic SAR; radar measurements are not the model input.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "S2076",
+  "decision": "excl_ii",
+  "reason": "SAR-EO foundation model with masked reconstruction and VFM guidance; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR425",
+  "decision": "excl_i",
+  "reason": "ViT weather classification from camera images; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA214",
+  "decision": "excl_iv",
+  "reason": "Radar-estimated permittivity is fed to the LLM together with visual context and environment indicators, so camera-derived features contribute at inference.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "S2074",
+  "decision": "excl_i",
+  "reason": "LLM agents translate user intents into ISAC parameters; no radar measurement input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA347",
+  "decision": "include",
+  "reason": "An LLM infers semantic embeddings from mmWave-radar-derived physiological parameters fused with VQ radar morphology (M4a/M3).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR239",
+  "decision": "excl_i",
+  "reason": "Text-guided architectural design; 'radar' refers to charts.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA335",
+  "decision": "excl_i",
+  "reason": "Wireless channel foundation model on CSI/channel tokens, without radar measurements or a language backbone.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA208",
+  "decision": "excl_ii",
+  "reason": "SAM adapter for SAR segmentation; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR303",
+  "decision": "excl_i",
+  "reason": "Climate RADAR is a system acronym; the inputs are meteorological and social data, not radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA183",
+  "decision": "excl_ii",
+  "reason": "Radar spectral point cloud perception without a language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA323",
+  "decision": "include",
+  "reason": "GIT/BLIP captioning and image-text retrieval are fine-tuned on InSAR interferograms (M2/M1).",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2075",
+  "decision": "excl_ii",
+  "reason": "Self-supervised radar gesture foundation model with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR243",
+  "decision": "include",
+  "reason": "Tool-augmented RS VLM that processes SAR imagery for SAR understanding; unclear whether SAR is ever fused with co-equal optical input at inference.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR446",
+  "decision": "excl_ii",
+  "reason": "Geometric manifold cognition system explicitly contrasted with LLMs; no language backbone coupled to radar.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR112",
+  "decision": "excl_i",
+  "reason": "NLP/knowledge-graph workshop; 'radar' refers to Gartner tech radar, no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA205",
+  "decision": "excl_ii",
+  "reason": "SAR ATR self-supervised foundation model without language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR327",
+  "decision": "excl_ii",
+  "reason": "Layout-conditioned diffusion augmentation for SAR ship detection; no radar-to-language model producing language/reasoning output.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR438",
+  "decision": "excl_ii",
+  "reason": "Probing SSL (DINO/MAE/MoCo) geospatial representations; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA251",
+  "decision": "include",
+  "reason": "Unified multimodal model with radar encoder for weather radar understanding/generation with CoT reasoning (M2-type).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA308",
+  "decision": "include",
+  "reason": "LVLM with prompt engineering recognizes radar modulation from intercepted radar signals (M4b).",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR454",
+  "decision": "excl_i",
+  "reason": "Compute substrate for LLM context; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA006",
+  "decision": "include",
+  "reason": "Marine radar echo features tokenized and projected into pretrained LLM embedding space (M2); output is detection via LLM backbone.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR400",
+  "decision": "excl_ii",
+  "reason": "Soil moisture ML with Sentinel-1/2 and Prithvi embeddings; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR283",
+  "decision": "excl_i",
+  "reason": "LLM-guided evolutionary search for radar power/resource allocation; resource optimisation, not radar measurement ingestion by a language model.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA300",
+  "decision": "excl_i",
+  "reason": "Vision-aided mmWave communication beam prediction from RGB images; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA230",
+  "decision": "include",
+  "reason": "mmWave radar point clouds with a VLM-based semantic injection module for shape reconstruction; unclear what the VLM ingests and whether any non-radar input is used at inference.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA309",
+  "decision": "include",
+  "reason": "mmWave point cloud VQ-VAE tokenizer aligned to an LLM for motion understanding (M3).",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA334",
+  "decision": "include",
+  "reason": "SAR image-text benchmark used to fine-tune VLMs on SAR imagery (M2).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA273",
+  "decision": "excl_ii",
+  "reason": "ViT classifier for LPI radar waveforms; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR001",
+  "decision": "excl_i",
+  "reason": "LLM-based mmWave communication beam prediction; communication quantities only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR234",
+  "decision": "include",
+  "reason": "EO conversational VLM instruction-tuned on SAR among modalities; SAR tasks plausibly radar-only at inference, but multi-sensor handling unclear.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA033",
+  "decision": "excl_i",
+  "reason": "LLM agent compiler for ISAC system configuration; no radar measurements as model input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR080",
+  "decision": "excl_ii",
+  "reason": "Survey of language models for autonomous driving.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR075",
+  "decision": "excl_i",
+  "reason": "Medical LLM evaluation; 'radar' refers to radar plots.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA244",
+  "decision": "include",
+  "reason": "SAR image-text dialogue dataset/benchmark for VLMs interpreting SAR imagery (M2).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA339",
+  "decision": "include",
+  "reason": "LLM-driven mmWave data synthesis enabling LLM deployment for mmWave understanding; coupling mechanism at inference not detailed.",
+  "confidence": "low"
+ },
+ {
+  "rid": "S2045",
+  "decision": "excl_i",
+  "reason": "Resume intelligence system named 'Role Radar'; acronym collision.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR021",
+  "decision": "excl_ii",
+  "reason": "Multimodal HAR foundation model (masked modeling) without language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2031",
+  "decision": "include",
+  "reason": "SAR features aligned to vision-language (text-anchored) prototypes for zero-shot ATR (M1-like); optical used only for prototype construction.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR097",
+  "decision": "excl_ii",
+  "reason": "Numeric transformer on SAR imagery for wave spectra; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2020",
+  "decision": "excl_ii",
+  "reason": "UDA on SAR-ATR-X vision foundation model; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2026",
+  "decision": "excl_i",
+  "reason": "RADAR is an acronym for a radio-astronomy follow-up framework; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA197",
+  "decision": "excl_ii",
+  "reason": "Radar pulse sequences modeled as sentences with word embeddings + TCN; no LLM/text-encoder backbone.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA115",
+  "decision": "include",
+  "reason": "mmWave radar-derived heart/respiration rates interpreted by LLM reasoning agent into prompts (M4a); 'environmental state' input role unclear.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR253",
+  "decision": "excl_i",
+  "reason": "Speech-based preference classification with T5; radar only mentioned as possible future fusion.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR083",
+  "decision": "excl_i",
+  "reason": "RaDaR rare-disease LLM; acronym collision.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA227",
+  "decision": "excl_iv",
+  "reason": "VLM cloud classification fuses cloud radar with co-equal ground-based cloud images at inference.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA302",
+  "decision": "include",
+  "reason": "SAR image-text benchmark used to fine-tune VLMs on SAR imagery (M2).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR192",
+  "decision": "excl_i",
+  "reason": "AI-text detector evasion; RADAR is a detector name.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA240",
+  "decision": "excl_i",
+  "reason": "LLM-driven RIS on-off control for communication SWIPT; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA266",
+  "decision": "excl_ii",
+  "reason": "EO-radar fusion with foundation-model few-shot classifier; no language backbone stated (also co-equal EO stream).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR399",
+  "decision": "excl_i",
+  "reason": "Universal neural receiver for wireless communication; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA051",
+  "decision": "excl_ii",
+  "reason": "No abstract; title indicates geospatial foundation models (AlphaEarth, Prithvi) with S1 fusion, no language backbone.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR157",
+  "decision": "excl_ii",
+  "reason": "Systematic review of remote sensing of woody encroachment.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA030",
+  "decision": "excl_i",
+  "reason": "No abstract; title indicates LLM agent for mmWave communication beam prediction.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "S2033",
+  "decision": "excl_i",
+  "reason": "No abstract; title indicates LLM-guided ISAC waveform co-design rather than radar-measurement ingestion.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA287",
+  "decision": "excl_ii",
+  "reason": "Radar-camera fusion depth transformer; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR318",
+  "decision": "excl_iv",
+  "reason": "Text-guided open-vocabulary segmentation fuses optical and SAR imagery as co-equal inputs.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA356",
+  "decision": "include",
+  "reason": "Multimodal LLM decision-making applied to mmWave radar signals for stationary crowd counting; coupling mechanism unclear.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "S2006",
+  "decision": "excl_ii",
+  "reason": "Geospatial vision foundation model segmentation on S1/S2; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA181",
+  "decision": "include",
+  "reason": "4D radar fused with VLM-generated text via text-driven interaction; unclear whether text is generated from camera images at inference (possible excl_iv).",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA278",
+  "decision": "excl_ii",
+  "reason": "Self-attention radar small-target detector; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2027",
+  "decision": "excl_ii",
+  "reason": "Visual SSL foundation models (DINOv2 etc.) for SAR; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA275",
+  "decision": "excl_i",
+  "reason": "Compliance risk 'radar'; acronym/metaphor collision.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR361",
+  "decision": "excl_ii",
+  "reason": "Review of AI-driven electrified mobility systems.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR419",
+  "decision": "excl_ii",
+  "reason": "Deep learning on GPR data; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA260",
+  "decision": "excl_ii",
+  "reason": "SAR ATR self-supervised foundation model without language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR459",
+  "decision": "excl_i",
+  "reason": "Podcast on LangChain agents; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR160",
+  "decision": "excl_ii",
+  "reason": "Review of CNNs in smart agriculture.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA328",
+  "decision": "include",
+  "reason": "SAR image captioning benchmark with vision-language encoder-decoder baselines producing text from SAR (M2).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR294",
+  "decision": "excl_i",
+  "reason": "AI-text detection benchmark; RADAR is a detector name.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR149",
+  "decision": "excl_i",
+  "reason": "Positional encoding for wireless CSI foundation models; communication channel data only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA003",
+  "decision": "include",
+  "reason": "Radar-only inference with retrieval over radar kinematic knowledge and LLM multi-role reasoning (M4a); video/VLM used only offline for supervision.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR242",
+  "decision": "excl_ii",
+  "reason": "Systematic review of AV sensor fusion.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA354",
+  "decision": "include",
+  "reason": "VQA model answering natural-language questions about PolSAR images (M2-type).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR026",
+  "decision": "include",
+  "reason": "EO conversational VLM instruction-tuned on SAR among modalities; SAR tasks plausibly radar-only at inference, multi-sensor handling unclear.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA077",
+  "decision": "excl_i",
+  "reason": "Meta code-review system named RADAR; acronym collision.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR405",
+  "decision": "excl_iv",
+  "reason": "LLM advisory fuses SAR flood masks with co-equal rainfall, gauge and DEM inputs at inference.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA242",
+  "decision": "excl_i",
+  "reason": "Vision-aided mmWave communication beam prediction; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR025",
+  "decision": "excl_ii",
+  "reason": "NLP on safety reports and data-driven models on ATM data; no language backbone coupled to radar tracks.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA065",
+  "decision": "excl_i",
+  "reason": "Sound-vision dashboard called 'radar'; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR387",
+  "decision": "excl_i",
+  "reason": "Career chatbot; 'radar' refers only to a radar chart, no radar measurement input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR057",
+  "decision": "excl_iv",
+  "reason": "VLM fuses LiDAR, infrared cameras and radar plus AIS/text at inference; radar is not primary.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA289",
+  "decision": "excl_ii",
+  "reason": "PolSAR ViT classifier with no language backbone; 'transformer from NLP' is architectural only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR412",
+  "decision": "excl_i",
+  "reason": "MCP agent context study; MCP-Radar is a benchmark name, no radar data.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2048",
+  "decision": "excl_ii",
+  "reason": "SAR segmentation plus a separate TF-IDF/logistic-regression NLP module on incident records; no language backbone is coupled to the radar representation.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA164",
+  "decision": "excl_i",
+  "reason": "Retrieves radar reflectivity from geostationary satellite observations; radar serves as the retrieval target/supervision, not as model input.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR152",
+  "decision": "excl_ii",
+  "reason": "Radar Doppler cardiogram imputation with a time-series foundation model; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR469",
+  "decision": "excl_i",
+  "reason": "Salinity-gradient power concept; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA290",
+  "decision": "excl_ii",
+  "reason": "NLP-inspired seq2seq on mmWave point clouds; the language analogy is rhetorical and there is no language backbone or text output.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR426",
+  "decision": "excl_i",
+  "reason": "Drug asset scouting agents; 'under-the-radar' is an idiom.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR411",
+  "decision": "excl_i",
+  "reason": "Book chapter on algorithms in communication; Release Radar is a playlist name.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR342",
+  "decision": "excl_i",
+  "reason": "RADAR is an acronym for an MRI diagnostic agent; no radar data.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR033",
+  "decision": "excl_iv",
+  "reason": "Edge LLM takes mmWave radar together with thermal cameras as co-equal inputs at inference.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR384",
+  "decision": "excl_i",
+  "reason": "Business case on DeepSeek; Tech Radar is a publication name.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR007",
+  "decision": "include",
+  "reason": "MLLM instruction-tuned on multi-sensor RS including SAR image-text pairs; SAR images are ingested as standalone inputs to the language model (M2). Unclear: SAR samples may be a minor share of a model that mostly handles optical images.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR389",
+  "decision": "excl_ii",
+  "reason": "Survey/position work on ISAC and 7G theory; no radar-language model.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2057",
+  "decision": "excl_ii",
+  "reason": "Radar-camera 3D detector that uses only a static LLM-derived codebook; no language backbone produces text output (it is also camera-fused).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR035",
+  "decision": "excl_ii",
+  "reason": "Self-supervised SAR+optical EO foundation model without a language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR314",
+  "decision": "excl_iv",
+  "reason": "BEV image fed to the VLM encodes LiDAR distance as a co-equal stream alongside radar Doppler.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA189",
+  "decision": "excl_ii",
+  "reason": "SAR MAE pretraining and segmentation tutorial; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2072",
+  "decision": "excl_ii",
+  "reason": "No abstract; the title points to structural/visual pretraining of SAR foundation models with no sign of language coupling.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA052",
+  "decision": "excl_iv",
+  "reason": "Vision-LLM backbone fuses image, radar, LiDAR and text through modality gating; radar is not primary.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA193",
+  "decision": "excl_ii",
+  "reason": "Radar-visual 3D auto-labeling with vision foundation models; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR038",
+  "decision": "excl_iv",
+  "reason": "Maritime LLM/VLM scene understanding combines radar with camera data to produce cost maps.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR413",
+  "decision": "excl_i",
+  "reason": "Architectural form generation; radar charts are a visualization only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA067",
+  "decision": "excl_i",
+  "reason": "RADAR is an acronym for a multi-agent communication topology method; no radar data.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR077",
+  "decision": "excl_i",
+  "reason": "LLM orchestration protocol essay; radar is only discussed narratively, with no radar measurements as model input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2040",
+  "decision": "include",
+  "reason": "SAR-specialized LVLM (RadarMind) fine-tuned on SAR image-text pairs and producing reasoning text from SAR alone (M2).",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR018",
+  "decision": "include",
+  "reason": "HRRP measurements are turned into instruction episodes for a LoRA-adapted LLM (Qwen3-8B) for ATR; radar-only input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR184",
+  "decision": "excl_ii",
+  "reason": "State-of-the-art review of radar target classification; a review with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA121",
+  "decision": "excl_i",
+  "reason": "LLM used as an optimizer for UAV ISAC deployment and power control; no radar measurements processed.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA188",
+  "decision": "excl_ii",
+  "reason": "SAR-optical segmentation with a vision foundation model adapter; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA190",
+  "decision": "excl_ii",
+  "reason": "Duplicate of the SAR MAE tutorial; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA016",
+  "decision": "excl_i",
+  "reason": "Radar range/Doppler used only as training supervision for a camera VLM; no radar input at inference.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR124",
+  "decision": "excl_ii",
+  "reason": "Vision/position paper for an aviation multimodal model (radar tracks among many streams); no implemented RLM.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR430",
+  "decision": "excl_ii",
+  "reason": "Special-issue call for papers; not a model.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR368",
+  "decision": "excl_ii",
+  "reason": "SAR-optical flood segmentation benchmark evaluating encoders; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA322",
+  "decision": "include",
+  "reason": "Radar track measurements are serialized into structured textual prompts and encoded by a fine-tuned GPT-2 for few-shot recognition (M4a); radar-only input.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA229",
+  "decision": "include",
+  "reason": "A fine-tuned VLM generates semantic class features from mmWave point clouds, which feed shape reconstruction. Unclear: what the VLM ingests, and whether it produces language output.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR013",
+  "decision": "excl_ii",
+  "reason": "Review of LLMs for Earth observation.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR382",
+  "decision": "excl_i",
+  "reason": "Coastal observatory framework; 'social radar' is metaphorical, with no radar measurement input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA191",
+  "decision": "excl_ii",
+  "reason": "SAR-optical alignment dataset for vision tasks; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA313",
+  "decision": "include",
+  "reason": "Pretrained VLMs caption SAR images, with RLAIF reranking (M4b/M2); SAR-only input with text output.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA293",
+  "decision": "excl_i",
+  "reason": "Uses radar-like point clouds simulated from Kinect data rather than radar measurements; the NLP framing is also only an analogy.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA116",
+  "decision": "excl_ii",
+  "reason": "SAR flood detection with a separate NER module on news text; language is not coupled to the radar representation.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR352",
+  "decision": "excl_i",
+  "reason": "Podcast episode on missile threats; no radar data as model input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2043",
+  "decision": "include",
+  "reason": "LLM parses intercepted multifunction-radar pulse sequences through in-context prompts with a grammar vocabulary (EW, M4a/M4b). Unclear: the exact radar representation that enters the prompt.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA250",
+  "decision": "excl_i",
+  "reason": "Generates radar point clouds from camera images; camera is the input and there is no language backbone.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA314",
+  "decision": "include",
+  "reason": "Radar-only HAR at deployment through retrieval plus multi-role LLM reasoning; the VLM and video are used only offline for annotation (auxiliary).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR010",
+  "decision": "include",
+  "reason": "Off-the-shelf VLMs/LLMs interpret rendered GPR contour maps (M4b). Unclear: the final summary also merges non-radar NDE maps (ER, IE, USW).",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR029",
+  "decision": "excl_iv",
+  "reason": "Communication channel prediction whose LLM takes historical communication CSI as a co-equal input alongside sensing echoes; the output is CSI, not language.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA231",
+  "decision": "excl_ii",
+  "reason": "Contrastive self-supervised SAR image embedding model; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2028",
+  "decision": "excl_iv",
+  "reason": "Text-queried 3D visual grounding that fuses LiDAR and 4D radar point clouds as co-equal inputs.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR088",
+  "decision": "excl_i",
+  "reason": "UWB ranging for indoor tag localization is radio positioning, not radar echoes; the LLM only verbalizes the positions.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "S2005",
+  "decision": "excl_iv",
+  "reason": "Qwen-VL fuses optical images with radar micro-Doppler spectrograms as co-equal inputs.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR347",
+  "decision": "excl_i",
+  "reason": "Clinical prompt-architecture review; 'radar profile' is a chart.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR120",
+  "decision": "excl_iv",
+  "reason": "LLM routes over a fleet of optical, SAR, thermal and topographic embeddings plus AlphaEarth; non-radar streams contribute as co-equal inputs.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA015",
+  "decision": "excl_ii",
+  "reason": "SAR MAE pretraining; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR272",
+  "decision": "excl_iv",
+  "reason": "Text-guided prompt tuning for joint classification over arbitrary MS/HS/LiDAR/SAR combinations; non-radar modalities are co-equal (language coupling also weak).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA349",
+  "decision": "include",
+  "reason": "Benchmark evaluating VLMs on SAR image-text tasks; VLMs ingest SAR images and produce text (M4b).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR055",
+  "decision": "include",
+  "reason": "Language-guided visual grounding on SAR ship images (SARVG) with visual-linguistic transformer fusion; SAR-only input per dataset. Unclear: the strength of the language backbone.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR461",
+  "decision": "excl_i",
+  "reason": "NOMA security review for 6G communications; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA268",
+  "decision": "excl_i",
+  "reason": "NLP extracts radar parameters from text to drive a GA fitness function; no radar measurements are input.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR391",
+  "decision": "excl_ii",
+  "reason": "Systematic literature review of AI anemia detection in livestock.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR358",
+  "decision": "excl_i",
+  "reason": "Roman Urdu sentiment NLP; radar plots only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR470",
+  "decision": "excl_i",
+  "reason": "AI entrepreneurship case study; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR345",
+  "decision": "excl_i",
+  "reason": "Wireless context engineering for beam prediction; communication-focused with no radar measurements as model input.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR036",
+  "decision": "excl_ii",
+  "reason": "Review of CNN applications in agriculture.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR464",
+  "decision": "excl_i",
+  "reason": "ODE applications overview; no radar model input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA145",
+  "decision": "excl_ii",
+  "reason": "SAR vision foundation model for segmentation; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR208",
+  "decision": "excl_i",
+  "reason": "Philosophy of LLM rationality; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR323",
+  "decision": "excl_i",
+  "reason": "MoE benchmarking; 'radar' is only a diagram name, no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR344",
+  "decision": "excl_i",
+  "reason": "Wireless context engineering for beam prediction from channel measurements; communication-only quantities, no radar echoes as model input.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "S2022",
+  "decision": "include",
+  "reason": "No abstract, but the title states mmWave radar point clouds are bridged to language models for HAR; mechanism and other inputs unclear.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR139",
+  "decision": "excl_ii",
+  "reason": "Lunar multimodal masked-autoencoder foundation model that includes radar but has no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA270",
+  "decision": "excl_ii",
+  "reason": "IR-UWB radar pose estimation with a transformer; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR305",
+  "decision": "excl_ii",
+  "reason": "Core is a multi-sensor modality-alignment model (WiFi, mmWave, IMU, LiDAR, video, depth). LLM bridging appears only as a side case study, so radar-language coupling is not a demonstrated mechanism.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR415",
+  "decision": "excl_i",
+  "reason": "Educational AI tutor; 'radar' is a chart type.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR144",
+  "decision": "excl_ii",
+  "reason": "AlphaEarth embeddings and Sentinel-1/2 features with classical classifiers; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR335",
+  "decision": "excl_i",
+  "reason": "RADAR is the name of an AI-text detector (acronym collision).",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA011",
+  "decision": "excl_i",
+  "reason": "LLM-aided optimisation of near-field ISAC channel/beam trade-offs; no radar measurements ingested.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA353",
+  "decision": "include",
+  "reason": "Time-frequency images of radar interference are aligned with LLM-generated text in a fine-tuned CLIP for zero-shot matching (M1); radar-only input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR225",
+  "decision": "excl_ii",
+  "reason": "Self-supervised attention model for covariance estimation; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR167",
+  "decision": "excl_i",
+  "reason": "Precipitation forecasting from satellite observations; radar is used only for evaluation.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR315",
+  "decision": "excl_iv",
+  "reason": "The VLM's BEV input encodes LiDAR distance alongside radar Doppler at inference, so LiDAR is a co-equal sensing stream.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR240",
+  "decision": "excl_i",
+  "reason": "Statistical metric commentary; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2081",
+  "decision": "excl_ii",
+  "reason": "Optical-SAR change detection with a remote-sensing foundation model and a QNN; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA046",
+  "decision": "excl_i",
+  "reason": "RADAR is a name for knowledge-graph reasoning; no radar data.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA002",
+  "decision": "include",
+  "reason": "mmWave radar encoder is aligned with an LLM for captioning and QA (M2); pose is training-only supervision, so inference uses radar alone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR392",
+  "decision": "excl_i",
+  "reason": "Education monitoring visualisation; 'radar' charts only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA127",
+  "decision": "excl_ii",
+  "reason": "Meteorological multi-radar analysis; 'LLM' means low-level mesocyclone, and there is no language model.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA102",
+  "decision": "excl_i",
+  "reason": "Ray-traced RSS maps for connectivity-aware routing; communication quantities, not radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR216",
+  "decision": "include",
+  "reason": "Local radar observations are serialised into ASCII text grids for an LLM planner (M4a). It is unclear whether 'radar' means a physical radar sensor or a simulated range window.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR063",
+  "decision": "excl_ii",
+  "reason": "The LLM is used only offline to build a physical-prior knowledge graph; the segmentation model (optical+SAR+DEM) has no language backbone at inference.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR034",
+  "decision": "excl_ii",
+  "reason": "Promptable geophysical foundation model (prompts are well logs and masks, not language); no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR436",
+  "decision": "excl_ii",
+  "reason": "Multimodal EO masked encoder; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR066",
+  "decision": "excl_iv",
+  "reason": "VLM dataset of bi-temporal optical and SAR disaster imagery; the optical stream is a co-equal inference input alongside SAR in cross-sensor tasks.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR325",
+  "decision": "excl_i",
+  "reason": "6G governance and risk indexing; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR359",
+  "decision": "excl_i",
+  "reason": "Roman Urdu NLP; only radar plots.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR059",
+  "decision": "excl_i",
+  "reason": "ChatGPT and human data collection; 'under the radar' is an idiom.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR110",
+  "decision": "excl_i",
+  "reason": "Misinformation dataset generation; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA111",
+  "decision": "excl_i",
+  "reason": "RADAR is the name of a radiology report generation method; X-ray, not radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA158",
+  "decision": "excl_ii",
+  "reason": "Radar nowcasting fused with weather foundation-model priors; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA017",
+  "decision": "excl_i",
+  "reason": "Automotive radar is used only as label-free training supervision for a camera VLM.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR396",
+  "decision": "excl_ii",
+  "reason": "Camera/LiDAR/radar BEV fusion module; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR306",
+  "decision": "excl_ii",
+  "reason": "The LLM only interprets user tasks on a multi-sensor drone platform; no mechanism couples the mmWave representation to the LM, and other sensors are co-equal.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA280",
+  "decision": "excl_ii",
+  "reason": "Transformer for mmWave point-cloud HAR; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR460",
+  "decision": "excl_i",
+  "reason": "Podcast on an LLM agent framework; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR378",
+  "decision": "excl_i",
+  "reason": "RADAR is the name of an image-manipulation detection method; no radar data.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR030",
+  "decision": "excl_ii",
+  "reason": "Survey of AV object detection and LLMs/VLMs.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR254",
+  "decision": "include",
+  "reason": "HRRP features are aligned with LLM-generated, physics-aware semantic anchors through a frozen VLM's text embeddings (M1-like semantic consistency); radar-only input.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR117",
+  "decision": "excl_iv",
+  "reason": "Camera, LiDAR and radar are fused into a GPT-4.1 VLA framework; non-radar streams are co-equal at inference.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR140",
+  "decision": "excl_i",
+  "reason": "Speech-recognition NLP matched against ADS-B/OpenSky call signs; no radar measurements are ingested by the model.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA080",
+  "decision": "excl_ii",
+  "reason": "Survey of agentic AI for ISAC.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA094",
+  "decision": "include",
+  "reason": "A delay-Doppler-spatial signal encoder projects ISAC sensing signals into the LLM representation space, with structured prompts (M2). How much of the input is radar echo versus communication signal is not fully clear.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA235",
+  "decision": "excl_i",
+  "reason": "LLM on UAV RF-fingerprint I/Q from communication emissions; not radar measurements or radar waveforms.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR429",
+  "decision": "excl_ii",
+  "reason": "Special-issue call for papers; not a research framework.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR300",
+  "decision": "excl_ii",
+  "reason": "Review of security-inspection image recognition.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR201",
+  "decision": "excl_i",
+  "reason": "Philosophy of LLM rationality (duplicate); no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2008",
+  "decision": "excl_i",
+  "reason": "LLM agent for RF/mmWave circuit design; no radar measurements as input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR372",
+  "decision": "excl_ii",
+  "reason": "Review of 6G cross-domain IoT/ISAC (also communication-centred).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR060",
+  "decision": "excl_i",
+  "reason": "LLM bias review; 'radar' charts only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR471",
+  "decision": "excl_i",
+  "reason": "Entrepreneurship case study; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR087",
+  "decision": "excl_iv",
+  "reason": "Optical+SAR fusion network whose outputs feed an LLM knowledge-graph system; optical imagery is a co-equal inference input (language coupling is also weak).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR173",
+  "decision": "excl_ii",
+  "reason": "Multimodal agricultural geospatial foundation model; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR122",
+  "decision": "excl_ii",
+  "reason": "Sentinel-1 SAR masked autoencoder; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2011",
+  "decision": "include",
+  "reason": "SAR features are projected onto a semantic manifold built from CLIP text embeddings (text-encoder alignment, M1-like). Optical data serves only as the training source domain; inference is SAR-only.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR236",
+  "decision": "excl_ii",
+  "reason": "Review of multi-modal 3D detection fusion.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA320",
+  "decision": "include",
+  "reason": "SAR image captioning dataset benchmarked with VLMs and encoder-decoder captioners, giving language output from SAR-only input. It is primarily a dataset contribution.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA036",
+  "decision": "excl_ii",
+  "reason": "Remote-sensing foundation models versus baselines for SAR windthrow detection; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR107",
+  "decision": "excl_iv",
+  "reason": "MLLM whose core contribution is optical-SAR cross-sensor fusion, so optical is a co-equal inference stream. A single-sensor SAR mode is possible but is not the focus.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR423",
+  "decision": "excl_i",
+  "reason": "Shipping-risk NLP; 'Risk Radar' is a name.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR298",
+  "decision": "excl_ii",
+  "reason": "The VLM processes video only to discover labels; the radar/LiDAR/thermal activity models have no language coupling.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR264",
+  "decision": "excl_iv",
+  "reason": "VLM benchmark and model over synchronized camera, LiDAR and radar inputs; non-radar streams are co-equal.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2025",
+  "decision": "excl_i",
+  "reason": "Benchmark Radar is a name for an AI benchmark database.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2065",
+  "decision": "excl_ii",
+  "reason": "Radar precipitation nowcasting thesis; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA325",
+  "decision": "include",
+  "reason": "LPI radar waveform images and text prompts are aligned by dual encoders for zero-shot recognition (M1); EW radar input only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA101",
+  "decision": "excl_i",
+  "reason": "Duplicate of CTMap: ray-traced RSS communication maps, no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA175",
+  "decision": "excl_ii",
+  "reason": "The LLM agent plans SAR augmentation workflows from dataset metadata and schemas; it does not couple radar measurements to the LM for a sensing output.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR089",
+  "decision": "excl_i",
+  "reason": "Information-literacy reflection; RADAR is a heuristic name.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA110",
+  "decision": "excl_i",
+  "reason": "'Radar' is a product name for a budgeting app; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA157",
+  "decision": "excl_ii",
+  "reason": "Weather-radar nowcasting with Fourier fusion of Pangu-Weather priors; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA259",
+  "decision": "excl_ii",
+  "reason": "The VLM reads optical images to build 3D models for SAR simulation; the SAR recognizer itself has no language coupling.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR435",
+  "decision": "excl_i",
+  "reason": "Social-media sentiment analysis; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA279",
+  "decision": "excl_ii",
+  "reason": "Seq2Seq pose estimator on radar point clouds is only NLP-inspired; no LLM/VLM or text encoder.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR393",
+  "decision": "excl_ii",
+  "reason": "Multimodal (InSAR+optical) masked-autoencoder foundation model for carbon mapping; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA336",
+  "decision": "include",
+  "reason": "Intercepted radar waveform TF maps feed a ViT encoder and transformer text decoder that emits symbolic parses (M2-like). Unclear whether a grammar decoder counts as a language backbone.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA221",
+  "decision": "excl_ii",
+  "reason": "Attention-based fusion of LiDAR, optical and SAR imagery; no language model.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA332",
+  "decision": "include",
+  "reason": "SAR RSVQA with a SAR-only two-stage pipeline (SAR information turned into text and answered by a language model). Optical fusion is a separate variant.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR285",
+  "decision": "excl_ii",
+  "reason": "Hyperspectral/multisensor EO foundation model; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA054",
+  "decision": "excl_i",
+  "reason": "LLM backbone for ISAC antenna/beamforming optimisation from CSI graphs; a communication optimisation with no radar measurements as input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2024",
+  "decision": "include",
+  "reason": "HRRP features are aligned with an LLM-generated semantic knowledge base for zero-/few-shot recognition (radar-text alignment, M1-like).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR319",
+  "decision": "excl_i",
+  "reason": "AI metadata for climate datasets; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA243",
+  "decision": "include",
+  "reason": "mmWave blink radar is aligned via domain adaptation with a fine-tuned clinical LLM. Unclear whether the LLM produces any output at inference or only distils knowledge into a radar student.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR069",
+  "decision": "excl_i",
+  "reason": "Wireless-channel foundation model; it uses communication channel data with no radar measurements and no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA097",
+  "decision": "excl_i",
+  "reason": "LLM-assisted ISAC software development; no radar measurements ingested.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA282",
+  "decision": "excl_ii",
+  "reason": "Multi-band SAR CNN with Dempster-Shafer fusion; TF-IDF analogy only, no language model.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR324",
+  "decision": "excl_i",
+  "reason": "Survey of MoE in wireless communication networks; no radar measurement input (also a survey).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR321",
+  "decision": "excl_i",
+  "reason": "MoE LLM benchmarking; 'radar diagram' is a chart type.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA007",
+  "decision": "include",
+  "reason": "Marine radar echo sequence features are patch-tokenized and projected into a pretrained LLM embedding space (M2); radar only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA018",
+  "decision": "excl_i",
+  "reason": "VLM captions generated from mmWave/THz communication channel gains, which are communication quantities rather than radar measurements.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR367",
+  "decision": "excl_ii",
+  "reason": "SAR+optical flood segmentation benchmark for geospatial foundation models; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR370",
+  "decision": "excl_i",
+  "reason": "Formal BDI agent theory; radar only mentioned as an example sensor.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA177",
+  "decision": "include",
+  "reason": "Complex SAR-optical-text dataset with baselines for SAR-text alignment and retrieval. A dataset paper, and the role of optical in the language models is unclear.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR081",
+  "decision": "excl_i",
+  "reason": "LLM orchestration protocol; radar mentioned only as a narrative dataset, with no radar measurements ingested.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA091",
+  "decision": "excl_i",
+  "reason": "LLM-based predictive beamforming from historical CSI; a communication optimisation, not radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA344",
+  "decision": "include",
+  "reason": "SAR foundation model with language-image contrastive pretraining (radar-text alignment, M1).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA256",
+  "decision": "excl_ii",
+  "reason": "OceanSAR-1 foundation model applied to Sentinel-1 data; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2054",
+  "decision": "include",
+  "reason": "Radar encoder features are projected into soft tokens for a local language model that produces maintenance guidance (M2); radar only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA148",
+  "decision": "excl_ii",
+  "reason": "YOLO+SAM2 zero-shot SAR ship segmentation; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR223",
+  "decision": "excl_i",
+  "reason": "Term extraction NLP; 'radar' used idiomatically.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2080",
+  "decision": "include",
+  "reason": "SAR visual grounding with a BERT text encoder; language-conditioned localization on SAR images.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA156",
+  "decision": "include",
+  "reason": "LLM-generated quality reports on SAR quick-looks are encoded as text embeddings and fused into RFI anomaly detection; the input is SAR only. How strong the language coupling is remains somewhat unclear.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR448",
+  "decision": "excl_i",
+  "reason": "Pasture biomass from UAV DSM and Sentinel-2 optical with TabPFN; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR229",
+  "decision": "excl_i",
+  "reason": "Urban crisis warning pipeline; radar mentioned only rhetorically.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR362",
+  "decision": "excl_i",
+  "reason": "Radio foundation model for network environment awareness from communication signals; no radar measurements and no language backbone.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR397",
+  "decision": "excl_ii",
+  "reason": "Book chapter on ML for electronic warfare; tutorial with no language-model coupling.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA025",
+  "decision": "include",
+  "reason": "An LLM serves as a cognitive engine over ISAC sensing data streams for UAV localization. Unclear whether the inputs are radar echoes only or include other sensors (magazine-style article).",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR207",
+  "decision": "include",
+  "reason": "GPT-4o prompting on radar surface-sensing data (M4b). Unclear whether microscope/multispectral data enter jointly at inference (possible (iv) failure).",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR428",
+  "decision": "excl_ii",
+  "reason": "SAM applied to Sentinel-1/2 imagery; segmentation foundation model without a language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA056",
+  "decision": "excl_i",
+  "reason": "Duplicate of the ISAC antenna partitioning/beamforming LLM work; a communication optimisation, not radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR444",
+  "decision": "excl_ii",
+  "reason": "Conceptual defense architecture with multi-sensor (RF, acoustic, EO/IR) fusion on BitNet LLMs; no concrete radar-language mechanism.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR418",
+  "decision": "excl_i",
+  "reason": "Podcast episode on AI warfare; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR377",
+  "decision": "excl_i",
+  "reason": "Review of human-robot construction collaboration; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA022",
+  "decision": "excl_i",
+  "reason": "No abstract, but the title indicates LLM-based user association/beamforming optimisation for ISAC, a communication task.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "S2059",
+  "decision": "excl_i",
+  "reason": "RL mmWave beam configuration with an LLM explainability layer; communication only, no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA318",
+  "decision": "include",
+  "reason": "Language-guided target localization in SAR imagery with a TinyBERT text encoder and cross-modal attention.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR056",
+  "decision": "excl_i",
+  "reason": "Water footprint of AI; 'under the radar' is idiomatic.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR346",
+  "decision": "excl_i",
+  "reason": "Narrative review of clinical prompt architectures; 'radar profile' is a chart.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR103",
+  "decision": "excl_ii",
+  "reason": "PolSAR DINOv2/ChannelViT foundation model for ATR; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR104",
+  "decision": "include",
+  "reason": "SAR multimodal foundation model aligned with structured text via contrastive/matching objectives, evaluated on vision and language tasks.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA005",
+  "decision": "include",
+  "reason": "MLLM ingesting radar and communication signal waveforms and spectrograms for recognition and language-driven decision-making (M2).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR260",
+  "decision": "excl_i",
+  "reason": "Wireless physical-layer large model for precoding and channel prediction; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR456",
+  "decision": "excl_ii",
+  "reason": "Random forest on Sentinel-1/2 for carbon stock; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR220",
+  "decision": "excl_ii",
+  "reason": "Systematic survey of adversarial attacks on time series/HAR; a survey with no language coupling.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA034",
+  "decision": "excl_i",
+  "reason": "LLM agent compiles ISAC system configurations from intent; no radar measurements ingested.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA113",
+  "decision": "excl_ii",
+  "reason": "No abstract; the title suggests an S1+S2 flood-mapping foundation model with no language backbone (and co-equal optical).",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA311",
+  "decision": "include",
+  "reason": "mmWave radar encoder aligned with an LLM for captioning/QA; pose used only as training supervision, so inference is radar only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA042",
+  "decision": "include",
+  "reason": "Radar-only 4D point-cloud tokens projected into frozen language backbones (M2), with no camera/LiDAR.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR200",
+  "decision": "excl_i",
+  "reason": "Philosophical essay on LLMs and Kantian reason; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR280",
+  "decision": "excl_iv",
+  "reason": "Disaster geo-intelligence agents integrate optical and SAR imagery plus GIS layers as co-equal evidence.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR252",
+  "decision": "excl_iv",
+  "reason": "Geospatial reasoning benchmark/agent spanning optical, SAR and IR imagery; SAR is not the primary sensing input.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR064",
+  "decision": "excl_ii",
+  "reason": "The LLM only builds an offline physical-prior knowledge graph; the segmentation model is not language-coupled (and optical is primary).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA324",
+  "decision": "include",
+  "reason": "CLIP-style contrastive alignment of radar jamming spectrograms with text descriptions for zero/few-shot recognition (M1).",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA008",
+  "decision": "include",
+  "reason": "LLM in-context learning on HRRP scattering-center prototypes for few-shot ATR (M4a); radar only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA137",
+  "decision": "include",
+  "reason": "mmWave-sensed vocal emotion is serialized into structured LLM prompts (M4a). The user's speech query is an instruction rather than a sensing stream, which leaves (iv) somewhat open.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR414",
+  "decision": "excl_i",
+  "reason": "Edge neural network processor hardware; radar only named as an application, with no radar data model.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "S2036",
+  "decision": "include",
+  "reason": "Radar signal classifier outputs plus RAG feed hierarchical LLM agents that produce analysis reports (M4a); radar input only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR295",
+  "decision": "excl_ii",
+  "reason": "Optical-SAR masked autoencoder pretraining; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR051",
+  "decision": "excl_iv",
+  "reason": "VLM-guided fusion of camera, LiDAR and radar; non-radar streams are co-equal inference inputs.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR364",
+  "decision": "excl_ii",
+  "reason": "Multi-modal channel/environment dataset with path-loss case study; no language backbone coupled to radar.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR369",
+  "decision": "excl_ii",
+  "reason": "CNN anti-jamming radar detection; no language model.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA045",
+  "decision": "excl_i",
+  "reason": "RADAR is an acronym for knowledge-graph reasoning; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA167",
+  "decision": "excl_i",
+  "reason": "Camera images to VLM for mmWave channel modeling; channel soundings, not radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2000",
+  "decision": "include",
+  "reason": "Weather-radar nowcast frames fed to a frozen VLM whose representations condition fusion; unclear whether the VLM produces language/text-conditioned reasoning (VLM used as feature extractor).",
+  "confidence": "low"
+ },
+ {
+  "rid": "S2055",
+  "decision": "include",
+  "reason": "General-purpose LLMs prompted on radar plotting images (M4b); unclear whether it is an empirical framework or a perspective piece.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA292",
+  "decision": "excl_i",
+  "reason": "BERT classifies radar equipment fault text; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR115",
+  "decision": "excl_ii",
+  "reason": "Survey of anti-UAV methods.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA274",
+  "decision": "excl_ii",
+  "reason": "LSTM maritime radar detection; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA076",
+  "decision": "excl_i",
+  "reason": "Acronym collision (trademark/math retrieval); no radar data.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR394",
+  "decision": "excl_i",
+  "reason": "Robot 'virtual radar' from other sensors and LLM command understanding; no radar measurements to LM.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR410",
+  "decision": "excl_ii",
+  "reason": "Review of multimodal precipitation nowcasting.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR078",
+  "decision": "excl_i",
+  "reason": "LLM orchestration protocol over textual accounts; no radar measurements ingested.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA346",
+  "decision": "include",
+  "reason": "Radar micro-Doppler gesture recognition with recognized word sequence passed to DeepSeek LLM for sentence refinement (M4a-style serialization); radar-only input.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "S2061",
+  "decision": "excl_ii",
+  "reason": "VLM estimates distance from images; ISAC sensing fused by a gate, not coupled into the language model.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR218",
+  "decision": "excl_i",
+  "reason": "Survey of AI for D2D communication; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR061",
+  "decision": "excl_i",
+  "reason": "Radar charts as visualization only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR434",
+  "decision": "excl_i",
+  "reason": "Fake review detection; radar chart visualization only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR028",
+  "decision": "excl_ii",
+  "reason": "Survey of remote sensing foundation models.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA138",
+  "decision": "include",
+  "reason": "No abstract; title indicates LLM applied to radar-based in-vehicle monitoring, plausibly radar-only; mechanism unclear.",
+  "confidence": "low"
+ },
+ {
+  "rid": "S2063",
+  "decision": "excl_i",
+  "reason": "RADAR is a radiology knowledge-base acronym.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR040",
+  "decision": "excl_iv",
+  "reason": "VLM fuses cloud camera images co-equally with MMCR radar and text at inference.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA020",
+  "decision": "excl_ii",
+  "reason": "Systematic literature review of SAR-to-optical translation.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA139",
+  "decision": "include",
+  "reason": "No abstract; title indicates semantic-prompt radar target recognition with LLMs (GPT-2); modality inputs unclear.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA135",
+  "decision": "excl_iv",
+  "reason": "Radar VLM text output fused with a camera-image VLM for the reported scene description; camera co-equal at inference.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR177",
+  "decision": "excl_i",
+  "reason": "'Radar' is a machine-generated-text detector name.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2034",
+  "decision": "include",
+  "reason": "Fine-tuned LLM ingests pulse-compressed bistatic MIMO radar measurements to extract target trajectories (LLM as backbone); output is non-textual, so language coupling is weakly supported.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA117",
+  "decision": "excl_i",
+  "reason": "'Radar' is metaphorical; political fact-checking.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR354",
+  "decision": "excl_i",
+  "reason": "LLMs score vulnerability text; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA057",
+  "decision": "excl_i",
+  "reason": "ISAC is an RL algorithm name; business data.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA032",
+  "decision": "excl_i",
+  "reason": "RADAR is an MLLM evaluation acronym.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA262",
+  "decision": "excl_ii",
+  "reason": "SAM adapter for SAR segmentation; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA151",
+  "decision": "excl_ii",
+  "reason": "SAR masked-image-modeling foundation model; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR313",
+  "decision": "excl_iv",
+  "reason": "BEV image encodes LiDAR distance and object class co-equally with radar Doppler at inference.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA264",
+  "decision": "excl_iv",
+  "reason": "mmWave-speech multimodal system implies audio co-equal with radar at inference; abstract is only introductory.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA169",
+  "decision": "include",
+  "reason": "SAR-image vision-language reasoning model with CoT and RL; radar-only input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA196",
+  "decision": "excl_ii",
+  "reason": "Complex-valued CNN-Transformer radar detector; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR165",
+  "decision": "excl_i",
+  "reason": "Satellite observations as input; radar used only for evaluation.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR002",
+  "decision": "excl_ii",
+  "reason": "Optical+SAR remote sensing foundation model without language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR262",
+  "decision": "excl_i",
+  "reason": "Wireless physical-layer communication tasks; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA234",
+  "decision": "excl_ii",
+  "reason": "Complex-valued SAR foundation model; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR168",
+  "decision": "excl_i",
+  "reason": "CSI/CIR channel foundation model; communication quantities only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR113",
+  "decision": "excl_ii",
+  "reason": "Benchmark of vision FMs for SAR sea-ice segmentation; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA009",
+  "decision": "include",
+  "reason": "HRRP scattering-centre features serialized into LLM in-context prompts for few-shot ATR (M4a); radar-only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR134",
+  "decision": "excl_i",
+  "reason": "LLM bias tool; radar charts are visualizations.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR011",
+  "decision": "excl_ii",
+  "reason": "DINOv2-based any-sensor EO foundation model; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2046",
+  "decision": "include",
+  "reason": "Physics parameters distilled from raw mmWave radar serialized into an LLM with RAG for material reasoning (M4a); radar-only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA163",
+  "decision": "excl_ii",
+  "reason": "Radar-camera detection with DINOv3 vision features; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR246",
+  "decision": "excl_i",
+  "reason": "LLM assistant for 5G/6G testbed orchestration; no radar data.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR176",
+  "decision": "excl_ii",
+  "reason": "mmWave sensors used for robot human detection; LLM used only for visitor dialogue, no radar-language coupling.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA215",
+  "decision": "excl_iv",
+  "reason": "Visual grounding fuses camera and 4D radar co-equally at inference.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA173",
+  "decision": "include",
+  "reason": "SAR images with a VLM image encoder plus frozen text-encoder prompts fused at logit level (M1-style radar-text matching); radar-only input.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA206",
+  "decision": "excl_i",
+  "reason": "Magazine on MLLM-enabled ISAC with beam-prediction case study; no explicit radar measurements as model input.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA263",
+  "decision": "excl_ii",
+  "reason": "Contrastive self-supervised SAR image embedding; no text/language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA220",
+  "decision": "excl_ii",
+  "reason": "Progress/prospect review of radar data intelligent processing.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR003",
+  "decision": "excl_ii",
+  "reason": "SAM-based segmentation foundation model; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR263",
+  "decision": "excl_i",
+  "reason": "Beam prediction from UAV mobility and visual data; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA114",
+  "decision": "excl_ii",
+  "reason": "Systematic literature review of SAR-to-optical translation.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR286",
+  "decision": "include",
+  "reason": "CLIP-based text-image visual grounding on SAR or optical images; for SAR samples, the input is radar-only (M1).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA341",
+  "decision": "include",
+  "reason": "mmWave point clouds VQ-tokenized and aligned with an LLM for motion captioning (M3); radar-only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2001",
+  "decision": "excl_i",
+  "reason": "RADAR acronym for LLM tool-use benchmark.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2002",
+  "decision": "excl_i",
+  "reason": "RADAR acronym for LLM routing.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR227",
+  "decision": "excl_i",
+  "reason": "Wi-Fi sensing survey; WiFi-CSI-only.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA203",
+  "decision": "excl_ii",
+  "reason": "Radar named only in title; NLP applied to OSINT text, not coupled to radar measurements.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA048",
+  "decision": "excl_i",
+  "reason": "RADAR acronym for LLM-as-judge diagnostics.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR024",
+  "decision": "excl_ii",
+  "reason": "Multi-modal forest monitoring foundation model/benchmark without language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR343",
+  "decision": "excl_i",
+  "reason": "RADAR acronym for brain-MRI diagnostic agents.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA239",
+  "decision": "excl_ii",
+  "reason": "Optical-SAR change-detection dataset evaluating vision FMs; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2003",
+  "decision": "include",
+  "reason": "No abstract; title indicates LLM-augmented speech recovery from mmWave radar vibration sensing, plausibly radar-only; mechanism unclear.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR153",
+  "decision": "excl_ii",
+  "reason": "Project overview of a masked-modeling EO foundation model (optical/SAR/hyperspectral/text); no LLM/VLM radar-language framework and optical streams co-equal.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA129",
+  "decision": "excl_i",
+  "reason": "RADAR is an acronym for a radiology alert QI initiative; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA073",
+  "decision": "excl_i",
+  "reason": "RADAR is a robotics data-generation acronym; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR193",
+  "decision": "excl_i",
+  "reason": "RADAR is an AI-text detector name; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA338",
+  "decision": "include",
+  "reason": "mmWave radar trajectories mapped into a large VLM's visual-language representation for word recognition, using radar input only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA329",
+  "decision": "include",
+  "reason": "CLIP-style SAR-text contrastive model (M1) with zero-shot classification, SAR imagery only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR008",
+  "decision": "excl_i",
+  "reason": "RADAR is an AI-text detector name; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR259",
+  "decision": "include",
+  "reason": "Zero-shot Qwen3-VL captioning of SAR pseudo-RGB evaluated as its own modality (M4b); mainly a dataset paper, so the framework contribution is unclear.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR452",
+  "decision": "excl_i",
+  "reason": "Compute-substrate essay; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR249",
+  "decision": "excl_ii",
+  "reason": "SAR enters a Bayesian fusion model, but the VLM sees only ground-level images, so no language coupling to the radar representation.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR402",
+  "decision": "excl_ii",
+  "reason": "Vehicle control system that uses radar/LiDAR presence sensing with no language backbone.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "S2062",
+  "decision": "excl_ii",
+  "reason": "SAR-to-EO image generator with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR154",
+  "decision": "excl_ii",
+  "reason": "Geospatial foundation model fine-tuned for flood segmentation; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR299",
+  "decision": "excl_i",
+  "reason": "RADAR is an AI-text detector name; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA342",
+  "decision": "include",
+  "reason": "Fine-tuned MLLM generates text from mmWave radar range-history images (M2), radar only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR297",
+  "decision": "excl_ii",
+  "reason": "Optical-SAR masked-autoencoder pretraining with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR151",
+  "decision": "excl_iv",
+  "reason": "LLM agent routes over SAR, optical, thermal and other sensor embeddings, so non-radar streams are co-equal inputs.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "S2070",
+  "decision": "excl_ii",
+  "reason": "DINOv3-based SAR ship detector; vision foundation model with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR288",
+  "decision": "excl_ii",
+  "reason": "SAR/optical ship caption dataset only; the abstract describes no radar-language model.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA343",
+  "decision": "include",
+  "reason": "RAG LLM framework with CLIP-based analysis of RF/radar spectrograms (M1/M4); unclear how far the radar data is tied to the LLM output.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA037",
+  "decision": "excl_i",
+  "reason": "Title shows LLM-driven communication resource optimisation for ISAC, not radar measurement input.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA161",
+  "decision": "not_assessable",
+  "reason": "No abstract; the title does not show whether radar measurements reach the LLM agent.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR094",
+  "decision": "excl_i",
+  "reason": "LLM attention-failure analysis; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2035",
+  "decision": "include",
+  "reason": "SAR visual grounding links natural-language descriptions to SAR regions through a language-conditioned encoder, SAR only; the type of language backbone is unclear.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA124",
+  "decision": "excl_i",
+  "reason": "Radar de Parite is an NLP system name; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR068",
+  "decision": "excl_iv",
+  "reason": "LLaMA ingests fused radar, RGB-D and LiDAR features at inference.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR409",
+  "decision": "excl_ii",
+  "reason": "Doppler radar meteorology case study; LLM means low-level mesocyclone, and there is no language model.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR100",
+  "decision": "excl_ii",
+  "reason": "Multimodal EO pretraining dataset with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA207",
+  "decision": "excl_ii",
+  "reason": "Overview/survey of LLMs for multi-modal ISAC; not a framework.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR210",
+  "decision": "excl_i",
+  "reason": "Terminology mining; radar used only figuratively.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR408",
+  "decision": "excl_i",
+  "reason": "Project-management concept paper with no radar measurements as model input.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR175",
+  "decision": "excl_ii",
+  "reason": "ViT on radar echograms for layer tracking; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR247",
+  "decision": "excl_i",
+  "reason": "5G/6G experimentation platform with an LLM assistant; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR162",
+  "decision": "excl_iv",
+  "reason": "Radar telemetry fused with ADS-B, audio transcripts and text reports as co-equal inputs.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR174",
+  "decision": "excl_i",
+  "reason": "Radar is an AI-text detector name; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR197",
+  "decision": "excl_i",
+  "reason": "RADAR is an acronym for a brain-MRI diagnostic agent; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR248",
+  "decision": "excl_i",
+  "reason": "5G/6G experimentation platform with an LLM assistant; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR462",
+  "decision": "excl_i",
+  "reason": "NOMA communication review; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR159",
+  "decision": "include",
+  "reason": "General LLM signal-processing agent shown on radar target detection (M4b); the radar data path is only loosely described.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR185",
+  "decision": "excl_i",
+  "reason": "Tiny transformer deployment on MCUs; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR095",
+  "decision": "excl_i",
+  "reason": "LLM attention-failure analysis; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2023",
+  "decision": "include",
+  "reason": "mmWave radar tokens projected into LLM embedding space (M2); 3D pose is used only as training supervision.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR217",
+  "decision": "excl_i",
+  "reason": "Vehicle CAN forensics with an LLM; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR105",
+  "decision": "excl_ii",
+  "reason": "Self-supervised SAR pretraining with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2071",
+  "decision": "excl_ii",
+  "reason": "No abstract; the title points to segmentation foundation models on SAR, likely with no language backbone.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA100",
+  "decision": "excl_ii",
+  "reason": "Survey of integrated sensing and edge AI.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA043",
+  "decision": "excl_ii",
+  "reason": "SAM adapted to SAR segmentation; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA283",
+  "decision": "excl_ii",
+  "reason": "Conceptual RadarVerses architecture with no language backbone.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR348",
+  "decision": "excl_i",
+  "reason": "Curriculum NLP evaluation; radar charts only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2007",
+  "decision": "include",
+  "reason": "Qwen3-VL zero-shot and LoRA-fine-tuned SAR image captioning (M2/M4b), SAR only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA058",
+  "decision": "excl_ii",
+  "reason": "Self-supervised SAR representation learning with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA108",
+  "decision": "excl_i",
+  "reason": "RADAR is an LLM contamination-detection acronym; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR255",
+  "decision": "excl_iv",
+  "reason": "VLM fuses optical, SAR, meteorological and geological data as co-equal inference inputs.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR277",
+  "decision": "excl_ii",
+  "reason": "Self-supervised SAR pretraining with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR211",
+  "decision": "excl_i",
+  "reason": "CVE-to-ATM LLM mapping; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR366",
+  "decision": "excl_ii",
+  "reason": "Diffusion-based radar-echo nowcasting with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA123",
+  "decision": "excl_i",
+  "reason": "RADAR is an AI-text detector; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR126",
+  "decision": "excl_ii",
+  "reason": "Vision/position paper for an aviation multimodal model; no implemented framework.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA144",
+  "decision": "not_assessable",
+  "reason": "No abstract; the title does not show whether the radar foundation model has a language backbone.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA176",
+  "decision": "excl_ii",
+  "reason": "LoRA fine-tuning for SAR ATR with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA153",
+  "decision": "excl_ii",
+  "reason": "Mamba masked-autoencoder SAR foundation model with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR451",
+  "decision": "excl_i",
+  "reason": "Custom GPT for philosophy; 'Radar' is a tool name.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA187",
+  "decision": "excl_i",
+  "reason": "Review of ML for absorbing-material design; no radar measurement input.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR092",
+  "decision": "excl_i",
+  "reason": "LLM summarization of clinical calls; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA019",
+  "decision": "excl_ii",
+  "reason": "SAM2-based SAR oil-spill segmentation with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR164",
+  "decision": "excl_ii",
+  "reason": "Masked-autoencoder geospatial foundation model with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR178",
+  "decision": "include",
+  "reason": "Pretrained LLM adapted to monostatic sensing CSI (M2); output is communication CSI, not language, so coupling is borderline.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR457",
+  "decision": "excl_ii",
+  "reason": "Review of ML for landslide mapping.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2016",
+  "decision": "excl_ii",
+  "reason": "Review of optical-SAR fusion methods.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA133",
+  "decision": "excl_ii",
+  "reason": "Survey of VLM-based SAR target interpretation.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR450",
+  "decision": "excl_i",
+  "reason": "Custom GPT for philosophy; 'Radar' is a tool name.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA286",
+  "decision": "excl_ii",
+  "reason": "Micro-Doppler Transformer borrows NLP/translation framing but has no language-model backbone or text output.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA028",
+  "decision": "excl_i",
+  "reason": "WMFM-OOD operates on wireless channel and camera data; no radar measurements are ingested.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA029",
+  "decision": "excl_i",
+  "reason": "Duplicate of WMFM-OOD; channel/vision inputs only, no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR290",
+  "decision": "excl_ii",
+  "reason": "Pictorial review/position piece on defence AI; no radar-language framework proposed.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR146",
+  "decision": "excl_i",
+  "reason": "Overview of foundation models for wireless communications; no radar measurement input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR293",
+  "decision": "excl_i",
+  "reason": "Book chapter on GenAI for communication systems; no radar measurement input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA204",
+  "decision": "excl_ii",
+  "reason": "Radar-vision fusion is mentioned, but NLP is applied only to social-media/OSINT text, with no radar-language coupling.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA232",
+  "decision": "excl_ii",
+  "reason": "SAR foundation model for segmentation, with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR350",
+  "decision": "excl_iv",
+  "reason": "LLM is aligned to AlphaEarth embeddings that fuse multispectral optical data with radar, so a co-equal optical stream is used at inference.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA245",
+  "decision": "excl_ii",
+  "reason": "Masked Siamese autoencoder for SAR, with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA199",
+  "decision": "include",
+  "reason": "SAR ship detections are serialised into LLM agents with RAG (M4a); the only sensor is SAR, while weather and advisories are contextual data. It is unclear whether weather counts as a feature stream.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR269",
+  "decision": "excl_iv",
+  "reason": "In the dataset's MLLM beam-prediction example, radar is used alongside co-equal LiDAR, camera and IMU inputs.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA337",
+  "decision": "excl_iv",
+  "reason": "CRMaterial fuses camera and radar in a VLM, with the camera as a co-equal inference input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR156",
+  "decision": "excl_ii",
+  "reason": "Radio-FM is a masked-reconstruction RF foundation model with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR196",
+  "decision": "excl_i",
+  "reason": "CSI prediction for cell-free MIMO; a communication-only quantity, not radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR187",
+  "decision": "excl_i",
+  "reason": "Review of hyper-parameter optimisation; 'radar' refers only to chart type.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2056",
+  "decision": "excl_ii",
+  "reason": "Uses a tabular foundation model (TabICL) on Sentinel-1/2 and climate features, with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR006",
+  "decision": "excl_ii",
+  "reason": "Survey of transformers in remote sensing.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA171",
+  "decision": "include",
+  "reason": "FUSAR-R1 is a SAR vision-language reasoning model with chain-of-thought instruction tuning and RL on SAR images only (M2).",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR017",
+  "decision": "excl_ii",
+  "reason": "U-ViT on the Prithvi geo-foundation model for segmentation, with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR172",
+  "decision": "excl_i",
+  "reason": "UWB localization ear-tag sensor network plus LLM; positioning tags, not radar measurements.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA267",
+  "decision": "excl_iv",
+  "reason": "NanoMVG language-guided visual grounding fuses camera and 4D radar as co-equal inputs.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA093",
+  "decision": "excl_ii",
+  "reason": "SAM2-based SAR flood segmentation, with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA305",
+  "decision": "include",
+  "reason": "UWB radar temporal features are mapped into the LLM embedding space with MoE/LoRA (M2); radar is the only input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR302",
+  "decision": "excl_i",
+  "reason": "'Climate RADAR' is an acronym; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA027",
+  "decision": "excl_i",
+  "reason": "LLM optimises ISAC antenna deployment and beamforming from CSI graphs; no radar echoes as input.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR198",
+  "decision": "excl_i",
+  "reason": "AI system classification framework; 'radar' refers only to chart type.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA150",
+  "decision": "excl_ii",
+  "reason": "Optical-SAR detection using vision foundation-model priors, with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2077",
+  "decision": "include",
+  "reason": "LLM predicts CSI from historical sensing echoes, so radar echoes are the model input (M2-like). It is unclear whether the echoes are radar measurements and whether there is token-space coupling.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR182",
+  "decision": "excl_iv",
+  "reason": "LM-SCIP LLM fuses a dominant visual stream with radar at inference.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2019",
+  "decision": "excl_ii",
+  "reason": "EO-to-SAR prototype alignment with DINOv3, a vision-only model with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR420",
+  "decision": "excl_i",
+  "reason": "Podcast episode on AI warfare; no radar measurement model.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR170",
+  "decision": "excl_ii",
+  "reason": "FLORO masked-autoencoder geospatial foundation model, with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA165",
+  "decision": "excl_ii",
+  "reason": "GPR with the InternImage vision foundation model for detection, with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR132",
+  "decision": "excl_i",
+  "reason": "LLM bias analysis tool; 'radar' refers only to charts.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA271",
+  "decision": "excl_ii",
+  "reason": "Radar-camera dense prediction transformer for depth estimation, with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR458",
+  "decision": "excl_i",
+  "reason": "Pasture biomass from optical/UAV data with TabPFN; Sentinel-1 SAR was tested and rejected, with no language backbone.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR427",
+  "decision": "excl_i",
+  "reason": "ViT weather classification from weather image photographs, not radar data.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2041",
+  "decision": "include",
+  "reason": "GPT-4o prompted with chain-of-thought on SAR images for target recognition (M4b); SAR is the only input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA087",
+  "decision": "excl_iv",
+  "reason": "No abstract; the title indicates an LLM framework on radar-video integrated sensor data, implying a co-equal video stream.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA319",
+  "decision": "include",
+  "reason": "SAR image captioning with bidirectional image-text alignment generating natural language from SAR only. It is unclear whether the decoder is a full language-model backbone.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR137",
+  "decision": "excl_i",
+  "reason": "Generative AI introduction chapter; 'Radar' is used only in a Gartner report name.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR133",
+  "decision": "excl_ii",
+  "reason": "Review of methane-monitoring methods, including SAR.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR119",
+  "decision": "excl_ii",
+  "reason": "Multimodal HAR foundation model (mmWave, skeleton, IMU) with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR141",
+  "decision": "excl_i",
+  "reason": "Language-model evaluation methodology; radar is mentioned only as an analogy.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA118",
+  "decision": "excl_i",
+  "reason": "'Radar' is used metaphorically in a political fact-checking MLLM.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA125",
+  "decision": "excl_i",
+  "reason": "'Radar de Parité' is the name of an NLP system for news; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2014",
+  "decision": "excl_ii",
+  "reason": "SAM-based SAR flood mapping with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR333",
+  "decision": "excl_ii",
+  "reason": "LLM generates Kalman filter code evaluated on Doppler radar tracking; radar is not coupled into the LM as input representation.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR258",
+  "decision": "include",
+  "reason": "Zero-shot captioning of SAR pseudo-RGB with frozen Qwen3-VL (M4b), evaluated per modality, including SAR-only.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR421",
+  "decision": "excl_i",
+  "reason": "Mental-health NLP system; 'radar' is idiomatic.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA258",
+  "decision": "excl_ii",
+  "reason": "Scattering prompt tuning of a vision foundation model for SAR classification; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR351",
+  "decision": "excl_i",
+  "reason": "Podcast episode on missiles and RAG over PDFs; no radar measurement input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA152",
+  "decision": "excl_ii",
+  "reason": "SAMBA masked Mamba SAR foundation model, with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR027",
+  "decision": "excl_ii",
+  "reason": "RobSense multispectral-SAR foundation model with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR332",
+  "decision": "excl_iv",
+  "reason": "SIMAC fuses radar signals and images before the LLM semantic encoder, so the camera is a co-equal input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA212",
+  "decision": "excl_ii",
+  "reason": "No abstract; the title indicates a vision foundation model for Sentinel-1 SAR disturbance mapping, with no language coupling indicated.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA072",
+  "decision": "excl_i",
+  "reason": "'RADAR' is the acronym of a robotic data-generation system; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA026",
+  "decision": "excl_i",
+  "reason": "Duplicate SWAN-ISAC graph LLM from CSI; no radar echoes as input.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR270",
+  "decision": "excl_ii",
+  "reason": "Metric depth foundation model; the radar-camera fusion task is not language-coupled, and the MLLM uses only the visual encoder.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR014",
+  "decision": "excl_ii",
+  "reason": "RingMoE multimodal remote-sensing foundation model with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA103",
+  "decision": "excl_i",
+  "reason": "LLM maps natural language to radar configuration parameters; no radar measurements ingested.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR191",
+  "decision": "excl_i",
+  "reason": "LLM software refactoring study; 'radar' refers only to charts.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR385",
+  "decision": "excl_i",
+  "reason": "GenAI security over 6G; the LLM case study is fluid-antenna port prediction with no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR222",
+  "decision": "excl_i",
+  "reason": "AI-generated Hindi text detection; RADAR is the name of a detector.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA000",
+  "decision": "include",
+  "reason": "UWB-LLM maps UWB radar temporal features into the LLM embedding space (M2); radar is the only input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA104",
+  "decision": "excl_i",
+  "reason": "WMFM aligns wireless channel coefficients with camera images; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA053",
+  "decision": "excl_i",
+  "reason": "LLM maps operator mission text to radio resource policy; no radar measurement input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR257",
+  "decision": "excl_i",
+  "reason": "Transformer predicting aviation incident causes from text narratives; no radar data input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR072",
+  "decision": "include",
+  "reason": "SAR imagery input with CLIP image-text encoding guiding detection (M1-like); unclear whether language conditioning reaches the output beyond semantic priors.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR171",
+  "decision": "excl_i",
+  "reason": "Channel CSI/CIR foundation model for communication; no radar measurements and no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR111",
+  "decision": "excl_ii",
+  "reason": "Any-sensor DINOv2 EO foundation model (SAR among inputs) with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR004",
+  "decision": "excl_i",
+  "reason": "Generic domain prompt learning for scientific VLMs; abstract shows no radar-derived input.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR433",
+  "decision": "excl_i",
+  "reason": "RGB-camera video air-writing; radar only mentioned as an alternative sensor.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2030",
+  "decision": "include",
+  "reason": "GPR B-scan images fed to MLLMs, with LoRA fine-tuning of Qwen3-VL (M2/M4b), radar-only input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR373",
+  "decision": "excl_ii",
+  "reason": "Self-supervised attention network for covariance estimation; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR199",
+  "decision": "excl_i",
+  "reason": "Philosophical essay on LLMs; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR328",
+  "decision": "excl_ii",
+  "reason": "Multimodal UAV RGB/IR/SAR/depth alignment transformer with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA333",
+  "decision": "include",
+  "reason": "Radar-caption pairs with SG-CLIP contrastive alignment and generative captioning from radar alone (M1/M2).",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2064",
+  "decision": "excl_i",
+  "reason": "LLM-RAG selects communication channel characteristics for antenna attitude sensing; no radar measurements.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR155",
+  "decision": "excl_ii",
+  "reason": "RF/radar I/Q masked-reconstruction foundation model with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA299",
+  "decision": "include",
+  "reason": "Few-shot SAR classification aligned to class text embeddings from a pretrained VLM text encoder (M1-like), SAR-only input.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA217",
+  "decision": "excl_ii",
+  "reason": "Systematic review of radar signal deinterleaving.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA257",
+  "decision": "excl_ii",
+  "reason": "SAR-JEPA self-supervised SAR ATR foundation model with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR442",
+  "decision": "excl_i",
+  "reason": "Conference program text; 'LLM' is an acronym collision and there is no radar-language model.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA216",
+  "decision": "excl_ii",
+  "reason": "Radar-camera 3D detection prompting a (non-language) foundation model for densification; no language backbone.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR282",
+  "decision": "excl_ii",
+  "reason": "LLM used offline in evolutionary search to discover a power-allocation formula; no language model coupled to radar data at inference.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR379",
+  "decision": "excl_i",
+  "reason": "Construction robotics taxonomy; 'radar' refers to a radar chart.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA142",
+  "decision": "excl_ii",
+  "reason": "VLM infers materials from 3D reconstructions for radar simulation; the language model never ingests radar data.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR181",
+  "decision": "excl_iv",
+  "reason": "GPT-4 fuses LiDAR, radar and camera data at inference; non-radar streams are co-equal.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2032",
+  "decision": "excl_ii",
+  "reason": "Raw-IQ radar beta-VAE encoder with task classifiers; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA014",
+  "decision": "excl_ii",
+  "reason": "SAM adapted to SAR avalanche segmentation; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA021",
+  "decision": "excl_i",
+  "reason": "Title shows LLM-assisted mmWave filter inverse design, not radar measurement input (no abstract).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA134",
+  "decision": "include",
+  "reason": "Title indicates 4D radar aligned with VLMs via distillation; no abstract, so it is unclear whether vision is used only in training.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR449",
+  "decision": "excl_i",
+  "reason": "Custom GPT for philosophy; 'Radar' names an epistemological tool.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR203",
+  "decision": "excl_i",
+  "reason": "Duplicate philosophical essay on LLMs; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA159",
+  "decision": "excl_iv",
+  "reason": "SAR VLM that embeds multi-source (AlphaEarth, optical-derived) remote-sensing features into the visual backbone at inference.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR445",
+  "decision": "excl_i",
+  "reason": "Fuzzy-logic decision models; no radar measurement input to a language model.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR320",
+  "decision": "excl_i",
+  "reason": "LLM novelty analysis of papers; 'radar' refers to radar charts.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR374",
+  "decision": "excl_i",
+  "reason": "Agent-Radar is a name for an LLM context-management method (acronym collision).",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2012",
+  "decision": "excl_ii",
+  "reason": "SAR urban segmentation representation learning with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR336",
+  "decision": "excl_i",
+  "reason": "Survey of GNNs for wireless communications; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR273",
+  "decision": "excl_iv",
+  "reason": "Text-guided prompt tuning for joint classification over fused MS/HS/LiDAR/SAR modalities at inference.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA130",
+  "decision": "excl_ii",
+  "reason": "Complex-valued SAR foundation model with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA174",
+  "decision": "include",
+  "reason": "LLM agent takes SAR inputs and a natural-language request and plans augmentation (M4a-like); unclear how much radar content the LM sees beyond dataset metadata.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA162",
+  "decision": "excl_ii",
+  "reason": "Radar-camera detection with DINOv3 vision features; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR251",
+  "decision": "excl_iv",
+  "reason": "Geospatial reasoning benchmark and agent spanning optical, SAR and IR imagery; radar is not the primary input.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR401",
+  "decision": "excl_ii",
+  "reason": "Sentinel-1/2 soil moisture regression with tree ensembles and Prithvi embeddings; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR116",
+  "decision": "excl_i",
+  "reason": "RADAR is an acronym for an MLLM inference method on optical RS-VQA.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR047",
+  "decision": "excl_i",
+  "reason": "WiFi CSI-only human activity recognition.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2068",
+  "decision": "excl_i",
+  "reason": "Communication-focused mmWave drone-vehicle network survey.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA340",
+  "decision": "excl_iv",
+  "reason": "LLM beam prediction fuses images, radar, LiDAR and GPS at inference.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2067",
+  "decision": "excl_i",
+  "reason": "Communication-oriented agentic ISAC framework; no explicit radar measurements as model input.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA182",
+  "decision": "excl_ii",
+  "reason": "SAR-to-EO flow-matching translation with vision foundation model alignment; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR137",
+  "decision": "excl_i",
+  "reason": "LLM bias analysis web tool; 'radar' refers to radar charts.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR278",
+  "decision": "excl_iv",
+  "reason": "GPT-4.1 VLA framework fusing cameras, LiDAR and radar at inference.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR039",
+  "decision": "excl_i",
+  "reason": "BERTopic bibliometric analysis of SOC literature; no radar measurement input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA122",
+  "decision": "include",
+  "reason": "Radar spectra-language model matching radar spectra to a VLM embedding space for free-text queries (M1/M2), with camera used only in training.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA086",
+  "decision": "excl_ii",
+  "reason": "SAR MixMAE masked-autoencoder foundation model with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR416",
+  "decision": "excl_i",
+  "reason": "Chart-parsing benchmark for MLLMs; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR307",
+  "decision": "excl_ii",
+  "reason": "Radar reflectivity tornado prediction with Kalman-CNN-BiLSTM; LLMs mentioned only as future work.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA001",
+  "decision": "include",
+  "reason": "SAR ATR via MLLM with image retrieval-augmented generation (M4a/M4b), SAR-only input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR136",
+  "decision": "excl_i",
+  "reason": "LiDAR localization; 'Radar' only in the dataset name.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA209",
+  "decision": "excl_i",
+  "reason": "GPT-2 classifies UAV communication RF fingerprints (I/Q), not radar or intercepted radar signals.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA345",
+  "decision": "include",
+  "reason": "SAR vision-language foundation model (SARCLIP, SARCap) on SAR image-text pairs (M1/M2).",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA201",
+  "decision": "excl_i",
+  "reason": "UWB localization for parking with LLM planning; UWB ranging is not radar measurement into the LM.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR123",
+  "decision": "excl_ii",
+  "reason": "Vision/position paper for an aviation multimodal model; no implemented radar-language mechanism, and radar tracks are only one of many streams.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR279",
+  "decision": "excl_ii",
+  "reason": "Multimodal EO dataset for pretraining; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR310",
+  "decision": "excl_ii",
+  "reason": "Radar reflectivity tornado prediction with a hybrid DL model; LLMs only as future work.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA225",
+  "decision": "excl_i",
+  "reason": "BLOOM processes textual regulations for operator action graphs; no radar measurements as LM input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR404",
+  "decision": "excl_i",
+  "reason": "Student performance prediction; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR015",
+  "decision": "excl_ii",
+  "reason": "Multimodal forest monitoring foundation model and benchmark with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA357",
+  "decision": "include",
+  "reason": "YOLO SAR ship detections serialized into prompts for Qwen2-VL VQA without fine-tuning (M4a/M4b), SAR-only input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR099",
+  "decision": "excl_ii",
+  "reason": "Lightweight CNN for MSTAR SAR classification; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA352",
+  "decision": "include",
+  "reason": "SAR image-text dataset with SAR-RS-CLIP, CoCa and SAR-GPT models (M1/M2), SAR-only input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR261",
+  "decision": "excl_i",
+  "reason": "Wi-Fi fingerprint text embeddings for localization; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA198",
+  "decision": "include",
+  "reason": "SAR detections feed LLM multi-agent RAG reasoning (M4a); weather/advisory context is non-sensor auxiliary data, though its role is not fully clear.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA265",
+  "decision": "excl_ii",
+  "reason": "SAR-to-NDVI image translation with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR125",
+  "decision": "excl_ii",
+  "reason": "SAM/CROMA water segmentation on optical+SAR with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA049",
+  "decision": "excl_ii",
+  "reason": "Sentinel-1 SAR input, but compares U-Nets with an Earth-observation foundation model; there is no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR308",
+  "decision": "excl_i",
+  "reason": "Input is smartphone RGB video for ray-tracing 3D reconstruction. The VLM only assigns materials, and no radar measurement is ingested.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR046",
+  "decision": "excl_ii",
+  "reason": "Self-supervised ViT pre-training on optical and SAR imagery with no language backbone or text coupling.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA154",
+  "decision": "excl_i",
+  "reason": "Generates SAR imagery from geographic coordinates, so radar is not an input at inference. It also has no language backbone.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA331",
+  "decision": "include",
+  "reason": "Fine-tunes the Florence-2 VLM on Xethru radar spectrograms with prompt-based QA (M2), and the input is radar only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR447",
+  "decision": "excl_i",
+  "reason": "Text cyberbullying classification; 'radar' refers only to radar charts.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA112",
+  "decision": "excl_ii",
+  "reason": "SAR calving-front segmentation with ViT/foundation models; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA166",
+  "decision": "excl_i",
+  "reason": "mmWave channel modeling from camera images and channel soundings; no radar measurement input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR093",
+  "decision": "excl_ii",
+  "reason": "Survey of transformers in remote sensing.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA213",
+  "decision": "excl_ii",
+  "reason": "SAM-based SAR segmentation; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA068",
+  "decision": "excl_i",
+  "reason": "Model input is geostationary satellite radiance; ground radar precipitation is only the retrieval target.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA195",
+  "decision": "excl_ii",
+  "reason": "Self-supervised SAR ocean foundation model without a language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2052",
+  "decision": "excl_ii",
+  "reason": "EO foundation model with a segmentation/detection decoder for SAR icebergs; no language coupling.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR052",
+  "decision": "include",
+  "reason": "GPR radargrams are fed to the fine-tuned PaliGemma VLM, which generates distress descriptions (M2), with radar as the only input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR291",
+  "decision": "excl_ii",
+  "reason": "Pictorial review or position piece with no radar-ingesting language model.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR135",
+  "decision": "excl_ii",
+  "reason": "SAM-based multispectral+SAR segmentation; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA106",
+  "decision": "excl_i",
+  "reason": "Acronym collision: RADAR is a tabular-data LM benchmark.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR045",
+  "decision": "excl_ii",
+  "reason": "Survey and tutorial on multimodal foundation models for 6G SAGIN.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR050",
+  "decision": "excl_iv",
+  "reason": "Radar and camera image features are fused co-equally before the LLM-based semantic encoder at inference.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR407",
+  "decision": "excl_i",
+  "reason": "Astronomical imagery (radio and mm-wave astronomy) is not radar measurement; SAM, not an LM.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR043",
+  "decision": "excl_i",
+  "reason": "Acronym collision: RADAR is an adversarial-image dataset for VLMs.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR214",
+  "decision": "excl_ii",
+  "reason": "Conceptual multi-domain surveillance fusion; NLP is not coupled to radar representations through an alignment mechanism.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "S2017",
+  "decision": "excl_ii",
+  "reason": "Systematic review of deep learning for InSAR deformation.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR441",
+  "decision": "excl_i",
+  "reason": "Review of LiDAR and visual SLAM; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA055",
+  "decision": "excl_i",
+  "reason": "Acronym collision: RADAR is a chart-attribution benchmark.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR334",
+  "decision": "excl_ii",
+  "reason": "Fused optical+radar satellite embeddings are mapped to GDP by a neural net; no language backbone.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR312",
+  "decision": "excl_ii",
+  "reason": "Optical-SAR change detection distilled from a vision foundation model; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR274",
+  "decision": "excl_iv",
+  "reason": "Text-guided prompting over fused arbitrary combinations of MS/HS/LiDAR/SAR; non-radar streams are co-equal inputs.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR169",
+  "decision": "excl_i",
+  "reason": "CSI-based beam prediction with an LLM backbone; communication quantities only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR349",
+  "decision": "excl_iv",
+  "reason": "LLM is aligned to AlphaEarth embeddings that fuse multispectral, radar and text, so optical is co-equal at inference.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA128",
+  "decision": "excl_i",
+  "reason": "'Technology radar' name collision; NLP entity recognition.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA326",
+  "decision": "include",
+  "reason": "4D radar point clouds are fused with text features for language-conditioned 3D referring expression comprehension, radar only.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "S2058",
+  "decision": "excl_i",
+  "reason": "Title indicates LLM-based beamforming (communication optimisation) for ISAC; no abstract to show radar echoes as input.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR266",
+  "decision": "excl_iv",
+  "reason": "VLM benchmark over synchronized camera, LiDAR and radar inputs at inference.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR020",
+  "decision": "excl_i",
+  "reason": "Law and AI essay; 'under the radar' is figurative.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR189",
+  "decision": "excl_i",
+  "reason": "LLM code leaderboard; 'radar charts' only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2042",
+  "decision": "include",
+  "reason": "Benchmark that evaluates MLLMs on SAR imagery for VQA, grounding and captioning (M4b/M2), SAR-only input.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA149",
+  "decision": "excl_ii",
+  "reason": "YOLO+SAM2 SAR ship segmentation; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA004",
+  "decision": "include",
+  "reason": "A radar encoder aligned to SigLIP feeds a frozen VLM to generate captions (M2); camera serves only as a baseline.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA288",
+  "decision": "excl_i",
+  "reason": "'Policy Radar' name collision; text-mining tool.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA269",
+  "decision": "excl_ii",
+  "reason": "Micro-Doppler transformer borrows the NLP translation idea, but there is no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA186",
+  "decision": "excl_ii",
+  "reason": "SAR-to-optical translation plus SAM segmentation; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR245",
+  "decision": "include",
+  "reason": "Dataset benchmarks LLM/LVLM understanding and reasoning on modalities that include mmWave; unclear whether mmWave is evaluated alone or fused with RGB/IMU.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR138",
+  "decision": "excl_ii",
+  "reason": "Masked-autoencoder lunar foundation model; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA012",
+  "decision": "excl_ii",
+  "reason": "Magazine review of LLM-assisted ISAC resource allocation and beam prediction.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA238",
+  "decision": "excl_ii",
+  "reason": "Optical and SAR foundation models evaluated for change detection; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR316",
+  "decision": "excl_iv",
+  "reason": "BEV image fed to the VLM encodes LiDAR distance alongside radar Doppler; LiDAR contributes at inference.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA237",
+  "decision": "excl_ii",
+  "reason": "Latent-diffusion SAR image synthesis with spatial conditioning; no language or text-conditioned output.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR468",
+  "decision": "excl_i",
+  "reason": "Salinity-gradient power concept; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA180",
+  "decision": "excl_ii",
+  "reason": "Radar I/Q foundation model plus IMU odometry; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA084",
+  "decision": "excl_i",
+  "reason": "LLM serves as an optimisation operator for UAV deployment and power; no radar measurements are input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2082",
+  "decision": "excl_ii",
+  "reason": "U-Net SAR coastline segmentation; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA236",
+  "decision": "include",
+  "reason": "SAR ship features are aligned to text-embedding anchors from a language model (M1-like); the optical teacher is used only for training distillation.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR031",
+  "decision": "include",
+  "reason": "Multimodal EO CLIP (M1) including a radar modality with zero-shot text matching; each modality is plausibly input on its own.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR341",
+  "decision": "excl_ii",
+  "reason": "SAR+optical+AIS fusion stack with an anomaly head; no language backbone.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR009",
+  "decision": "excl_i",
+  "reason": "LLM standardizes heterogeneous IoT and UWB positioning data; no radar measurement.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR067",
+  "decision": "excl_i",
+  "reason": "Diffusion-based radio map estimation for communication networks.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR365",
+  "decision": "excl_ii",
+  "reason": "Multimodal channel and environment dataset with path-loss prediction; no language backbone.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA285",
+  "decision": "excl_ii",
+  "reason": "CNN-Transformer (FNet) radargram segmentation; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR205",
+  "decision": "excl_i",
+  "reason": "AI-text detection; RADAR is a baseline detector name.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR082",
+  "decision": "excl_i",
+  "reason": "LLM orchestration protocol over narrative accounts; no radar measurement is ingested.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA140",
+  "decision": "excl_ii",
+  "reason": "Radar gesture foundation model with federated learning; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA284",
+  "decision": "excl_ii",
+  "reason": "Lean neural networks for radar waveform design; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR204",
+  "decision": "excl_ii",
+  "reason": "Survey of transformers for autonomous driving.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR053",
+  "decision": "excl_ii",
+  "reason": "SAR is used in federated fusion without an LM; the LLM handles only resource management.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR467",
+  "decision": "excl_i",
+  "reason": "AGI essay; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA170",
+  "decision": "excl_iv",
+  "reason": "Optical-SAR fusion for VLM open-vocabulary segmentation; optical is co-equal at inference.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA082",
+  "decision": "excl_ii",
+  "reason": "Systematic review of Sentinel-1/2 crop mapping.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR443",
+  "decision": "excl_i",
+  "reason": "Defense concept fusing RF, acoustic and EO/IR with 1-bit LLMs; no radar measurement input shown.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR042",
+  "decision": "excl_i",
+  "reason": "Hyper-parameter optimisation overview; 'radar profiles' are charts.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR049",
+  "decision": "excl_i",
+  "reason": "VLM beam prediction from image, LiDAR and location text; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA253",
+  "decision": "excl_ii",
+  "reason": "Radar-camera 3D detection with DINOv2 features; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR398",
+  "decision": "excl_ii",
+  "reason": "Vehicle override control using radar/LiDAR/camera ML; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA132",
+  "decision": "excl_ii",
+  "reason": "Radar-camera tracking with Depth Anything; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR466",
+  "decision": "excl_i",
+  "reason": "AGI essay (duplicate of TR467); no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA223",
+  "decision": "excl_ii",
+  "reason": "UWB radar people counting with CNN/attention; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2060",
+  "decision": "excl_ii",
+  "reason": "Sentinel-1/2 masked-autoencoder/contrastive encoder with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR147",
+  "decision": "excl_i",
+  "reason": "Survey of specific emitter identification for IoT wireless devices; no radar measurements as model input (and it is a survey).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA119",
+  "decision": "include",
+  "reason": "Radar spectra embeddings are aligned to a VLM embedding space so spectra can be queried with free text (M1/M2), and the input is radar only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR267",
+  "decision": "excl_ii",
+  "reason": "Review of GeoAI and satellite remote sensing trends; no language-coupled model proposed.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA172",
+  "decision": "excl_iv",
+  "reason": "Open-vocabulary segmentation fuses optical and SAR imagery at inference, so the optical stream is co-equal.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR005",
+  "decision": "excl_i",
+  "reason": "VLM beam prediction uses camera, LiDAR and location; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR114",
+  "decision": "include",
+  "reason": "IoT signal embeddings, including mmWave sensing, are aligned with an FM text encoder for zero-shot classification (M1); it is unclear whether mmWave means radar point clouds and whether modalities are fused.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA023",
+  "decision": "excl_ii",
+  "reason": "Systematic survey of ISAC with LLMs.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA355",
+  "decision": "include",
+  "reason": "4D radar point clouds are fused with text features for language-driven 3D referring expression comprehension, with radar as the only sensor; how strong the language backbone is remains unclear.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR453",
+  "decision": "excl_i",
+  "reason": "Compute-substrate data format paper with no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR037",
+  "decision": "excl_ii",
+  "reason": "Survey of change detection methods.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR375",
+  "decision": "excl_ii",
+  "reason": "Systematic review of smart homes.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA291",
+  "decision": "excl_i",
+  "reason": "5G beam management from measurement reports and video traces; no radar input, and NLP is only an analogy.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR098",
+  "decision": "excl_i",
+  "reason": "Survey of MoE in wireless communication networks; communication-only, no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR339",
+  "decision": "excl_i",
+  "reason": "Code analysis tool where 'radar charts' are plots, not radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR233",
+  "decision": "excl_ii",
+  "reason": "Chapter on deep-learning radar signal processing with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR304",
+  "decision": "excl_ii",
+  "reason": "Review of multisensor geotechnical monitoring.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA317",
+  "decision": "include",
+  "reason": "SAR images are translated to optical-like images and captioned by a LoRA-tuned LLaVA (M2); SAR is the only sensing input.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR360",
+  "decision": "excl_i",
+  "reason": "Wireless channel foundation model; channel data rather than radar measurements, and no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR390",
+  "decision": "excl_ii",
+  "reason": "Roadside camera/LiDAR/radar fusion with unspecified foundation models and no clear language coupling of radar; it would also fail (iv) because of co-equal camera and LiDAR.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA062",
+  "decision": "excl_ii",
+  "reason": "SAM2-based SAR oil spill segmentation with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA066",
+  "decision": "excl_i",
+  "reason": "Acronym collision: RADAR names a multi-agent LLM topology method.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR322",
+  "decision": "excl_i",
+  "reason": "Acronym collision: RADAR is a research data infrastructure for climate metadata.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR355",
+  "decision": "excl_ii",
+  "reason": "Service robot with mmWave radar and voice interaction, but no described coupling of radar to a language backbone.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR127",
+  "decision": "excl_ii",
+  "reason": "Multimodal Earth-observation foundation model framework with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA276",
+  "decision": "excl_ii",
+  "reason": "Radar-optical gesture fusion with an attention mechanism; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA095",
+  "decision": "excl_i",
+  "reason": "Acronym collision: RADAR names an AI-generated image detector.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA070",
+  "decision": "excl_i",
+  "reason": "Acronym collision: RADAR names a fake news detector.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR109",
+  "decision": "excl_ii",
+  "reason": "Prospects/overview paper on remote sensing agents with no specific model.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR235",
+  "decision": "include",
+  "reason": "Evaluates the Describe Anything VLM captioning SAR images on their own (M4b), so the SAR evaluations are radar-only at inference.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "S2018",
+  "decision": "excl_ii",
+  "reason": "Distils DINOv3 visual features into a radar mesh model; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR250",
+  "decision": "excl_i",
+  "reason": "Weather classification from ordinary images, not radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR000",
+  "decision": "include",
+  "reason": "Remote sensing MLLM instruction-tuned on multi-sensor images including SAR, each processed as a single-sensor image input (M2).",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR353",
+  "decision": "excl_i",
+  "reason": "Governance AI where 'radar charts' are plots, not radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA348",
+  "decision": "include",
+  "reason": "Radar-derived posture outputs are serialized into prompts so LLMs generate sleep summaries (M4a), with FMCW radar as the only sensor.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2013",
+  "decision": "excl_ii",
+  "reason": "CNN-BiLSTM skeleton reconstruction from mmWave radar; NLP appears only in a baseline name.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR228",
+  "decision": "excl_ii",
+  "reason": "Survey of waveform recognition.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR213",
+  "decision": "excl_i",
+  "reason": "Philosophy of LLMs with no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR424",
+  "decision": "excl_i",
+  "reason": "Speech recognition with kernel methods; the model input is not radar.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA079",
+  "decision": "excl_i",
+  "reason": "Acronym collision: RADAR-HF is an EHR heart failure study.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR326",
+  "decision": "excl_ii",
+  "reason": "Review of satellite change detection.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA040",
+  "decision": "include",
+  "reason": "Radar-only 4D point-cloud tokens are projected into frozen LLM backbones (M2).",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR073",
+  "decision": "excl_i",
+  "reason": "Flood mapping from optical Landsat/Sentinel-2 imagery; SAR is only discussed.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR142",
+  "decision": "excl_iv",
+  "reason": "VLMs reason over weather images where radar reflectivity sits alongside non-radar instability and surface-observation maps at inference.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA155",
+  "decision": "excl_i",
+  "reason": "Generates SAR from geographic coordinates; radar is the output rather than the input, and there is no language backbone.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA350",
+  "decision": "include",
+  "reason": "HRRP echo tokens are fused with language-model text tokens of radar measurement status using an HRRP-text matching loss (M1/M2); the output is a classification, not language.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR417",
+  "decision": "excl_i",
+  "reason": "Chart parsing benchmark where 'radar charts' are plots.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA168",
+  "decision": "excl_ii",
+  "reason": "Research statement or vision paper for mmWave agents, not an evaluated framework.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "S2066",
+  "decision": "excl_i",
+  "reason": "Acronym collision: RADAR names a requirements ambiguity detector.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR166",
+  "decision": "excl_i",
+  "reason": "LLM beam prediction from communication CSI; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2039",
+  "decision": "excl_ii",
+  "reason": "Self-supervised DINO-based SAR foundation model with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2078",
+  "decision": "excl_ii",
+  "reason": "Optical+SAR water segmentation with vision foundation models and no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR265",
+  "decision": "excl_i",
+  "reason": "UAV beam prediction from mobility and visual data; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA294",
+  "decision": "excl_ii",
+  "reason": "Language-based (fuzzy) cost functions for adaptive radar; no LLM or text-encoder backbone processes radar data.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR101",
+  "decision": "excl_iv",
+  "reason": "UAV swarm system fuses vision, radar and depth as co-equal inputs at inference; its LLM coupling to radar is also unclear.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR388",
+  "decision": "excl_i",
+  "reason": "Education chapter where 'under the radar' is an idiom.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA351",
+  "decision": "include",
+  "reason": "Marine radar signal features are fed into a pre-trained language model fine-tuned with an adapter (M2); the output is binary detection rather than language.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR148",
+  "decision": "excl_i",
+  "reason": "Positional encoding for CSI wireless foundation models; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR179",
+  "decision": "excl_i",
+  "reason": "Radiology report NLP where 'radar charts' are plots.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA307",
+  "decision": "include",
+  "reason": "mmWave radar point clouds are serialized into text for off-the-shelf LLM question answering (M4a/M4b), with radar as the only input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR230",
+  "decision": "excl_ii",
+  "reason": "AlphaEarth embeddings with a Random Forest; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA083",
+  "decision": "excl_ii",
+  "reason": "Systematic review of Sentinel-based crop mapping.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA249",
+  "decision": "excl_i",
+  "reason": "Generates radar point clouds from camera input; radar is not the model input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR440",
+  "decision": "excl_ii",
+  "reason": "Multimodal industrial inspection dataset; no language-coupled radar model is described.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR357",
+  "decision": "excl_i",
+  "reason": "Survey of AI for D2D communication; communication-only.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA184",
+  "decision": "excl_ii",
+  "reason": "SAR-to-optical translation plus SAM segmentation; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR455",
+  "decision": "excl_ii",
+  "reason": "Review of landslide detection.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA254",
+  "decision": "excl_ii",
+  "reason": "Radar-camera 3D detection with DINOv2 features; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA306",
+  "decision": "include",
+  "reason": "Vision-language model parses time-frequency images of intercepted radar waveforms into grammar-based text (M2, EW input); it is unclear whether the decoder counts as a true language-model backbone.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR012",
+  "decision": "include",
+  "reason": "mmWave signals (among IoT modalities) aligned with an FM text encoder for zero-shot sensing (M1); unclear whether mmWave is evaluated as a standalone stream.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR106",
+  "decision": "excl_ii",
+  "reason": "Contrastive modulation classification on radar/comm signals with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2050",
+  "decision": "excl_ii",
+  "reason": "DINOv3 vision features for SAR change detection; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR118",
+  "decision": "excl_i",
+  "reason": "RADAR is an acronym for an MLLM inference method on optical remote-sensing VQA; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA321",
+  "decision": "include",
+  "reason": "InSAR persistent-scatterer time series encoded and fed into a LLaVA-Vicuna LLM for VQA (M2).",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR437",
+  "decision": "excl_ii",
+  "reason": "Camera/LiDAR/radar fusion for detection with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR079",
+  "decision": "excl_i",
+  "reason": "Radar charts are visualizations; no radar measurement input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR186",
+  "decision": "excl_iv",
+  "reason": "LLM framework fuses camera, LiDAR, radar and GPS as co-equal inference inputs.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR338",
+  "decision": "excl_ii",
+  "reason": "Review of water-detection methods; no proposed language-coupled model.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR150",
+  "decision": "excl_ii",
+  "reason": "Multi-modal RS vision foundation model (optical/SAR/MS) without a language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA210",
+  "decision": "excl_i",
+  "reason": "GPT-2 beam prediction from communication CSI; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR275",
+  "decision": "excl_i",
+  "reason": "RADAR is an acronym for a robot-generalization VLM framework; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA061",
+  "decision": "excl_ii",
+  "reason": "SAM2-based SAR oil-spill segmentation with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR219",
+  "decision": "excl_i",
+  "reason": "RADAR names an AI-text detector; no radar data.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA064",
+  "decision": "excl_i",
+  "reason": "RADAR is a transferability-metric acronym; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR371",
+  "decision": "excl_i",
+  "reason": "BDI agent formalism; radar mentioned only rhetorically, not as input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR202",
+  "decision": "excl_i",
+  "reason": "GPT-2 localization from 5G communication channel fingerprints; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA099",
+  "decision": "excl_i",
+  "reason": "Prompt-to-structure LLM for mmWave acoustic resonator design; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR023",
+  "decision": "include",
+  "reason": "IoT-language contrastive alignment covering mmWave with text embeddings (M1); results reported per modality, but whether mmWave-only inference is evaluated is unclear.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA192",
+  "decision": "excl_ii",
+  "reason": "SAR-optical alignment dataset for vision tasks; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR296",
+  "decision": "excl_iv",
+  "reason": "Tunnel LLMs combine rock images, drilling and geological-radar data at inference, so non-radar streams are co-equal inputs.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "S2038",
+  "decision": "include",
+  "reason": "Frozen SAR encoder aligned with frozen CLIP text encoder for zero-shot SAR classification (M1).",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR237",
+  "decision": "include",
+  "reason": "Visual-prompting MLLM handles SAR imagery among its single-source inputs (M2); SAR-only inference is plausible but not stated explicitly.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA105",
+  "decision": "excl_i",
+  "reason": "Contrastive model of communication channel coefficients and camera imagery; no radar measurements, no language.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA185",
+  "decision": "excl_ii",
+  "reason": "Radar spectral point-cloud perception with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR340",
+  "decision": "excl_ii",
+  "reason": "SAR/optical/AIS fusion stack with geospatial backbones; no language backbone described.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "S2004",
+  "decision": "excl_ii",
+  "reason": "LoRA-adapted DINOv3 for SAR detection; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR215",
+  "decision": "excl_ii",
+  "reason": "LLM processes social-media text only; D-InSAR deformation is not coupled to a language model.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA315",
+  "decision": "include",
+  "reason": "4D radar encoder aligned to SigLIP and decoded through a frozen VLM to generate captions (M2), radar-only input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR226",
+  "decision": "excl_i",
+  "reason": "Survey of AI for multicast/broadcast communications; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA120",
+  "decision": "excl_ii",
+  "reason": "ViT flood classification on SAR with no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR195",
+  "decision": "excl_i",
+  "reason": "LLM attack-graph generation from cyber threat text; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA147",
+  "decision": "excl_ii",
+  "reason": "FPGA accelerator for a SAR ATR vision foundation model; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR071",
+  "decision": "excl_i",
+  "reason": "LLM data standardization for UWB/IoT positioning sensors; no radar measurements.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA296",
+  "decision": "excl_iv",
+  "reason": "VLM camera-radar fusion where the optical pipeline is a co-equal inference input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA136",
+  "decision": "include",
+  "reason": "Text-to-image diffusion model with a fine-tuned text encoder trained on SAR data for text-conditioned SAR synthesis; radar data enters only in training and conditioning, so (i) is unclear.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR212",
+  "decision": "excl_i",
+  "reason": "Philosophical analysis of LLMs; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA047",
+  "decision": "excl_i",
+  "reason": "RADAR is an LLM-as-judge diagnostic acronym; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA226",
+  "decision": "excl_iv",
+  "reason": "Optical and SAR imagery fused at inference, with Phi-3 explanations; optical is a co-equal stream.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA050",
+  "decision": "excl_ii",
+  "reason": "U-Net vs EO foundation model on Sentinel-1 SAR; no language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR048",
+  "decision": "excl_iv",
+  "reason": "Driving VLM maps camera, LiDAR and radar into a shared space; camera/LiDAR are co-equal inference inputs.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR241",
+  "decision": "excl_i",
+  "reason": "Radar plots are visualizations of Twitter NLP; no radar data.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR232",
+  "decision": "include",
+  "reason": "GPR imaging with DL classification and an LLM-RAG for contextual guidance, plausibly fed by radar outputs (M4a); the coupling of the LLM to radar results is unclear.",
+  "confidence": "low"
+ },
+ {
+  "rid": "OA063",
+  "decision": "excl_i",
+  "reason": "RADAR is a transferability-metric acronym; no radar input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2073",
+  "decision": "excl_ii",
+  "reason": "LLM refines diary labels for weak supervision only; the radar classifier has no language backbone.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR284",
+  "decision": "include",
+  "reason": "CLIP-based visual grounding with natural-language queries on SAR or optical images (M1); SAR images are grounded alone, though it is a cross-domain model.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR287",
+  "decision": "excl_ii",
+  "reason": "Multisensor EO foundation model (JEPA) without a language backbone.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA228",
+  "decision": "excl_ii",
+  "reason": "Magazine overview of NLP for radar; review/position paper.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA126",
+  "decision": "excl_i",
+  "reason": "RL antenna-pattern selection for communications; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR221",
+  "decision": "excl_ii",
+  "reason": "Complex-valued NN software package; no language backbone coupled to radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2015",
+  "decision": "include",
+  "reason": "Jamming time-frequency images matched with text prompts via a frozen vision-language foundation model (M1).",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA060",
+  "decision": "excl_iv",
+  "reason": "Agentic LLM orchestrating camera, radar, LiDAR and GPS models; non-radar streams are co-equal inputs.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR076",
+  "decision": "include",
+  "reason": "VLM prompt-learning framework evaluated on SAR imagery among other domains (M1/M2); radar-specific detail is limited.",
+  "confidence": "low"
+ },
+ {
+  "rid": "TR206",
+  "decision": "excl_i",
+  "reason": "LLM mapping of CVEs to threat matrix; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA092",
+  "decision": "excl_i",
+  "reason": "RADAR acronym for radiology report generation; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA246",
+  "decision": "include",
+  "reason": "MLLM trained to assess weather-radar reflectivity forecast fields and generate reports (M2); the inputs are radar-derived maps, though forecast frames are model outputs.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA071",
+  "decision": "excl_i",
+  "reason": "RADAR acronym for a fake-news detector; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR070",
+  "decision": "excl_ii",
+  "reason": "SAR segmentation and media NLP are separate; no radar-language coupling.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR086",
+  "decision": "excl_ii",
+  "reason": "Magazine challenges/opportunities article on IoDT ISAC; no proposed model.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA088",
+  "decision": "excl_ii",
+  "reason": "Review of optical/radar/LiDAR fusion.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA038",
+  "decision": "excl_i",
+  "reason": "Edge-LLM channel prediction for RIS-ISAC communications using RSRP; no radar echoes as input.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA219",
+  "decision": "excl_ii",
+  "reason": "Tutorial on using an LLM to write PSInSAR code; the LLM does not ingest radar data.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR161",
+  "decision": "excl_i",
+  "reason": "Benchmark for communication channel foundation models; no radar measurements.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR238",
+  "decision": "excl_i",
+  "reason": "Transformer on aviation incident text; radar data mentioned only as background.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR016",
+  "decision": "excl_i",
+  "reason": "Evaluation of AI-text detectors (RADAR is a detector name); no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA059",
+  "decision": "excl_iv",
+  "reason": "Agentic LLM orchestrating camera, radar, LiDAR and GPS models; non-radar streams are co-equal inputs.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "OA096",
+  "decision": "excl_i",
+  "reason": "LLM-aided user association/beamforming optimization for ISAC; no radar measurements processed.",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR190",
+  "decision": "excl_i",
+  "reason": "LLM attack-graph generation from cyber threat text; no radar.",
+  "confidence": "high"
+ },
+ {
+  "rid": "S2009",
+  "decision": "include",
+  "reason": "IFGCLIP contrastively aligns InSAR interferograms with text for retrieval and zero-shot classification (M1).",
+  "confidence": "high"
+ },
+ {
+  "rid": "OA074",
+  "decision": "excl_ii",
+  "reason": "Abstract is empty, but the title names gradient boosting and tabular foundation models on Sentinel-1/2 and climate data, so there is no language backbone.",
+  "confidence": "medium"
+ },
+ {
+  "rid": "TR131",
+  "decision": "excl_i",
+  "reason": "(i) LLM bias-analysis platform; no radar input (assessed by the authors; omitted by the second assessor)",
+  "confidence": "high"
+ },
+ {
+  "rid": "TR289",
+  "decision": "excl_ii",
+  "reason": "(ii) pictorial review; proposes no mechanism (assessed by the authors; omitted by the second assessor)",
+  "confidence": "high"
+ }
+]

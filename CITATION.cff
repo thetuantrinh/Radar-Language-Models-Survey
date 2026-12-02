@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this record or code, please cite it as below."
+title: "Radar Sensing and Measurement in the Era of Language Models: A Systematic Mapping Review of Aperture Bounds, Uncertainty Quantification, and Embedded Deployment: study-level record and code"
+type: dataset
+version: v2.0-r2
+date-released: 2026-12-02
+license: MIT
+repository-code: "https://github.com/thetuantrinh/Radar-Language-Models-Survey"
+authors:
+  - family-names: "Trinh"
+    given-names: "The Tuan"
+  - family-names: "Tan"
+    given-names: "Phan Xuan"
+  - family-names: "Dang"
+    given-names: "Khoa Nguyen"
+  - family-names: "Nguyen"
+    given-names: "Xuanque"
+  - family-names: "Le"
+    given-names: "Minhhuy"
+keywords:
+  - radar
+  - language models
+  - systematic mapping review
+  - measurement uncertainty
+  - PRISMA

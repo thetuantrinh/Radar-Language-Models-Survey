@@ -1,0 +1,3678 @@
+{
+ "selftest": [
+  "m1SelfTest",
+  "",
+  "SELFTEST 0 rc 0 mismatching outputs 0 of 64",
+  "SELFTEST PASS (1 vectors, int8 encoder vs PC simulator)",
+  "Done"
+ ],
+ "status0": [
+  "mmwDemo:/>m1Status",
+  "",
+  "M1 radar-text matcher: encoder m1_encoder (int8, input 6x20x40, 1031168 MACs, 64-dim embedding), 10 labels, logit scale 17.94, INA228 rails found 0 of 3",
+  "Config      : on, window 20 frames, hop 2, noise gate 10.0 dB, print 0, range bin 7",
+  "Counters    : windows 539, inferences 539, skipped (busy) 0, gaps 0, errors 0",
+  "Memory      : arena 8992 B, scratch 1152 B, window buffers 49608 B, bank 8996 B",
+  "Last        : frame 1095 -> no-ges cos 0.688 p 0.979, gate 962 quant 488 net 22389 match 87 us (max total 24068)",
+  "Done"
+ ],
+ "latency_pipeline": [
+  "mmwDemo:/>latency",
+  "",
+  "LATENCY stage                            n       min      mean       max      last (us)",
+  "LATENCY -- radar chain, per frame (all RX)",
+  "LATENCY ADC -> HWA M0 (EDMA)          1206       607       609       611       608",
+  "LATENCY range FFT (HWA)               1206       396       397       404       396",
+  "LATENCY clutter removal               1206      3238      3239      3323      3293",
+  "LATENCY Doppler FFT + |.| (HWA)       1206       259       263       268       259",
+  "LATENCY HWA M2/M3 -> RAM              1206       608       610       612       611",
+  "LATENCY antenna sum                   1206      1405      1406      1463      1423",
+  "LATENCY column + bin pick             1206        16        16        17        17",
+  "LATENCY FRAME TOTAL                   1206      6912      6914      7079      6995",
+  "LATENCY   of which HWA busy           1206       522       526       530       522",
+  "LATENCY frame ISR -> processing       1205         5         6         8         6",
+  "LATENCY -- M1 matcher, per window",
+  "LATENCY window -> task start           603        10        10        13        13",
+  "LATENCY noise gate + scale             603       880       990      1182      1040",
+  "LATENCY quantize                       603       487       487       509       509",
+  "LATENCY ENCODER (int8 network)         603     22271     22272     22359     22359",
+  "LATENCY gate..match total              603     23730     23841     24033     24000",
+  "LATENCY last chirp -> match            603     31783     31895     32265     32265",
+  "LATENCY -- M1 matcher, label bank",
+  "LATENCY cosine match (bank)            603        86        86        87        87",
+  "LATENCY (unused)                         0         -         -         -         -",
+  "Done"
+ ],
+ "status_pipeline": [
+  [
+   "mmwDemo:/>m1Status",
+   "",
+   "M1 radar-text matcher: encoder m1_encoder (int8, input 6x20x40, 1031168 MACs, 64-dim embedding), 10 labels, logit scale 17.94, INA228 rails found 0 of 3",
+   "Config      : on, window 20 frames, hop 2, noise gate 10.0 dB, print 0, range bin 7",
+   "Counters    : windows 541, inferences 541, skipped (busy) 0, gaps 0, errors 0",
+   "Memory      : arena 8992 B, scratch 1152 B, window buffers 49608 B, bank 8996 B",
+   "Last        : frame 1099 -> no-ges cos 0.688 p 0.979, gate 1010 quant 488 net 22272 match 86 us (max total 24068)",
+   "Done"
+  ],
+  [
+   "mmwDemo:/>m1Status",
+   "",
+   "M1 radar-text matcher: encoder m1_encoder (int8, input 6x20x40, 1031168 MACs, 64-dim embedding), 10 labels, logit scale 17.94, INA228 rails found 0 of 3",
+   "Config      : on, window 20 frames, hop 2, noise gate 10.0 dB, print 0, range bin 7",
+   "Counters    : windows 1143, inferences 1143, skipped (busy) 0, gaps 0, errors 0",
+   "Memory      : arena 8992 B, scratch 1152 B, window buffers 49608 B, bank 8996 B",
+   "Last        : frame 2303 -> no-ges cos 0.688 p 0.979, gate 1040 quant 509 net 22359 match 87 us (max total 24068)",
+   "Done"
+  ],
+  60.027199029922485
+ ],
+ "bench_radar_on": [
+  {
+   "gate": 1000,
+   "quant": 488,
+   "net": 22319,
+   "match": 87,
+   "total": 23894,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1032,
+   "quant": 487,
+   "net": 22311,
+   "match": 87,
+   "total": 23917,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 978,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23822,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 993,
+   "quant": 487,
+   "net": 22296,
+   "match": 87,
+   "total": 23863,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1017,
+   "quant": 487,
+   "net": 22333,
+   "match": 87,
+   "total": 23924,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1024,
+   "quant": 486,
+   "net": 22284,
+   "match": 86,
+   "total": 23880,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1030,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23874,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 976,
+   "quant": 488,
+   "net": 22313,
+   "match": 87,
+   "total": 23864,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 957,
+   "quant": 486,
+   "net": 22322,
+   "match": 87,
+   "total": 23852,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1110,
+   "quant": 488,
+   "net": 22270,
+   "match": 87,
+   "total": 23955,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1035,
+   "quant": 487,
+   "net": 22296,
+   "match": 87,
+   "total": 23905,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22332,
+   "match": 86,
+   "total": 23854,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 990,
+   "quant": 488,
+   "net": 22283,
+   "match": 87,
+   "total": 23848,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 996,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23840,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1063,
+   "quant": 488,
+   "net": 22310,
+   "match": 87,
+   "total": 23948,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 970,
+   "quant": 488,
+   "net": 22324,
+   "match": 86,
+   "total": 23868,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 960,
+   "quant": 488,
+   "net": 22270,
+   "match": 86,
+   "total": 23804,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 960,
+   "quant": 487,
+   "net": 22296,
+   "match": 87,
+   "total": 23830,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 970,
+   "quant": 487,
+   "net": 22333,
+   "match": 87,
+   "total": 23877,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 975,
+   "quant": 487,
+   "net": 22281,
+   "match": 86,
+   "total": 23829,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 981,
+   "quant": 487,
+   "net": 22269,
+   "match": 87,
+   "total": 23824,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1013,
+   "quant": 487,
+   "net": 22314,
+   "match": 86,
+   "total": 23900,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 960,
+   "quant": 487,
+   "net": 22323,
+   "match": 86,
+   "total": 23856,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 926,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23770,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 944,
+   "quant": 487,
+   "net": 22295,
+   "match": 88,
+   "total": 23814,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1096,
+   "quant": 487,
+   "net": 22333,
+   "match": 87,
+   "total": 24003,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 932,
+   "quant": 488,
+   "net": 22283,
+   "match": 87,
+   "total": 23790,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 938,
+   "quant": 487,
+   "net": 22270,
+   "match": 86,
+   "total": 23781,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 979,
+   "quant": 486,
+   "net": 22314,
+   "match": 87,
+   "total": 23866,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1060,
+   "quant": 488,
+   "net": 22320,
+   "match": 87,
+   "total": 23955,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 995,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23839,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 938,
+   "quant": 487,
+   "net": 22295,
+   "match": 88,
+   "total": 23808,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1042,
+   "quant": 486,
+   "net": 22334,
+   "match": 87,
+   "total": 23949,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 938,
+   "quant": 488,
+   "net": 22284,
+   "match": 87,
+   "total": 23797,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 945,
+   "quant": 486,
+   "net": 22270,
+   "match": 87,
+   "total": 23788,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1035,
+   "quant": 486,
+   "net": 22314,
+   "match": 86,
+   "total": 23921,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1111,
+   "quant": 487,
+   "net": 22322,
+   "match": 87,
+   "total": 24007,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1030,
+   "quant": 488,
+   "net": 22270,
+   "match": 86,
+   "total": 23874,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1030,
+   "quant": 486,
+   "net": 22296,
+   "match": 87,
+   "total": 23899,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1005,
+   "quant": 487,
+   "net": 22330,
+   "match": 87,
+   "total": 23909,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1008,
+   "quant": 487,
+   "net": 22286,
+   "match": 87,
+   "total": 23868,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1014,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23858,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 968,
+   "quant": 487,
+   "net": 22310,
+   "match": 87,
+   "total": 23852,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 998,
+   "quant": 486,
+   "net": 22325,
+   "match": 88,
+   "total": 23897,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1018,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23862,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1018,
+   "quant": 487,
+   "net": 22295,
+   "match": 87,
+   "total": 23887,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 998,
+   "quant": 488,
+   "net": 22330,
+   "match": 87,
+   "total": 23903,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 905,
+   "quant": 487,
+   "net": 22285,
+   "match": 86,
+   "total": 23763,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 911,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23755,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 958,
+   "quant": 487,
+   "net": 22313,
+   "match": 86,
+   "total": 23844,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1061,
+   "quant": 488,
+   "net": 22324,
+   "match": 86,
+   "total": 23959,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1011,
+   "quant": 488,
+   "net": 22270,
+   "match": 86,
+   "total": 23855,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1012,
+   "quant": 487,
+   "net": 22295,
+   "match": 87,
+   "total": 23881,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 987,
+   "quant": 487,
+   "net": 22330,
+   "match": 87,
+   "total": 23891,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 935,
+   "quant": 487,
+   "net": 22284,
+   "match": 87,
+   "total": 23793,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 940,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23784,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 957,
+   "quant": 486,
+   "net": 22312,
+   "match": 87,
+   "total": 23842,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 915,
+   "quant": 487,
+   "net": 22321,
+   "match": 86,
+   "total": 23809,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1007,
+   "quant": 488,
+   "net": 22270,
+   "match": 86,
+   "total": 23851,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 998,
+   "quant": 486,
+   "net": 22297,
+   "match": 86,
+   "total": 23867,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1020,
+   "quant": 488,
+   "net": 22332,
+   "match": 87,
+   "total": 23927,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 972,
+   "quant": 487,
+   "net": 22285,
+   "match": 86,
+   "total": 23830,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 977,
+   "quant": 487,
+   "net": 22271,
+   "match": 86,
+   "total": 23821,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1053,
+   "quant": 487,
+   "net": 22310,
+   "match": 87,
+   "total": 23937,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 972,
+   "quant": 487,
+   "net": 22322,
+   "match": 87,
+   "total": 23868,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 940,
+   "quant": 488,
+   "net": 22270,
+   "match": 87,
+   "total": 23785,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 941,
+   "quant": 486,
+   "net": 22296,
+   "match": 87,
+   "total": 23810,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1004,
+   "quant": 486,
+   "net": 22332,
+   "match": 87,
+   "total": 23909,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 986,
+   "quant": 487,
+   "net": 22285,
+   "match": 86,
+   "total": 23844,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 992,
+   "quant": 487,
+   "net": 22270,
+   "match": 86,
+   "total": 23835,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1014,
+   "quant": 487,
+   "net": 22313,
+   "match": 86,
+   "total": 23900,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 997,
+   "quant": 488,
+   "net": 22323,
+   "match": 87,
+   "total": 23895,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 920,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23764,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 965,
+   "quant": 487,
+   "net": 22295,
+   "match": 88,
+   "total": 23835,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1095,
+   "quant": 487,
+   "net": 22331,
+   "match": 87,
+   "total": 24000,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 998,
+   "quant": 488,
+   "net": 22282,
+   "match": 86,
+   "total": 23854,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1004,
+   "quant": 487,
+   "net": 22271,
+   "match": 86,
+   "total": 23848,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 952,
+   "quant": 487,
+   "net": 22313,
+   "match": 86,
+   "total": 23838,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 975,
+   "quant": 488,
+   "net": 22324,
+   "match": 87,
+   "total": 23874,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1023,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23867,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1023,
+   "quant": 487,
+   "net": 22295,
+   "match": 87,
+   "total": 23892,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 985,
+   "quant": 488,
+   "net": 22331,
+   "match": 86,
+   "total": 23890,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 982,
+   "quant": 488,
+   "net": 22286,
+   "match": 87,
+   "total": 23843,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 988,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23832,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1045,
+   "quant": 487,
+   "net": 22311,
+   "match": 87,
+   "total": 23930,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 986,
+   "quant": 488,
+   "net": 22324,
+   "match": 87,
+   "total": 23885,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 971,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23815,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 971,
+   "quant": 486,
+   "net": 22296,
+   "match": 87,
+   "total": 23840,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 900,
+   "quant": 487,
+   "net": 22332,
+   "match": 87,
+   "total": 23806,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 956,
+   "quant": 487,
+   "net": 22284,
+   "match": 87,
+   "total": 23814,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 961,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23805,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1003,
+   "quant": 486,
+   "net": 22313,
+   "match": 88,
+   "total": 23890,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1021,
+   "quant": 487,
+   "net": 22323,
+   "match": 87,
+   "total": 23918,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1021,
+   "quant": 488,
+   "net": 22270,
+   "match": 86,
+   "total": 23865,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1025,
+   "quant": 486,
+   "net": 22296,
+   "match": 87,
+   "total": 23894,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 967,
+   "quant": 488,
+   "net": 22332,
+   "match": 87,
+   "total": 23874,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 954,
+   "quant": 488,
+   "net": 22282,
+   "match": 87,
+   "total": 23811,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 960,
+   "quant": 487,
+   "net": 22271,
+   "match": 86,
+   "total": 23804,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 978,
+   "quant": 487,
+   "net": 22313,
+   "match": 87,
+   "total": 23865,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22321,
+   "match": 87,
+   "total": 23844,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 956,
+   "quant": 488,
+   "net": 22270,
+   "match": 86,
+   "total": 23800,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 945,
+   "quant": 487,
+   "net": 22295,
+   "match": 87,
+   "total": 23814,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 957,
+   "quant": 487,
+   "net": 22331,
+   "match": 87,
+   "total": 23862,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 980,
+   "quant": 487,
+   "net": 22282,
+   "match": 87,
+   "total": 23836,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 985,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23829,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 877,
+   "quant": 487,
+   "net": 22314,
+   "match": 86,
+   "total": 23764,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1003,
+   "quant": 488,
+   "net": 22321,
+   "match": 86,
+   "total": 23898,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 933,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23777,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 933,
+   "quant": 487,
+   "net": 22296,
+   "match": 86,
+   "total": 23802,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22332,
+   "match": 86,
+   "total": 23852,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 957,
+   "quant": 488,
+   "net": 22284,
+   "match": 86,
+   "total": 23815,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 964,
+   "quant": 486,
+   "net": 22271,
+   "match": 86,
+   "total": 23807,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 989,
+   "quant": 488,
+   "net": 22311,
+   "match": 87,
+   "total": 23875,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 952,
+   "quant": 488,
+   "net": 22320,
+   "match": 87,
+   "total": 23847,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1001,
+   "quant": 488,
+   "net": 22270,
+   "match": 87,
+   "total": 23846,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1001,
+   "quant": 486,
+   "net": 22296,
+   "match": 86,
+   "total": 23869,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 980,
+   "quant": 488,
+   "net": 22330,
+   "match": 87,
+   "total": 23885,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 986,
+   "quant": 486,
+   "net": 22286,
+   "match": 87,
+   "total": 23845,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 988,
+   "quant": 486,
+   "net": 22271,
+   "match": 86,
+   "total": 23831,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1110,
+   "quant": 487,
+   "net": 22303,
+   "match": 87,
+   "total": 23987,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 979,
+   "quant": 487,
+   "net": 22329,
+   "match": 87,
+   "total": 23882,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 986,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23830,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 986,
+   "quant": 486,
+   "net": 22293,
+   "match": 86,
+   "total": 23851,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 917,
+   "quant": 487,
+   "net": 22329,
+   "match": 87,
+   "total": 23820,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 954,
+   "quant": 488,
+   "net": 22291,
+   "match": 87,
+   "total": 23820,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 953,
+   "quant": 488,
+   "net": 22270,
+   "match": 87,
+   "total": 23798,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 964,
+   "quant": 487,
+   "net": 22298,
+   "match": 86,
+   "total": 23835,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1068,
+   "quant": 488,
+   "net": 22332,
+   "match": 86,
+   "total": 23974,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1018,
+   "quant": 487,
+   "net": 22279,
+   "match": 87,
+   "total": 23871,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1024,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23868,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1061,
+   "quant": 486,
+   "net": 22314,
+   "match": 87,
+   "total": 23948,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1047,
+   "quant": 487,
+   "net": 22322,
+   "match": 87,
+   "total": 23943,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1023,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23867,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1024,
+   "quant": 487,
+   "net": 22295,
+   "match": 86,
+   "total": 23892,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1027,
+   "quant": 488,
+   "net": 22331,
+   "match": 86,
+   "total": 23932,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 944,
+   "quant": 486,
+   "net": 22290,
+   "match": 86,
+   "total": 23806,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 946,
+   "quant": 487,
+   "net": 22271,
+   "match": 86,
+   "total": 23790,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 997,
+   "quant": 488,
+   "net": 22298,
+   "match": 87,
+   "total": 23870,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1017,
+   "quant": 486,
+   "net": 22333,
+   "match": 88,
+   "total": 23924,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1027,
+   "quant": 488,
+   "net": 22277,
+   "match": 87,
+   "total": 23879,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1027,
+   "quant": 493,
+   "net": 22270,
+   "match": 87,
+   "total": 23877,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 986,
+   "quant": 488,
+   "net": 22315,
+   "match": 87,
+   "total": 23876,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1001,
+   "quant": 487,
+   "net": 22319,
+   "match": 87,
+   "total": 23894,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 937,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23781,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 936,
+   "quant": 487,
+   "net": 22295,
+   "match": 87,
+   "total": 23805,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 921,
+   "quant": 486,
+   "net": 22334,
+   "match": 87,
+   "total": 23828,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 913,
+   "quant": 488,
+   "net": 22282,
+   "match": 86,
+   "total": 23769,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 920,
+   "quant": 486,
+   "net": 22270,
+   "match": 87,
+   "total": 23763,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 927,
+   "quant": 486,
+   "net": 22314,
+   "match": 87,
+   "total": 23814,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1020,
+   "quant": 487,
+   "net": 22322,
+   "match": 87,
+   "total": 23916,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1021,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23865,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1021,
+   "quant": 488,
+   "net": 22294,
+   "match": 86,
+   "total": 23889,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1030,
+   "quant": 487,
+   "net": 22331,
+   "match": 86,
+   "total": 23934,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1046,
+   "quant": 486,
+   "net": 22287,
+   "match": 86,
+   "total": 23905,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1048,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23892,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1091,
+   "quant": 487,
+   "net": 22299,
+   "match": 86,
+   "total": 23963,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 997,
+   "quant": 487,
+   "net": 22334,
+   "match": 87,
+   "total": 23905,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1073,
+   "quant": 486,
+   "net": 22279,
+   "match": 87,
+   "total": 23925,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1078,
+   "quant": 488,
+   "net": 22270,
+   "match": 86,
+   "total": 23922,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1026,
+   "quant": 487,
+   "net": 22313,
+   "match": 88,
+   "total": 23914,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 990,
+   "quant": 488,
+   "net": 22321,
+   "match": 87,
+   "total": 23886,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 952,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23796,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 998,
+   "quant": 486,
+   "net": 22296,
+   "match": 87,
+   "total": 23867,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1024,
+   "quant": 488,
+   "net": 22333,
+   "match": 86,
+   "total": 23931,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 971,
+   "quant": 487,
+   "net": 22282,
+   "match": 87,
+   "total": 23827,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 977,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23821,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1023,
+   "quant": 488,
+   "net": 22310,
+   "match": 86,
+   "total": 23907,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 932,
+   "quant": 486,
+   "net": 22323,
+   "match": 88,
+   "total": 23829,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 916,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23760,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 915,
+   "quant": 487,
+   "net": 22296,
+   "match": 86,
+   "total": 23784,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 965,
+   "quant": 487,
+   "net": 22329,
+   "match": 87,
+   "total": 23868,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1060,
+   "quant": 488,
+   "net": 22285,
+   "match": 87,
+   "total": 23920,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1066,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23910,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1074,
+   "quant": 486,
+   "net": 22309,
+   "match": 86,
+   "total": 23955,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1014,
+   "quant": 486,
+   "net": 22327,
+   "match": 87,
+   "total": 23914,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 985,
+   "quant": 486,
+   "net": 22270,
+   "match": 87,
+   "total": 23828,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 984,
+   "quant": 488,
+   "net": 22294,
+   "match": 87,
+   "total": 23853,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 992,
+   "quant": 488,
+   "net": 22330,
+   "match": 87,
+   "total": 23897,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 999,
+   "quant": 486,
+   "net": 22284,
+   "match": 88,
+   "total": 23857,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1001,
+   "quant": 487,
+   "net": 22271,
+   "match": 86,
+   "total": 23845,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 934,
+   "quant": 488,
+   "net": 22305,
+   "match": 87,
+   "total": 23814,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1011,
+   "quant": 487,
+   "net": 22332,
+   "match": 87,
+   "total": 23917,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1028,
+   "quant": 488,
+   "net": 22270,
+   "match": 87,
+   "total": 23873,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1028,
+   "quant": 488,
+   "net": 22291,
+   "match": 87,
+   "total": 23894,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 984,
+   "quant": 487,
+   "net": 22328,
+   "match": 87,
+   "total": 23886,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1021,
+   "quant": 487,
+   "net": 22294,
+   "match": 87,
+   "total": 23889,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 994,
+   "quant": 487,
+   "net": 22271,
+   "match": 86,
+   "total": 23838,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1100,
+   "quant": 488,
+   "net": 22296,
+   "match": 87,
+   "total": 23971,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 961,
+   "quant": 487,
+   "net": 22333,
+   "match": 87,
+   "total": 23868,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1032,
+   "quant": 488,
+   "net": 22280,
+   "match": 86,
+   "total": 23886,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1038,
+   "quant": 487,
+   "net": 22271,
+   "match": 86,
+   "total": 23882,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1012,
+   "quant": 488,
+   "net": 22311,
+   "match": 87,
+   "total": 23898,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 999,
+   "quant": 487,
+   "net": 22325,
+   "match": 87,
+   "total": 23898,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 968,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23812,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 968,
+   "quant": 486,
+   "net": 22297,
+   "match": 86,
+   "total": 23837,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1016,
+   "quant": 488,
+   "net": 22331,
+   "match": 87,
+   "total": 23922,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1047,
+   "quant": 486,
+   "net": 22288,
+   "match": 87,
+   "total": 23908,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 1050,
+   "quant": 486,
+   "net": 22271,
+   "match": 87,
+   "total": 23894,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 964,
+   "quant": 487,
+   "net": 22304,
+   "match": 87,
+   "total": 23842,
+   "sensor": 1,
+   "raw": 1
+  },
+  {
+   "gate": 990,
+   "quant": 487,
+   "net": 22330,
+   "match": 87,
+   "total": 23894,
+   "sensor": 1,
+   "raw": 1
+  }
+ ],
+ "bench_radar_off": [
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22269,
+   "match": 88,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22270,
+   "match": 86,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22271,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22269,
+   "match": 87,
+   "total": 23790,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22271,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 488,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22271,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 488,
+   "net": 22270,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22271,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22270,
+   "match": 86,
+   "total": 23790,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22269,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22270,
+   "match": 86,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 88,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 488,
+   "net": 22270,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22269,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22271,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22270,
+   "match": 86,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 88,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22271,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 488,
+   "net": 22270,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22269,
+   "match": 87,
+   "total": 23790,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 88,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 86,
+   "total": 23790,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22271,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 88,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22270,
+   "match": 86,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22271,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22271,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22271,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22270,
+   "match": 86,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22269,
+   "match": 88,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 946,
+   "quant": 488,
+   "net": 22270,
+   "match": 86,
+   "total": 23790,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22270,
+   "match": 86,
+   "total": 23790,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22271,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 86,
+   "total": 23790,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22271,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 88,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 946,
+   "quant": 488,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22271,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22270,
+   "match": 86,
+   "total": 23790,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22271,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 488,
+   "net": 22270,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22269,
+   "match": 87,
+   "total": 23790,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22271,
+   "match": 86,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 88,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22269,
+   "match": 87,
+   "total": 23790,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22269,
+   "match": 87,
+   "total": 23790,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 946,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23790,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22271,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22271,
+   "match": 86,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22271,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22271,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 88,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22270,
+   "match": 86,
+   "total": 23790,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22271,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22271,
+   "match": 86,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 88,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22270,
+   "match": 86,
+   "total": 23790,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 86,
+   "total": 23790,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 86,
+   "total": 23790,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22271,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22270,
+   "match": 86,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22271,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22271,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 88,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 88,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22270,
+   "match": 86,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22269,
+   "match": 87,
+   "total": 23790,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 86,
+   "total": 23790,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22269,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 946,
+   "quant": 488,
+   "net": 22270,
+   "match": 86,
+   "total": 23790,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22271,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22271,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 488,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22271,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22270,
+   "match": 86,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22269,
+   "match": 88,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 488,
+   "net": 22270,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22269,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 86,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 486,
+   "net": 22270,
+   "match": 87,
+   "total": 23790,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22271,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22271,
+   "match": 86,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22271,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22269,
+   "match": 88,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22269,
+   "match": 88,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 947,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 488,
+   "net": 22269,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 486,
+   "net": 22270,
+   "match": 87,
+   "total": 23791,
+   "sensor": 0,
+   "raw": 1
+  },
+  {
+   "gate": 948,
+   "quant": 487,
+   "net": 22270,
+   "match": 87,
+   "total": 23792,
+   "sensor": 0,
+   "raw": 1
+  }
+ ],
+ "clock_check": {
+  "pc_s": 6.716346025466919,
+  "clockp_total_s": 4.758296,
+  "uart_s": 1.6684027777777777
+ }
+}

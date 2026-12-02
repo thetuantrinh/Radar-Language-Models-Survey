@@ -1,0 +1,27 @@
+{
+ "tag": "m1_full",
+ "holdout": [],
+ "seen": [
+  "no-ges",
+  "counter-clockwise",
+  "clockwise",
+  "push_up",
+  "push_down",
+  "zoom-in",
+  "zoom-out",
+  "left",
+  "right",
+  "none-ges"
+ ],
+ "emb_dim": 64,
+ "text_encoder": "sentence-transformers/all-MiniLM-L6-v2",
+ "text_encoder_params": 22713216,
+ "logit_scale": 17.939176559448242,
+ "epochs": 40,
+ "n_train": 4088,
+ "encoder_params": 40688,
+ "iwr1243_test_acc_all10": 1.0,
+ "iwr1243_test_acc_seen": 1.0,
+ "iwrl6432_s1_acc": 0.36199095022624433,
+ "iwrl6432_s1_note": "session 1: left/right and push up/down labels inferred, not recorded"
+}

@@ -1,0 +1,38 @@
+{
+ "memory": {
+  "M4F_VECS": {
+   "length": 512,
+   "used": 320,
+   "unused": 192
+  },
+  "M4F_RAM12": {
+   "length": 359936,
+   "used": 359936,
+   "unused": 0
+  },
+  "M4F_RBL": {
+   "length": 32768,
+   "used": 12288,
+   "unused": 20480
+  },
+  "M4F_RAM3": {
+   "length": 131072,
+   "used": 110305,
+   "unused": 20767
+  }
+ },
+ "components": {
+  "M1 encoder weights + bias + requant (model_weights.h)": 42788,
+  "M1 encoder code + arena + scratch (model.c)": 11274,
+  "self-test vector (diagnostic, removable)": 19264,
+  "M1 window buffers: ring, window, gate scratch, int8 input (.gestbuf)": 49608,
+  "M1 label bank (32 x 64 float + names)": 8996,
+  "M1 matcher: tasks, stacks, CLI, telemetry (m1.c, m1_core.c)": 17552,
+  "INA228 energy measurement (ina_meas.c)": 1839,
+  "preprocessing: ring, noise gate (gest_core.c)": 787,
+  "CMSIS-NN kernels (library)": 24498,
+  "radar chain: HWA micro-Doppler, EDMA, SPI, CLI (udop_*.c)": 184728,
+  "FreeRTOS, drivers, mmWave link, libc, diag": 64447
+ },
+ "m1_total_bytes": 154716
+}

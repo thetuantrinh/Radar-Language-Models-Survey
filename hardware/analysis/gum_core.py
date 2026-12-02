@@ -1,0 +1,158 @@
+"""
+Shared GUM machinery for the three measured budgets of the revision (latency, energy, permittivity):
+first-order propagation (JCGM 100, law of propagation of uncertainty), Welch-Satterthwaite effective degrees of
+freedom, a t-based coverage factor for 95 %, a Monte Carlo check (JCGM 101) on the full measurement model,
+and a LaTeX budget table in the layout of manuscript Table VIII.
+
+A Component is one input quantity: its estimate, standard uncertainty, evaluation type, distribution, degrees
+of freedom and source. The measurand is a Python function of the input estimates (a dict name -> value), so the
+same model serves the sensitivity coefficients (numerical derivatives) and the Monte Carlo draws.
+"""
+import dataclasses
+import json
+import math
+
+import numpy as np
+
+try:
+    from scipy.stats import t as _t
+except ImportError:                                  # coverage factor falls back to k = 2
+    _t = None
+
+
+@dataclasses.dataclass
+class Component:
+    name: str                    # symbol / short name (key of the model input dict)
+    value: float                 # estimate x_i
+    u: float                     # standard uncertainty u(x_i), same unit as value
+    kind: str                    # 'A' or 'B'
+    dist: str                    # 'normal', 'rect', 'tri', 't' (Type A with nu dof)
+    nu: float                    # degrees of freedom (inf for exactly known)
+    source: str                  # where the value and u come from (measured / datasheet / assumed)
+    unit: str = ''
+    label: str = ''              # long name for the table
+
+    def draw(self, rng, n):
+        if self.u == 0:
+            return np.full(n, self.value)
+        if self.dist == 'rect':
+            a = self.u * math.sqrt(3.0)
+            return rng.uniform(self.value - a, self.value + a, n)
+        if self.dist == 'tri':
+            a = self.u * math.sqrt(6.0)
+            return rng.triangular(self.value - a, self.value, self.value + a, n)
+        if self.dist == 't' and math.isfinite(self.nu) and self.nu > 2:
+            # scaled-and-shifted t (JCGM 101 6.4.9): s/sqrt(n) * t_nu
+            return self.value + self.u * rng.standard_t(self.nu, n)
+        return rng.normal(self.value, self.u, n)
+
+
+def coverage_k(nu, p=0.95):
+    if not math.isfinite(nu) or nu > 1e6 or _t is None:
+        return 1.959964 if _t is not None else 2.0
+    return float(_t.ppf(0.5 + p / 2.0, nu))
+
+
+def welch_satterthwaite(contribs):
+    """contribs: list of (c_i * u_i, nu_i)"""
+    uc2 = sum(x * x for x, _ in contribs)
+    den = sum(x ** 4 / nu for x, nu in contribs if x != 0 and math.isfinite(nu) and nu > 0)
+    return (uc2 ** 2 / den) if den > 0 else float('inf')
+
+
+def evaluate(model, comps, mc=200000, seed=1, p=0.95):
+    """First-order budget + Monte Carlo of y = model({name: value}).
+    Returns a dict with y, rows (per component: c_i, c_i*u_i, share), u_c, nu_eff, k, U, MC mean/sd/interval."""
+    x0 = {c.name: c.value for c in comps}
+    y0 = float(model(x0))
+    rows = []
+    for c in comps:
+        if c.u == 0:
+            ci = 0.0
+        else:
+            h = c.u * 1e-3 if c.u > 0 else 1e-9
+            xp, xm = dict(x0), dict(x0)
+            xp[c.name] += h
+            xm[c.name] -= h
+            ci = (float(model(xp)) - float(model(xm))) / (2 * h)
+        rows.append(dict(name=c.name, label=c.label or c.name, value=c.value, u=c.u, unit=c.unit, kind=c.kind,
+                         dist=c.dist, nu=c.nu, source=c.source, c=ci, cu=abs(ci) * c.u))
+    uc = math.sqrt(sum(r['cu'] ** 2 for r in rows))
+    for r in rows:
+        r['share'] = (r['cu'] ** 2 / uc ** 2) if uc > 0 else 0.0
+    nu = welch_satterthwaite([(r['cu'], r['nu']) for r in rows])
+    k = coverage_k(nu, p)
+    out = dict(y=y0, u_c=uc, nu_eff=nu, k=k, U=k * uc, p=p, rows=rows)
+    if mc:
+        rng = np.random.default_rng(seed)
+        draws = {c.name: c.draw(rng, mc) for c in comps}
+        ys = np.asarray(model(draws), dtype=float)
+        ys = ys[np.isfinite(ys)]
+        lo, hi = np.quantile(ys, [(1 - p) / 2, (1 + p) / 2])
+        # shortest coverage interval (JCGM 101 7.7) as well, for asymmetric outputs
+        ys.sort()
+        m = int(math.ceil(p * len(ys)))
+        w = ys[m:] - ys[:len(ys) - m]
+        j = int(np.argmin(w))
+        out.update(mc_n=int(len(ys)), mc_mean=float(ys.mean()), mc_sd=float(ys.std(ddof=1)),
+                   mc_lo=float(lo), mc_hi=float(hi), mc_short_lo=float(ys[j]), mc_short_hi=float(ys[j + m]))
+    return out
+
+
+def fmt(v, sig=3):
+    if v == 0 or not math.isfinite(v):
+        return '0' if v == 0 else '$\\infty$'
+    d = max(0, sig - 1 - int(math.floor(math.log10(abs(v)))))
+    return f'{v:.{d}f}'
+
+
+def latex_table(res, caption, label, y_name, y_unit, note=''):
+    """Budget table in the layout of manuscript Table VIII (input, source, type, distribution, u, c*u, nu)."""
+    dist = {'normal': 'Normal', 'rect': 'Rect.', 'tri': 'Triang.', 't': '$t$'}
+    lines = [
+        '% Generated by hardware/analysis -- do not edit by hand.',
+        '\\begin{table*}[t]', '\\centering', '\\footnotesize', '\\color{revcolor}',
+        '\\setlength{\\tabcolsep}{4pt}', '\\renewcommand{\\arraystretch}{1.0}',
+        f'\\caption{{{caption}}}', f'\\label{{{label}}}',
+        '\\begin{tabularx}{\\textwidth}{>{\\RaggedRight\\arraybackslash}X >{\\RaggedRight\\arraybackslash}p{4.4cm} '
+        'c c r r r}',
+        '\\hline',
+        '\\textbf{Input quantity} & \\textbf{Value source} & \\textbf{Type} & \\textbf{Distr.} & '
+        '\\textbf{$u(x_i)$} & \\textbf{$|c_i| u(x_i)$} & \\textbf{$\\nu_i$} \\\\', '\\hline']
+    for r in res['rows']:
+        nu = '$\\infty$' if not math.isfinite(r['nu']) else f"{r['nu']:.0f}"
+        lines.append(f"{r['label']} & {r['source']} & {r['kind']} & {dist.get(r['dist'], r['dist'])} & "
+                     f"{fmt(r['u'])}\\,{r['unit']} & {fmt(r['cu'])}\\,{y_unit} & {nu} \\\\")
+    nu = '$\\infty$' if not math.isfinite(res['nu_eff']) else f"{res['nu_eff']:.0f}"
+    lines += ['\\hline',
+              f"\\multicolumn{{7}}{{l}}{{{y_name} $= {fmt(res['y'], 5)}$\\,{y_unit}; $u_c = {fmt(res['u_c'])}$\\,{y_unit}, "
+              f"$\\nu_{{\\mathrm{{eff}}}} = {nu}$, $k = {res['k']:.2f}$, "
+              f"$U_{{95}} = {fmt(res['U'])}$\\,{y_unit}"
+              + (f"; Monte Carlo 95\\,\\% interval [{fmt(res['mc_lo'], 5)}, {fmt(res['mc_hi'], 5)}]\\,{y_unit}" if 'mc_lo' in res else '')
+              + '} \\\\', '\\hline']
+    if note:
+        lines.append(f'\\multicolumn{{7}}{{p{{\\dimexpr\\textwidth-2\\tabcolsep}}}}{{\\footnotesize {note}}} \\\\')
+        lines.append('\\hline')
+    lines += ['\\end{tabularx}', '\\end{table*}', '']
+    return '\n'.join(lines)
+
+
+def save(path, res):
+    def conv(o):
+        if isinstance(o, float) and not math.isfinite(o):
+            return 'inf'
+        return o
+    clean = json.loads(json.dumps(res, default=float), parse_constant=lambda c: c)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(clean, f, indent=1, default=conv)
+
+
+def print_budget(res, y_name, unit):
+    print(f'{y_name} = {res["y"]:.6g} {unit}')
+    for r in res['rows']:
+        print(f"  {r['label']:<44} {r['kind']} {r['dist']:<6} u={r['u']:.4g} {r['unit']:<4} |c|u={r['cu']:.4g} "
+              f"({100 * r['share']:5.1f} %) nu={r['nu']}  [{r['source']}]")
+    print(f"  u_c = {res['u_c']:.4g} {unit}, nu_eff = {res['nu_eff']:.1f}, k = {res['k']:.3f}, U95 = {res['U']:.4g} {unit}")
+    if 'mc_lo' in res:
+        print(f"  Monte Carlo: mean {res['mc_mean']:.6g}, sd {res['mc_sd']:.4g}, 95 % [{res['mc_lo']:.6g}, {res['mc_hi']:.6g}]"
+              f" (shortest [{res['mc_short_lo']:.6g}, {res['mc_short_hi']:.6g}])")
